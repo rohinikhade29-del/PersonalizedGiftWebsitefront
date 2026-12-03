@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { User } from '../models/user';
 
-const SERVER_URL = 'http://localhost:5000/api';
+const SERVER_URL = 'https://personalized-gift-website-1.onrender.com/api';
 
 
 @Injectable({

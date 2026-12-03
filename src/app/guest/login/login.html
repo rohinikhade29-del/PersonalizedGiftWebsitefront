@@ -1,0 +1,21 @@
+<div class="login-split">
+    <div class="left-panel">
+        <h1>WrapWish 🎁</h1>
+        <h2>Welcome Back!</h2>
+        <p>Login to continue gifting happiness to your loved ones.</p>
+        <div class="badge">✨ 1000+ Happy Customers</div>
+    </div>
+
+    <div class="right-panel">
+        <h2>Login</h2>
+        <p class="sub">Enter your details to login</p>
+        <form (ngSubmit)="submitdata()">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="user.email" name="email" placeholder="Enter email" required>
+            <label>Password</label>
+            <input type="password" [(ngModel)]="user.password" name="password" placeholder="Enter password" required>
+            <button type="submit">Login →</button>
+        </form>
+        <p class="link">New here? <a routerLink="/register">Create Account</a></p>
+    </div>
+</div>

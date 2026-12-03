@@ -1,0 +1,273 @@
+<div class="ww-profile">
+
+    <!-- HERO BANNER -->
+    <section class="profile-hero">
+        <div class="hero-copy">
+            <span class="eyebrow">THE WRAPWISH EXPERIENCE</span>
+            <h1>A little world<br>of <em>your own.</em></h1>
+            <p>Your personal space for thoughtful gifting, beautiful memories and all the little things that make you
+                special.</p>
+            <a routerLink="/user/browse-gift" class="hero-button">
+                Explore Gifts <span>↗</span>
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-present">🎁</div>
+            <span class="hero-sparkle sparkle-one">✦</span>
+            <span class="hero-sparkle sparkle-two">✧</span>
+            <span class="hero-sparkle sparkle-three">♡</span>
+            <span class="hero-ribbon">WRAPPED WITH LOVE</span>
+        </div>
+        <span class="hero-watermark">W</span>
+    </section>
+
+    <!-- PAGE INTRO -->
+    <section class="profile-intro">
+        <div>
+            <span class="eyebrow dark-eyebrow">YOUR PERSONAL CORNER</span>
+            <h2>My Profile</h2>
+            <p>Your details, your preferences, your WrapWish journey.</p>
+        </div>
+        <div class="member-pill"><span>✦</span> SPECIAL MEMBER</div>
+    </section>
+
+    <!-- MAIN PROFILE AREA -->
+    <div class="profile-layout">
+
+        <!-- LEFT PROFILE PANEL -->
+        <aside class="identity-card">
+            <div class="identity-cover">
+                <span class="cover-flower">✿</span>
+                <span class="cover-star">✧</span>
+            </div>
+
+            <div class="avatar-wrap">
+                <div class="profile-avatar">{{ getInitials() }}</div>
+                <span class="avatar-status"></span>
+            </div>
+
+            <div class="identity-info">
+                <span class="identity-caption">WELCOME TO YOUR SPACE</span>
+                <h3>{{ profile.name || 'Your Name' }}</h3>
+                <p>{{ profile.email || 'Your email address' }}</p>
+                <span class="customer-tag">♡ Valued Customer</span>
+            </div>
+
+            <div class="identity-line"></div>
+
+            <div class="identity-detail">
+                <span class="detail-symbol">☎</span>
+                <div>
+                    <small>PHONE NUMBER</small>
+                    <p>{{ profile.phone || 'Not added yet' }}</p>
+                </div>
+            </div>
+
+            <div class="identity-detail">
+                <span class="detail-symbol">⌖</span>
+                <div>
+                    <small>YOUR CITY</small>
+                    <p>{{ profile.city || 'Not added yet' }}</p>
+                </div>
+            </div>
+
+            <div class="identity-links">
+                <a routerLink="/user/order-history">My Orders <span>↗</span></a>
+                <a routerLink="/user/wishlist">My Wishlist <span>↗</span></a>
+                <a routerLink="/user/cart">Shopping Bag <span>↗</span></a>
+            </div>
+
+            <div class="identity-bottom">A BEAUTIFUL DAY STARTS WITH YOU ✧</div>
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+        <main class="profile-main">
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+                <div class="stat-card stat-rose">
+                    <div class="stat-top">
+                        <span class="stat-icon">🛍️</span>
+                        <span class="stat-index">01</span>
+                    </div>
+                    <small>ALL YOUR ORDERS</small>
+                    <h3>{{ totalOrders }}</h3>
+                    <p>Your gifting journey</p>
+                </div>
+
+                <div class="stat-card stat-gold">
+                    <div class="stat-top">
+                        <span class="stat-icon">🎁</span>
+                        <span class="stat-index">02</span>
+                    </div>
+                    <small>HAPPILY DELIVERED</small>
+                    <h3>{{ deliveredOrders }}</h3>
+                    <p>Moments delivered</p>
+                </div>
+
+                <div class="stat-card stat-lilac">
+                    <div class="stat-top">
+                        <span class="stat-icon">♡</span>
+                        <span class="stat-index">03</span>
+                    </div>
+                    <small>YOUR FAVOURITES</small>
+                    <h3>{{ wishlistCount }}</h3>
+                    <p>Saved for later</p>
+                </div>
+            </section>
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="information-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow dark-eyebrow">A FEW DETAILS ABOUT YOU</span>
+                        <h2>Personal Information</h2>
+                        <p>Keep your information beautiful and up to date.</p>
+                    </div>
+
+                    <button class="outline-button" *ngIf="!isEditing" (click)="startEditing()">
+                        ✎ Edit Details
+                    </button>
+                </div>
+
+                <div class="profile-form">
+                    <div class="field">
+                        <label>FULL NAME</label>
+                        <input type="text" [(ngModel)]="profile.name" [readonly]="!isEditing"
+                            placeholder="Enter your full name">
+                    </div>
+
+                    <div class="field">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email" [(ngModel)]="profile.email" [readonly]="!isEditing"
+                            placeholder="Enter your email address">
+                    </div>
+
+                    <div class="field">
+                        <label>PHONE NUMBER</label>
+                        <input type="tel" [(ngModel)]="profile.phone" [readonly]="!isEditing"
+                            placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="field">
+                        <label>CITY</label>
+                        <input type="text" [(ngModel)]="profile.city" [readonly]="!isEditing"
+                            placeholder="Enter your city">
+                    </div>
+
+                    <div class="field field-wide">
+                        <label>COMPLETE ADDRESS</label>
+                        <input type="text" [(ngModel)]="profile.address" [readonly]="!isEditing"
+                            placeholder="Enter your complete address">
+                    </div>
+
+                    <div class="field">
+                        <label>PINCODE</label>
+                        <input type="text" [(ngModel)]="profile.pincode" [readonly]="!isEditing"
+                            placeholder="Enter your pincode">
+                    </div>
+                </div>
+
+                <div class="form-buttons" *ngIf="isEditing">
+                    <button class="cancel-button" (click)="cancelEditing()">Cancel</button>
+                    <button class="save-button" (click)="saveProfile()">Save Changes ✓</button>
+                </div>
+            </section>
+
+            <!-- ACCOUNT SERVICES -->
+            <section class="services-section">
+                <div class="section-heading services-heading">
+                    <div>
+                        <span class="eyebrow dark-eyebrow">MADE EASY FOR YOU</span>
+                        <h2>Your Account, Your Way</h2>
+                        <p>Quick access to everything that matters.</p>
+                    </div>
+                    <span class="heading-flower">✿</span>
+                </div>
+
+                <div class="services-grid">
+
+                    <a routerLink="/user/order-history" class="service-card service-orders">
+                        <div class="service-top">
+                            <span class="service-icon">🛍️</span>
+                            <span class="service-number">01</span>
+                        </div>
+                        <span class="service-label">YOUR PURCHASES</span>
+                        <h3>Order History</h3>
+                        <p>All your special purchases, together in one place.</p>
+                        <span class="service-link">View Orders <b>↗</b></span>
+                        <span class="service-decoration">✿</span>
+                    </a>
+
+                    <a routerLink="/user/track-order" class="service-card service-track">
+                        <div class="service-top">
+                            <span class="service-icon">🎀</span>
+                            <span class="service-number">02</span>
+                        </div>
+                        <span class="service-label">ON ITS WAY TO YOU</span>
+                        <h3>Track Your Order</h3>
+                        <p>Stay updated on the journey of your surprises.</p>
+                        <span class="service-link">Track Now <b>↗</b></span>
+                        <span class="service-decoration">♡</span>
+                    </a>
+
+                    <a routerLink="/user/wishlist" class="service-card service-wishlist">
+                        <div class="service-top">
+                            <span class="service-icon">💗</span>
+                            <span class="service-number">03</span>
+                        </div>
+                        <span class="service-label">SAVED WITH LOVE</span>
+                        <h3>My Wishlist</h3>
+                        <p>Keep the gifts you adore close to your heart.</p>
+                        <span class="service-link">View Wishlist <b>↗</b></span>
+                        <span class="service-decoration">♡</span>
+                    </a>
+
+                    <a routerLink="/user/give-feedback" class="service-card service-feedback">
+                        <div class="service-top">
+                            <span class="service-icon">💌</span>
+                            <span class="service-number">04</span>
+                        </div>
+                        <span class="service-label">WE WOULD LOVE TO HEAR</span>
+                        <h3>Share Feedback</h3>
+                        <p>Your thoughts make the WrapWish experience better.</p>
+                        <span class="service-link">Write to Us <b>↗</b></span>
+                        <span class="service-decoration">✧</span>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- PREMIUM CLOSING BANNER -->
+    <section class="closing-banner">
+        <div class="closing-copy">
+            <span class="eyebrow closing-eyebrow">A THOUGHTFUL GIFT. A LASTING MEMORY.</span>
+            <h2>Because every moment<br>deserves a little <em>magic.</em></h2>
+            <p>Choose something meaningful. Make it personal. Make it unforgettable.</p>
+            <a routerLink="/user/browse-gift" class="closing-button">
+                Discover Beautiful Gifts <span>→</span>
+            </a>
+        </div>
+
+        <div class="closing-art">
+            <div class="closing-circle">
+                <span>🎁</span>
+            </div>
+            <span class="closing-star star-a">✦</span>
+            <span class="closing-star star-b">♡</span>
+            <span class="closing-star star-c">✧</span>
+        </div>
+        <span class="closing-watermark">W</span>
+    </section>
+
+    <footer class="profile-signoff">
+        <span>✧</span> MADE WITH LOVE, WRAPPED WITH CARE <span>✧</span>
+    </footer>
+
+</div>

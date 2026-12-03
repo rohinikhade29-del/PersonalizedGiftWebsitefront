@@ -1,0 +1,145 @@
+<div class="preview-page">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+        <span class="heading-icon">🎁</span>
+        <div>
+            <h1>Your Gift Preview</h1>
+            <p>Every gift tells a beautiful story. Review yours before confirming.</p>
+        </div>
+    </div>
+
+    <!-- MAIN GIFT PREVIEW -->
+    <div class="preview-card" *ngIf="gift as currentGift">
+
+        <!-- LEFT IMAGE SECTION -->
+        <div class="image-section">
+
+            <div class="main-image">
+                <img src="pri.jpg" [alt]="currentGift.name">
+            </div>
+
+            <div class="thumbnail-gallery" *ngIf="galleryImages.length > 1">
+                <img *ngFor="let image of galleryImages" [src]="image" (click)="changeImage(image)"
+                    [class.active]="selectedImage === image" alt="Gift image">
+            </div>
+
+            <p class="image-caption">Made with love, wrapped with care ♡</p>
+
+        </div>
+
+        <!-- RIGHT DETAILS SECTION -->
+        <div class="details-section">
+
+            <span class="status">✓ Ready for Review</span>
+
+            <h2>{{ currentGift.name }}</h2>
+
+            <h3 class="main-price">₹{{ currentGift.price }}</h3>
+
+            <div class="details-divider"></div>
+
+            <h3 class="section-title">Personalization Details</h3>
+
+            <div class="detail-row">
+                <span>Gift Name</span>
+                <strong>{{ currentGift.name }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Special Message</span>
+                <strong>{{ personalizedMessage || 'Not added' }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Customer Rating</span>
+                <strong class="rating">⭐ {{ currentGift.rating || '4.8' }}</strong>
+            </div>
+
+            <!-- QUANTITY -->
+            <div class="quantity-section">
+                <span>Quantity</span>
+
+                <div class="quantity-control">
+                    <button (click)="decreaseQuantity()">−</button>
+                    <strong>{{ quantity }}</strong>
+                    <button (click)="increaseQuantity()">+</button>
+                </div>
+            </div>
+
+            <!-- TOTAL -->
+            <div class="total-section">
+                <span>Total Amount</span>
+                <h2>₹{{ totalAmount }}</h2>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="action-buttons">
+                <button class="edit-btn" (click)="editGift()">
+                    ✎ Edit Gift
+                </button>
+
+                <button class="confirm-btn" (click)="confirmGift()">
+                    Confirm Gift ✓
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NO GIFT MESSAGE -->
+    <div class="empty-message" *ngIf="!gift">
+        <h2>🎁 No Gift Found</h2>
+        <p>Please customize your gift first to see its preview.</p>
+    </div>
+
+    <!-- MORE GIFT INSPIRATIONS -->
+    <section class="more-gifts">
+
+        <div class="gallery-heading">
+            <span>OUR COLLECTION</span>
+            <h2>More Gift Inspirations</h2>
+            <p>Find something special for every beautiful occasion.</p>
+        </div>
+
+        <div class="gift-gallery">
+
+            <div class="gift-card" *ngFor="let item of moreGifts">
+
+                <div class="gift-card-image">
+                    <img [src]="item.image" [alt]="item.name">
+                    <span class="gift-tag">Special Pick</span>
+                </div>
+
+                <div class="gift-card-content">
+
+                    <div class="gift-card-title">
+                        <h3>{{ item.name }}</h3>
+                        <span>⭐ {{ item.rating }}</span>
+                    </div>
+
+                    <p>{{ item.description }}</p>
+
+                    <div class="gift-card-bottom">
+                        <strong>₹{{ item.price }}</strong>
+
+                        <button (click)="selectGift(item)">
+                            Preview Gift →
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER MESSAGE -->
+    <div class="footer-message">
+        <h2>A Little Gift, A Lot of Happiness ♡</h2>
+        <p>Make every moment unforgettable with WrapWish.</p>
+    </div>
+
+</div>

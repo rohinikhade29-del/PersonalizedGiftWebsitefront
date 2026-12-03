@@ -1,0 +1,90 @@
+<div class="review-page">
+    <h2>⭐ Manage Reviews</h2>
+    <p>What customers are saying about your gifts</p>
+
+    <div class="summary">
+        <div class="avg-box">
+            <h1>{{ avgRating }} ⭐</h1>
+            <p>Average Rating</p>
+            <small>{{ totalReviews }} total reviews</small>
+        </div>
+
+        <div class="breakdown">
+            <div class="star-row"><span>Very Good</span>
+                <div class="bar">
+                    <div class="fill" [style.width.%]="fiveStar / totalReviews * 100"></div>
+                </div><b>{{ fiveStar }}</b>
+            </div>
+            <div class="star-row"><span>Good</span>
+                <div class="bar">
+                    <div class="fill" style="width: 22%"></div>
+                </div><b>1</b>
+            </div>
+            <div class="star-row"><span>Ok-Ok</span>
+                <div class="bar">
+                    <div class="fill" style="width: 16%"></div>
+                </div><b>1</b>
+            </div>
+            <div class="star-row"><span>Bad</span>
+                <div class="bar">
+                    <div class="fill" style="width: 15%"></div>
+                </div><b>1</b>
+            </div>
+            <div class="star-row"><span>Very Bad</span>
+                <div class="bar">
+                    <div class="fill" style="width: 9%"></div>
+                </div><b>1</b>
+            </div>
+            <p class="hint">Click below to filter by stars 👇</p>
+        </div>
+
+        <div class="pending-box">
+            <h2>{{ pendingCount }}</h2>
+            <p>Pending Approval</p>
+        </div>
+    </div>
+
+    <div class="pills">
+        <button [class.active]="filterRating===0" (click)="setFilter(0)">All Reviews</button>
+        <button [class.active]="filterRating===5" (click)="setFilter(5)">⭐⭐⭐⭐⭐ 5 Star</button>
+        <button [class.active]="filterRating===4" (click)="setFilter(4)">⭐⭐⭐⭐ 4 Star</button>
+        <button [class.active]="filterRating===3" (click)="setFilter(3)">⭐⭐⭐ 3 Star</button>
+        <button [class.active]="filterRating===2" (click)="setFilter(2)">⭐⭐ 2 Star</button>
+        <button [class.active]="filterRating===1" (click)="setFilter(1)">⭐ 1 Star</button>
+    </div>
+
+    <div class="review-list">
+        <div class="review-card" *ngFor="let r of filtered" [ngClass]="'rate-' + r.rating">
+            <div class="avatar">{{ r.user.charAt(0) }}</div>
+            <div class="content">
+                <div class="top-row">
+                    <b>{{ r.user }}</b>
+                    <span class="badge" [ngClass]="r.status">{{ r.status }}</span>
+                </div>
+                <small>{{ r.product }} • {{ r.date }}</small>
+                <div class="stars">{{ getStars(r.rating) }}</div>
+                <p>"{{ r.comment }}"</p>
+                <div class="btn-row">
+                    <button class="approve" *ngIf="r.status==='Pending'" (click)="approve(r)">Approve</button>
+                    <button class="hide" (click)="hideReview(r)">Hide</button>
+                    <button class="view" (click)="viewReview(r)">View</button>
+                    <button class="del" (click)="deleteReview(r.id)">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filtered.length===0" class="empty">No reviews with this rating.</p>
+
+    <div class="modal" *ngIf="selected">
+        <div class="modal-box">
+            <h3>{{ selected.user }}</h3>
+            <div class="stars">{{ getStars(selected.rating) }}</div>
+            <p><b>Product:</b> {{ selected.product }}</p>
+            <p><b>Comment:</b> "{{ selected.comment }}"</p>
+            <p><b>Date:</b> {{ selected.date }}</p>
+            <p><b>Status:</b> {{ selected.status }}</p>
+            <button (click)="closeView()">Close</button>
+        </div>
+    </div>
+</div>

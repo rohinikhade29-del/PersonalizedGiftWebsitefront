@@ -1,0 +1,131 @@
+<div class="cart2">
+
+    <!-- STEPS -->
+    <div class="steps">
+        <span class="active">01 — Bag</span>
+        <span class="line"></span>
+        <span>02 — Details</span>
+        <span class="line"></span>
+        <span>03 — Payment</span>
+    </div>
+
+    <div class="head">
+        <h1>Your Bag <sup>({{ cart.length }})</sup></h1>
+        <a routerLink="/">Continue shopping →</a>
+    </div>
+
+    <div class="empty" *ngIf="cart.length===0">
+        <h2>Your bag is empty 🛍️</h2>
+        <a routerLink="/">Start Gifting →</a>
+    </div>
+
+    <div class="layout" *ngIf="cart.length>0">
+
+        <!-- LEFT -->
+        <div class="left">
+
+            <!-- FREE SHIPPING BANNER -->
+            <div class="ship-banner">
+                <div>
+                    <b>{{ subtotal >= 999 ? '🎉 Free shipping unlocked!' : 'Add ₹' + (999 - subtotal) + ' more for FREE
+                        shipping' }}</b>
+                    <p>Free delivery on orders above ₹999</p>
+                </div>
+                <span>{{ getProgress() | number:'1.0-0' }}%</span>
+                <div class="bar">
+                    <div [style.width.%]="getProgress()"></div>
+                </div>
+            </div>
+
+            <!-- ITEMS AS ROWS -->
+            <div class="row" *ngFor="let c of cart">
+                <img [src]="c.img">
+                <div class="info">
+                    <div class="top">
+                        <div>
+                            <h3>{{ c.name }}</h3>
+                            <p>{{ c.cat }} • {{ c.variant }}</p>
+                        </div>
+                        <b>₹{{ c.price * c.qty }}</b>
+                    </div>
+
+                    <label class="gift">
+                        <input type="checkbox" [(ngModel)]="c.giftWrap"> 🎁 Add gift wrap + handwritten note
+                        <span>FREE</span>
+                    </label>
+
+                    <div class="controls">
+                        <div class="qty">
+                            <button (click)="decrease(c)">−</button>
+                            <span>{{ c.qty }}</span>
+                            <button (click)="increase(c)">+</button>
+                        </div>
+                        <button class="save" (click)="saveForLater(c)">♡ Save for later</button>
+                        <button class="del" (click)="removeItem(c.id)">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GIFT MESSAGE -->
+            <div class="msg-card">
+                <h3>✍️ Gift Message</h3>
+                <p>We'll handwrite this on a card - free!</p>
+                <textarea [(ngModel)]="giftMessage" placeholder="e.g. Happy Birthday Aisha! Love you lots... ❤️"
+                    maxlength="120"></textarea>
+                <span>{{ giftMessage.length }}/120</span>
+            </div>
+
+            <!-- DELIVERY DATE -->
+            <div class="date-card">
+                <h3>📅 Delivery Date</h3>
+                <div class="dates">
+                    <button *ngFor="let d of dates" [class.active]="selectedDate===d.label"
+                        (click)="selectedDate=d.label">
+                        <b>{{ d.day }}</b><span>{{ d.label }}</span><small>{{ d.price }}</small>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT - LIGHT SUMMARY -->
+        <div class="right">
+            <h3>Summary</h3>
+            <div class="code">
+                <input [(ngModel)]="promoCode" placeholder="Discount code">
+                <button (click)="applyPromo()">Apply</button>
+            </div>
+            <p class="promo-msg" *ngIf="promoMsg">{{ promoMsg }}</p>
+
+            <div class="line-row"><span>Subtotal</span><span>₹{{ subtotal }}</span></div>
+            <div class="line-row"><span>Gift wrap</span><span class="green">FREE</span></div>
+            <div class="line-row"><span>Shipping</span><span>{{ delivery===0 ? 'FREE' : '₹'+delivery }}</span></div>
+            <div class="line-row red" *ngIf="discount>0"><span>Discount ({{ discountPercent }}%)</span><span>− ₹{{
+                    discount }}</span></div>
+
+            <div class="total"><span>Total</span><b>₹{{ grandTotal }}</b></div>
+
+            <button class="checkout" (click)="checkout()">Checkout →</button>
+            <p class="secure">🔒 Secure checkout • UPI • Cards • COD</p>
+
+            <div class="pay-icons">UPI &nbsp; Visa &nbsp; Mastercard &nbsp; COD</div>
+
+            <div class="help">Need help? <a>Chat with us →</a></div>
+        </div>
+
+    </div>
+
+    <!-- SAVED FOR LATER -->
+    <div class="saved" *ngIf="saved.length>0">
+        <h2>Saved for later</h2>
+        <div class="saved-grid">
+            <div *ngFor="let s of saved">
+                <img [src]="s.img">
+                <h4>{{ s.name }}</h4>
+                <p>₹{{ s.price }}</p>
+                <button (click)="moveBack(s)">Move to Bag →</button>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,33 @@
+<div class="view-page">
+    <div class="top">
+        <span class="pill">✨ WrapWish • Made With Love</span>
+        <h1>View All Gifts</h1>
+        <p class="subtitle">Choose your favourite gift — All are personalized with <b>YOUR</b> photo & name</p>
+    </div>
+
+    <div class="banner-wrap">
+        <img [src]="banner" class="banner">
+        <div class="banner-text">
+            <h2>Gift That Feels Like You 💝</h2>
+            <p>Photo • Name • Message — All Custom</p>
+        </div>
+    </div>
+
+    <div class="gift-grid">
+        <div *ngFor="let gift of gifts" class="gift-card">
+            <div class="img-wrap">
+                <img [src]="gift.image" class="gift-img">
+                <span class="tag">{{ gift.tag }}</span>
+            </div>
+            <div class="card-body">
+                <h3>{{ gift.name }}</h3>
+                <p class="desc">{{ gift.desc }}</p>
+                <div class="row">
+                    <p class="price">₹{{ gift.price }}</p>
+                    <span class="stars">⭐ 4.9</span>
+                </div>
+                <button (click)="addToCart(gift)" class="cart-btn">Add to Cart 🛒</button>
+            </div>
+        </div>
+    </div>
+</div>

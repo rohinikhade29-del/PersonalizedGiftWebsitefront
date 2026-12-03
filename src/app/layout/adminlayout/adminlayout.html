@@ -1,0 +1,52 @@
+<div class="page">
+    <!--sidebar-->
+    <div class="sidebar">
+        <ul>
+            <li>
+                <a routerLink="/admin/">AdminLogin</a>
+            </li>
+            <li>
+                <a routerLink="/admin/dashboard">AdminDashboard</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-gifts">ManageGifts</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-categories">ManageCategories</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-users">ManageUsers</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-orders">ManageOrders</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-payment">ManagePayment</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-customization">ManageCustomization</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-reviews">ManageReviews</a>
+            </li>
+            <li>
+                <a routerLink="/admin/manage-offers">ManageOffers</a>
+            </li>
+            <li>
+                <a routerLink="/admin/reports">Reports</a>
+            </li>
+            <li class="nav-item">
+                <a (click)="logout()">Logout</a>
+            </li>
+        </ul>
+    </div>
+    <!--main div-->
+    <div class="main-container">
+        <div class="top">
+            Welcome to Admin Dashboard
+        </div>
+        <div>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

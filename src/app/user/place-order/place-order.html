@@ -1,0 +1,129 @@
+<div class="place-page">
+
+    <!-- SUCCESS SCREEN -->
+    <div *ngIf="placed" class="success-box">
+        <div class="success-icon">🎉</div>
+        <span class="pill">ORDER CONFIRMED</span>
+        <h1>Thank You, {{ name }}!</h1>
+        <p>Your surprise is being packed with love.</p>
+        <div class="order-id-box">
+            <span>Your Order ID</span>
+            <b>{{ orderId }}</b>
+        </div>
+        <p class="total-paid">Total: <b>₹{{ total }}</b> • Payment: <b>{{ payment === 'cod' ? 'Cash on Delivery' :
+                payment === 'upi' ? 'UPI' : 'Card' }}</b></p>
+        <div class="success-btns">
+            <button class="primary" (click)="goTrack()">TRACK MY ORDER →</button>
+            <button class="secondary" routerLink="/user/home">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- NORMAL FORM -->
+    <div *ngIf="!placed">
+        <div class="header">
+            <h1>Place Your <span>Order</span></h1>
+            <p>Almost done! Fill your details and your surprise will be on its way.</p>
+        </div>
+
+        <div class="layout">
+            <!-- LEFT - FORM -->
+            <div class="left">
+
+                <div class="card">
+                    <h2><span class="num">1</span> Delivery Address</h2>
+                    <div class="grid-2">
+                        <div class="field"><label>Full Name *</label><input [(ngModel)]="name"
+                                placeholder="e.g. Priya Sharma" /></div>
+                        <div class="field"><label>Phone Number *</label><input [(ngModel)]="phone"
+                                placeholder="10-digit Mobile" maxlength="10" /></div>
+                    </div>
+                    <div class="field"><label>Full Address *</label><textarea [(ngModel)]="address" rows="3"
+                            placeholder="House No, Street, Area..."></textarea></div>
+                    <div class="grid-2">
+                        <div class="field"><label>City</label><input [(ngModel)]="city" /></div>
+                        <div class="field"><label>Pincode *</label><input [(ngModel)]="pincode" placeholder="415001"
+                                maxlength="6" /></div>
+                    </div>
+                    <div class="field"><label>Gift Note (Optional) 💌</label><input [(ngModel)]="note"
+                            placeholder="e.g. Happy Birthday Aai! Love you..." /></div>
+                </div>
+
+                <div class="card">
+                    <h2><span class="num">2</span> Payment Method</h2>
+
+                    <label class="pay-option" [class.selected]="payment==='cod'">
+                        <input type="radio" name="pay" value="cod" [(ngModel)]="payment" />
+                        <span class="pay-emoji">💵</span>
+                        <div><b>Cash on Delivery</b><small>Pay when your gift arrives</small></div>
+                        <span class="check" *ngIf="payment==='cod'">✓</span>
+                    </label>
+
+                    <label class="pay-option" [class.selected]="payment==='upi'">
+                        <input type="radio" name="pay" value="upi" [(ngModel)]="payment" />
+                        <span class="pay-emoji">📱</span>
+                        <div><b>UPI</b><small>GPay / PhonePe / Paytm</small></div>
+                        <span class="check" *ngIf="payment==='upi'">✓</span>
+                    </label>
+                    <div *ngIf="payment==='upi'" class="extra-input">
+                        <input [(ngModel)]="upiId" placeholder="Enter UPI ID - e.g. priya@okhdfc" />
+                    </div>
+
+                    <label class="pay-option" [class.selected]="payment==='card'">
+                        <input type="radio" name="pay" value="card" [(ngModel)]="payment" />
+                        <span class="pay-emoji">💳</span>
+                        <div><b>Credit / Debit Card</b><small>Visa, Mastercard, RuPay</small></div>
+                        <span class="check" *ngIf="payment==='card'">✓</span>
+                    </label>
+                    <div *ngIf="payment==='card'" class="extra-input grid-2">
+                        <input [(ngModel)]="cardNumber" placeholder="Card Number" maxlength="16" />
+                        <input [(ngModel)]="cardName" placeholder="Name on Card" />
+                        <input [(ngModel)]="cardExpiry" placeholder="MM / YY" />
+                        <input [(ngModel)]="cardCvv" placeholder="CVV" maxlength="3" />
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT - SUMMARY -->
+            <div class="right">
+                <div class="summary-card">
+                    <h2>Order Summary</h2>
+
+                    <div *ngFor="let item of items" class="item">
+                        <div class="item-emoji">{{ item.emoji }}</div>
+                        <div class="item-info">
+                            <b>{{ item.name }}</b>
+                            <small>{{ item.img }}</small>
+                            <div class="qty">
+                                <button (click)="decrease(item)">-</button>
+                                <span>{{ item.qty }}</span>
+                                <button (click)="increase(item)">+</button>
+                                <span class="remove" (click)="remove(item)">Remove</span>
+                            </div>
+                        </div>
+                        <b class="item-price">₹{{ item.price * item.qty }}</b>
+                    </div>
+
+                    <div *ngIf="items.length===0" class="empty">Cart is empty 😕</div>
+
+                    <div class="coupon">
+                        <input [(ngModel)]="coupon" placeholder="Coupon Code - Try LOVE200" />
+                        <button (click)="applyCoupon()">Apply</button>
+                    </div>
+                    <p class="coupon-msg" [class.ok]="couponApplied">{{ couponMsg }}</p>
+
+                    <div class="bill">
+                        <div><span>Subtotal</span><span>₹{{ subtotal }}</span></div>
+                        <div><span>Discount</span><span class="green">- ₹{{ discount }}</span></div>
+                        <div><span>Delivery</span><span>{{ deliveryCharge === 0 ? 'FREE 🎉' : '₹' + deliveryCharge
+                                }}</span></div>
+                        <div class="total-row"><span>Total to Pay</span><span>₹{{ total }}</span></div>
+                    </div>
+
+                    <button class="place-btn" (click)="placeOrder()">PLACE ORDER • ₹{{ total }} →</button>
+                    <p class="secure">🔒 100% Safe & Secure • Easy Returns • Made with ❤️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

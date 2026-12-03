@@ -1,0 +1,76 @@
+<div class="history-timeline">
+
+    <div class="top">
+        <div>
+            <span class="pill">✦ YOUR STORY ✦</span>
+            <h1>Your Gift <span>Journey</span></h1>
+            <p>Every gift you sent, every smile you created.</p>
+        </div>
+        <div class="year-badge">
+            <b>2026</b>
+            <span>{{ totalOrders }} Gifts • ₹3,845 Love Sent</span>
+        </div>
+    </div>
+
+    <div class="filters">
+        <button [class.active]="filter==='all'" (click)="filter='all'">✦ All Journey</button>
+        <button [class.active]="filter==='delivered'" (click)="filter='delivered'">🎉 Delivered</button>
+        <button [class.active]="filter==='active'" (click)="filter='active'">🚚 On The Way</button>
+        <button [class.active]="filter==='cancelled'" (click)="filter='cancelled'">❌ Cancelled</button>
+    </div>
+
+    <!-- MONTH GROUP -->
+    <div *ngFor="let m of filteredMonths" class="month-block">
+        <div class="month-head">
+            <h2>{{ m.month }}</h2>
+            <span>{{ m.orders.length }} Orders • ₹{{ m.totalSpent }} Spent</span>
+        </div>
+
+        <div class="timeline">
+            <div *ngFor="let o of m.orders" class="timeline-item" [ngClass]="o.statusClass">
+
+                <!-- LEFT DATE -->
+                <div class="date-col">
+                    <b>{{ o.day }}</b>
+                    <span>Dec</span>
+                </div>
+
+                <!-- DOT + LINE -->
+                <div class="line-col">
+                    <div class="dot">{{ o.emoji }}</div>
+                </div>
+
+                <!-- CARD -->
+                <div class="journey-card">
+                    <div class="card-top">
+                        <div>
+                            <span class="for">{{ o.for }}</span>
+                            <h3>{{ o.product }}</h3>
+                            <p>Order #{{ o.id }} • {{ o.payment }}</p>
+                        </div>
+                        <div class="right">
+                            <span class="status" [ngClass]="o.statusClass">{{ o.status }}</span>
+                            <b class="price">₹{{ o.price }}</b>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <span>🕒 {{ o.time }}</span>
+                        <div class="btns">
+                            <button class="btn-track" (click)="track()" *ngIf="o.status !== 'Cancelled'">Track
+                                →</button>
+                            <button class="btn-reorder" (click)="reorder()">Send Again ❤️</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="end">
+        <span>✦</span>
+        <p>This is where your journey began</p>
+    </div>
+
+</div>

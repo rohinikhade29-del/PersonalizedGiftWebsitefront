@@ -1,0 +1,131 @@
+<div class="custom-lux">
+    <div class="custom-head">
+        <span>✦ MAKE IT YOURS ✦</span>
+        <h1>Customize Your <em>Gift</em></h1>
+        <p>Add your personal touch - name, photo & message. See live preview!</p>
+    </div>
+
+    <div class="custom-grid">
+        <!-- LEFT - LIVE PREVIEW -->
+        <div class="preview-card">
+            <div class="preview-box" [style.background]="selectedColor">
+                <img [src]="previewImage" class="preview-img" />
+                <div class="preview-text">
+                    <h2>{{ customName || 'Your Name' }} ❤️</h2>
+                    <p>{{ customMessage || 'Your beautiful message will appear here...' }}</p>
+                    <span>From {{ fromName || 'Your Love' }}</span>
+                </div>
+                <span class="wrap-badge" *ngIf="wrapping !== 'None'">🎁 {{ wrapping }} Wrapping</span>
+            </div>
+            <div class="price-box">
+                <div><small>Total Price</small><b>₹{{ totalPrice }}</b> <s>₹{{ totalPrice + 300 }}</s></div>
+                <span>✨ Free Delivery</span>
+            </div>
+        </div>
+
+        <!-- RIGHT - FORM -->
+        <div class="form-card">
+            <h3>1. Choose Gift</h3>
+            <div class="gift-options">
+                <div *ngFor="let g of gifts" [class.active]="selectedGift.name===g.name" (click)="selectGift(g)">
+                    <img [src]="g.image" />
+                    <p>{{ g.name }}</p><b>₹{{ g.price }}</b>
+                </div>
+            </div>
+
+            <h3>2. Add Your Name</h3>
+            <input [(ngModel)]="customName" placeholder="e.g. Priya ❤️" maxlength="20" />
+            <p class="hint">{{ customName.length }}/20 characters</p>
+
+            <h3>3. Your Message</h3>
+            <textarea [(ngModel)]="customMessage" placeholder="Write a sweet message... Happy Birthday my love! 💝"
+                maxlength="120" rows="3"></textarea>
+            <p class="hint">{{ customMessage.length }}/120</p>
+
+            <h3>4. From</h3>
+            <input [(ngModel)]="fromName" placeholder="Your Name" />
+
+            <h3>5. Choose Color</h3>
+            <div class="colors">
+                <div *ngFor="let c of colors" [style.background]="c" [class.active]="selectedColor===c"
+                    (click)="selectedColor=c"></div>
+            </div>
+
+            <h3>6. Gift Wrapping</h3>
+            <div class="wrap-options">
+                <button *ngFor="let w of wrappings" [class.active]="wrapping===w.name" (click)="selectWrap(w)">{{
+                    w.emoji }} {{ w.name }} <small>+₹{{ w.price }}</small></button>
+            </div>
+
+            <h3>7. Upload Photo (Optional)</h3>
+            <label class="upload-box">
+                <input type="file" accept="image/*" (change)="onPhoto($event)" hidden />
+                <span *ngIf="!previewImage.startsWith('data:')">📷 Click to Upload Your Photo</span>
+                <span *ngIf="previewImage.startsWith('data:')">✅ Photo Uploaded - Click to Change</span>
+            </label>
+
+            <div class="btn-row">
+                <button class="btn-gold" (click)="addToCart()">🛒 Add to Cart - ₹{{ totalPrice }}</button>
+                <button class="btn-line" (click)="reset()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DOWNSIDE ===== -->
+    <div class="downside">
+        <div class="down-card">
+            <h3>🚚 Delivery Details</h3>
+            <label>Delivery Date</label>
+            <input type="date" [(ngModel)]="deliveryDate" />
+            <label>Occasion</label>
+            <div class="occ-row">
+                <button *ngFor="let o of occasions" [class.active]="occasion===o" (click)="occasion=o">{{ o }}</button>
+            </div>
+            <label>Quantity</label>
+            <div class="qty-row">
+                <button (click)="qty = qty > 1 ? qty-1 : 1">-</button>
+                <b>{{ qty }}</b>
+                <button (click)="qty = qty + 1">+</button>
+                <span>Total: ₹{{ totalPrice }}</span>
+            </div>
+        </div>
+
+        <div class="down-card">
+            <h3>✨ Why Wrapped Wishes?</h3>
+            <div class="why"><span>🚚</span>
+                <div><b>Same Day Delivery</b><small>Order before 4 PM</small></div>
+            </div>
+            <div class="why"><span>🎁</span>
+                <div><b>Premium Packaging</b><small>Luxury box + ribbon</small></div>
+            </div>
+            <div class="why"><span>💯</span>
+                <div><b>100% Quality</b><small>Checked before dispatch</small></div>
+            </div>
+            <div class="why"><span>🔄</span>
+                <div><b>Easy Return</b><small>7 days easy return</small></div>
+            </div>
+        </div>
+
+        <div class="down-card">
+            <h3>⭐ Loved by 10,000+ Customers</h3>
+            <div class="review"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" />
+                <div><b>Priya S. ⭐⭐⭐⭐⭐</b><small>"Mug quality is amazing! My mom cried seeing it ❤️"</small></div>
+            </div>
+            <div class="review"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" />
+                <div><b>Rahul M. ⭐⭐⭐⭐⭐</b><small>"Best customized gift ever. Delivery was super fast!"</small></div>
+            </div>
+            <div class="review"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" />
+                <div><b>Sneha K. ⭐⭐⭐⭐⭐</b><small>"Premium packaging, so beautiful. Highly recommended!"</small></div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="similar-title">You May Also Like 💝</h2>
+    <div class="similar-grid">
+        <div class="sim-card" *ngFor="let g of gifts.slice(3)">
+            <img [src]="g.image" (click)="selectGift(g)" />
+            <p>{{ g.name }}</p>
+            <b>₹{{ g.price }}</b>
+        </div>
+    </div>
+</div>

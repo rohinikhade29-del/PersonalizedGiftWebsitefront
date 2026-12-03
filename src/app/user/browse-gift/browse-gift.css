@@ -1,0 +1,746 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:host {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    color: #48232e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.browse-page {
+    background: #fffaf7;
+    overflow: hidden;
+    padding-bottom: 35px;
+}
+
+.eyebrow {
+    color: #a66d69;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.browse-hero {
+    min-height: 490px;
+    padding: 65px 7%;
+    background: linear-gradient(115deg, #f8e8e4, #f3dcd8 60%, #ead0c8);
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 45px;
+    position: relative;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.12;
+    font-weight: 500;
+    margin: 20px 0;
+    color: #542b38;
+}
+
+.hero-content h1 em,
+.section-heading h2 em,
+.collection-heading h2 em,
+.personal-content h2 em,
+.closing-section h2 em {
+    color: #a45f66;
+    font-weight: 500;
+}
+
+.hero-content>p {
+    color: #80636a;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 430px;
+}
+
+.hero-btn,
+.personal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    background: #632e40;
+    color: white;
+    text-decoration: none;
+    padding: 15px 23px;
+    border-radius: 3px;
+    margin-top: 23px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover,
+.personal-btn:hover {
+    background: #8a4b5b;
+    transform: translateY(-3px);
+}
+
+.hero-btn span,
+.personal-btn span {
+    font-size: 19px;
+}
+
+.hero-note {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #986c70;
+    letter-spacing: 1px;
+}
+
+.hero-note span {
+    color: #b28a4e;
+    margin-right: 8px;
+}
+
+.hero-image {
+    height: 355px;
+    position: relative;
+    border: 9px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 20px 50px rgba(92, 45, 52, 0.15);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    padding: 16px;
+    background: rgba(255, 250, 247, 0.93);
+}
+
+.image-caption span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a66d69;
+    margin-bottom: 5px;
+}
+
+.image-caption strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 4%;
+    top: 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: 150px;
+    color: rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+}
+
+/* PROMISE STRIP */
+
+.promise-strip {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 23px 5%;
+    background: #fff;
+    border-bottom: 1px solid #f1e3df;
+}
+
+.promise-strip div {
+    font-size: 11px;
+    color: #79545c;
+    letter-spacing: 0.5px;
+}
+
+.promise-strip span {
+    color: #b27a69;
+    margin-right: 8px;
+    font-size: 17px;
+}
+
+/* OCCASIONS */
+
+.occasion-section {
+    padding: 75px 7%;
+}
+
+.section-heading,
+.collection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.section-heading h2,
+.collection-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    font-weight: 500;
+    margin: 12px 0 0;
+    color: #542b38;
+}
+
+.section-heading>p,
+.collection-heading>div>p {
+    font-size: 12px;
+    color: #977b7d;
+    line-height: 1.8;
+    max-width: 280px;
+}
+
+.occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.occasion-card {
+    min-height: 190px;
+    padding: 23px 19px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid rgba(160, 100, 100, 0.08);
+}
+
+.occasion-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(95, 48, 57, 0.1);
+}
+
+.occasion-card>span {
+    font-size: 30px;
+}
+
+.birthday {
+    background: #f8e5e2;
+}
+
+.anniversary {
+    background: #f2e3e8;
+}
+
+.wedding {
+    background: #f2eadc;
+}
+
+.friendship {
+    background: #e9e9df;
+}
+
+.occasion-card small {
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    color: #a06b6c;
+}
+
+.occasion-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 6px 0;
+    font-weight: 500;
+    color: #542b38;
+}
+
+.occasion-card p {
+    font-size: 10px;
+    margin: 0;
+    color: #87676d;
+}
+
+/* COLLECTION */
+
+.collection-section {
+    padding: 65px 7%;
+    background: #fdf5f1;
+}
+
+.collection-heading {
+    align-items: center;
+}
+
+.collection-count {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9a7775;
+}
+
+.collection-count span {
+    font-size: 18px;
+    color: #bd9160;
+    margin-right: 8px;
+}
+
+.filter-area {
+    margin-top: 30px;
+    border-top: 1px solid #eadbd5;
+    padding-top: 22px;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.category-tabs button {
+    border: 1px solid #e7d6d0;
+    background: transparent;
+    color: #79545c;
+    padding: 10px 16px;
+    font-size: 10px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.category-tabs button:hover,
+.category-tabs button.active {
+    background: #632e40;
+    color: #fff;
+    border-color: #632e40;
+}
+
+.search-sort {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e8d9d3;
+    background: #fff;
+    padding: 0 14px;
+    width: 330px;
+}
+
+.search-box span {
+    font-size: 23px;
+    color: #a66d69;
+}
+
+.search-box input {
+    border: 0;
+    outline: 0;
+    width: 100%;
+    padding: 13px 0;
+    font-size: 11px;
+    background: transparent;
+    color: #542b38;
+}
+
+.search-sort select {
+    padding: 12px 15px;
+    border: 1px solid #e8d9d3;
+    background: #fff;
+    color: #79545c;
+    font-size: 11px;
+    outline: none;
+}
+
+.product-count {
+    font-size: 10px;
+    color: #9b7c7d;
+    margin: 25px 0 18px;
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px 18px;
+}
+
+.gift-card {
+    background: #fff;
+    border: 1px solid #f0e4df;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.gift-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(81, 39, 48, 0.1);
+}
+
+.gift-image {
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+    background: #f0e2dc;
+}
+
+.gift-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gift-card:hover .gift-image img {
+    transform: scale(1.06);
+}
+
+.gift-tag {
+    position: absolute;
+    top: 13px;
+    left: 12px;
+    background: #fffaf5;
+    color: #88505b;
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 8px 10px;
+}
+
+.quick-add {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 37px;
+    height: 37px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #632e40;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: 0.2s;
+}
+
+.quick-add:hover {
+    background: #632e40;
+    color: #fff;
+}
+
+.gift-info {
+    padding: 17px 15px 16px;
+}
+
+.gift-category {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.7px;
+    color: #b18478;
+}
+
+.gift-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #542b38;
+    margin: 8px 0;
+}
+
+.gift-info>p {
+    font-size: 10px;
+    color: #927b7a;
+    line-height: 1.7;
+    min-height: 35px;
+}
+
+.gift-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #f1e6e1;
+    padding-top: 13px;
+    margin-top: 12px;
+}
+
+.price strong {
+    display: block;
+    font-size: 14px;
+    color: #632e40;
+}
+
+.price del {
+    color: #b6a2a0;
+    font-size: 9px;
+}
+
+.add-btn {
+    border: 0;
+    background: transparent;
+    color: #8b4e5b;
+    font-size: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 7px 0;
+}
+
+.add-btn span {
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 65px 15px;
+    color: #79545c;
+}
+
+.empty-state>span {
+    font-size: 40px;
+}
+
+.empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.empty-state p {
+    font-size: 12px;
+}
+
+.empty-state button {
+    padding: 11px 20px;
+    border: 0;
+    background: #632e40;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* PERSONALISATION BANNER */
+
+.personal-banner {
+    margin: 75px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 340px;
+    background: #f0dfd9;
+}
+
+.personal-image {
+    min-height: 340px;
+}
+
+.personal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.personal-content {
+    padding: 45px;
+    align-self: center;
+}
+
+.personal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    line-height: 1.3;
+    font-weight: 500;
+    margin: 15px 0;
+    color: #542b38;
+}
+
+.personal-content p {
+    color: #896d70;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* CLOSING */
+
+.closing-section {
+    text-align: center;
+    padding: 50px 20px 60px;
+    background: #fff;
+}
+
+.closing-section>span {
+    color: #b38b5f;
+    font-size: 25px;
+}
+
+.closing-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #542b38;
+}
+
+.closing-section p {
+    font-size: 11px;
+    color: #967a7b;
+    letter-spacing: 0.5px;
+}
+
+/* TOAST */
+
+.toast-message {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    background: #632e40;
+    color: white;
+    padding: 15px 22px;
+    font-size: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    animation: toastIn 0.3s ease;
+}
+
+.toast-message span {
+    color: #f1d6ad;
+    margin-right: 8px;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .gift-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .occasion-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .browse-hero {
+        grid-template-columns: 1fr;
+        padding: 45px 7%;
+        gap: 30px;
+    }
+
+    .hero-image {
+        height: 270px;
+    }
+
+    .hero-content h1 {
+        font-size: 47px;
+    }
+
+    .section-heading,
+    .collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2,
+    .collection-heading h2 {
+        font-size: 32px;
+    }
+
+    .occasion-section,
+    .collection-section {
+        padding: 48px 5%;
+    }
+
+    .gift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 10px;
+    }
+
+    .gift-image {
+        height: 185px;
+    }
+
+    .gift-info {
+        padding: 12px 10px;
+    }
+
+    .gift-info h3 {
+        font-size: 15px;
+    }
+
+    .gift-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-sort {
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-sort select {
+        width: 100%;
+    }
+
+    .personal-banner {
+        grid-template-columns: 1fr;
+        margin: 45px 5%;
+    }
+
+    .personal-image {
+        height: 230px;
+        min-height: 230px;
+    }
+
+    .personal-content {
+        padding: 28px;
+    }
+
+    .personal-content h2 {
+        font-size: 30px;
+    }
+
+    .closing-section h2 {
+        font-size: 25px;
+    }
+
+    .promise-strip {
+        justify-content: flex-start;
+        padding: 20px 7%;
+    }
+}
+
+@media (max-width: 380px) {
+    .gift-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gift-image {
+        height: 250px;
+    }
+
+    .occasion-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

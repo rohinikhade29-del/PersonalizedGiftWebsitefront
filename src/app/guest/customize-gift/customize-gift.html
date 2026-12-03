@@ -1,0 +1,101 @@
+<div class="custom-page">
+
+    <!-- TOP HEADER -->
+    <div class="top-head">
+        <span class="pill">✨ Make It Yours ✨</span>
+        <h1>Design Your <span class="pink">Dream Gift Box</span> 🎁</h1>
+        <p>Create a gift they will never forget - in just 3 fun steps!</p>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps">
+        <div class="step active"><span>1</span> Choose Box</div>
+        <div class="line"></div>
+        <div class="step" [class.active]="selectedBox"><span>2</span> Personalise</div>
+        <div class="line"></div>
+        <div class="step" [class.active]="yourName"><span>3</span> Preview & Add</div>
+    </div>
+
+    <div class="main-grid">
+
+        <!-- LEFT - LIVE PREVIEW -->
+        <div class="preview-card">
+            <div class="preview-badge">🔴 LIVE PREVIEW</div>
+
+            <div class="gift-visual" [style.background]="selectedTheme">
+                <div class="ribbon">🎀</div>
+                <div class="box-emoji">{{ selectedBox ? selectedBox.emoji : '🎁' }}</div>
+                <div class="preview-name">{{ yourName || 'Your Name Here' }}</div>
+                <div class="preview-msg">{{ yourMessage || 'Your sweet message will appear here...' }}</div>
+            </div>
+
+            <div class="preview-info">
+                <h3>{{ selectedBox ? selectedBox.name : 'Pick a Box to Start!' }}</h3>
+                <p>{{ selectedBox ? selectedBox.desc : 'Choose from Love, Birthday, Shaadi & more below 👇' }}</p>
+                <div class="preview-price">
+                    <span>Total:</span>
+                    <b>₹{{ totalPrice }}</b>
+                </div>
+            </div>
+
+            <button class="add-btn" (click)="addToCart()">🛒 Add to Cart - ₹{{ totalPrice }}</button>
+            <p class="delivery">🚚 Free Delivery • 🎀 Free Gift Wrap • 💌 Free Card</p>
+        </div>
+
+        <!-- RIGHT - CUSTOMIZE -->
+        <div class="right-side">
+
+            <!-- STEP 1 - CHOOSE BOX -->
+            <div class="section">
+                <h2>1. Choose Your Box 💝</h2>
+                <div class="box-grid">
+                    <div class="mini-card" *ngFor="let box of boxes" [class.selected]="selectedBox?.name === box.name"
+                        (click)="selectBox(box)">
+                        <div class="mini-img">{{ box.emoji }}</div>
+                        <b>{{ box.name }}</b>
+                        <span>{{ box.desc }}</span>
+                        <div class="mini-price">₹{{ box.price }}</div>
+                        <button>{{ selectedBox?.name === box.name ? '✅ Selected' : 'Select ❤️' }}</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2 - THEME COLOUR -->
+            <div class="section">
+                <h2>2. Pick a Theme Colour 🎨</h2>
+                <div class="themes">
+                    <div class="theme" *ngFor="let t of themes" [style.background]="t.color"
+                        [class.active]="selectedTheme === t.color" (click)="selectedTheme = t.color">
+                        {{ t.name }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3 - PERSONALISE -->
+            <div class="section">
+                <h2>3. Make It Personal 💌</h2>
+                <label>✍️ Name on Box</label>
+                <input [(ngModel)]="yourName" placeholder="Ex: For My Cutie Priya ❤️" maxlength="20">
+
+                <label>💬 Your Message</label>
+                <textarea [(ngModel)]="yourMessage"
+                    placeholder="Ex: Happy Birthday my love! You mean the world to me..." rows="3"></textarea>
+
+                <label>📸 Upload Your Photo <span class="optional">(Optional)</span></label>
+                <div class="upload" (click)="fileInput.click()">
+                    <input #fileInput type="file" hidden (change)="onPhoto($event)">
+                    <span *ngIf="!photoUrl">📷 Click to Upload Photo<br><small>JPG, PNG - It will be printed on
+                            box</small></span>
+                    <img *ngIf="photoUrl" [src]="photoUrl" class="uploaded">
+                </div>
+
+                <label>🎁 Occasion</label>
+                <div class="occasions">
+                    <button *ngFor="let o of occasions" [class.active]="occasion===o" (click)="occasion=o">{{ o
+                        }}</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

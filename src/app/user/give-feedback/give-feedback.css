@@ -1,0 +1,152 @@
+.feedback-page {
+    min-height: 100vh;
+    background: #fffaf8;
+    padding: 45px 7%;
+    font-family: Arial, sans-serif;
+    color: #493139;
+}
+
+.feedback-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.small-heading {
+    color: #b47a86;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feedback-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #713e50;
+    margin: 12px 0;
+}
+
+.feedback-heading p:last-child {
+    color: #8d777e;
+}
+
+.feedback-card,
+.thank-you-card {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(100, 55, 65, 0.07);
+}
+
+.feedback-card h2,
+.thank-you-card h2 {
+    color: #713e50;
+    font-family: Georgia, serif;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #634653;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #ead5da;
+    border-radius: 7px;
+    background: #fffdfc;
+    outline: none;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #b47a86;
+}
+
+.stars {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.stars button {
+    border: none;
+    background: transparent;
+    color: #d8c4c9;
+    font-size: 35px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.stars button.selected {
+    color: #d6a33e;
+}
+
+.rating-group p {
+    color: #a58b92;
+    font-size: 12px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #9b5268;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #713e50;
+}
+
+.thank-you-card {
+    text-align: center;
+    padding: 55px 35px;
+}
+
+.thank-icon {
+    font-size: 60px;
+    color: #b47a86;
+    margin-bottom: 15px;
+}
+
+.thank-you-card p {
+    color: #8d777e;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+    .feedback-page {
+        padding: 30px 5%;
+    }
+
+    .feedback-heading h1 {
+        font-size: 30px;
+    }
+
+    .feedback-card,
+    .thank-you-card {
+        padding: 23px;
+    }
+}

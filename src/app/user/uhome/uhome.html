@@ -1,0 +1,221 @@
+<div class="home">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="welcome-badge">♡ Welcome to Your Gift Space</span>
+
+            <p class="small-heading">MAKE EVERY MOMENT SPECIAL</p>
+
+            <h1>
+                Thoughtful Gifts,<br>
+                <span>Beautiful Memories.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover meaningful gifts, add your personal touch
+                and make every celebration unforgettable.
+            </p>
+
+            <div class="hero-buttons">
+                <a routerLink="/user/browse-gift" class="primary-btn">
+                    Explore Gifts <span>→</span>
+                </a>
+
+                <a routerLink="/user/customize-gift" class="secondary-btn">
+                    Create Your Own ♡
+                </a>
+            </div>
+
+            <div class="hero-features">
+                <div>
+                    <span>✦</span>
+                    <p>Made Personal</p>
+                </div>
+                <div>
+                    <span>♡</span>
+                    <p>Made With Love</p>
+                </div>
+                <div>
+                    <span>✧</span>
+                    <p>Made For You</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="image-decoration"></div>
+            <img src="imgg.jpg" alt="Beautiful personalized gifts">
+
+            <div class="floating-note">
+                <span>♡</span>
+                <div>
+                    <b>A little something special</b>
+                    <small>Just for someone special</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CATEGORY SECTION -->
+    <section class="category-section">
+
+        <div class="section-heading">
+            <span class="mini-label">FIND THE PERFECT GIFT</span>
+            <h2>Shop by <span>Occasion</span></h2>
+            <p>Every celebration deserves something special.</p>
+        </div>
+
+        <div class="categories">
+
+            <div class="cat-card" *ngFor="let c of categories" [style.background]="c.color">
+
+                <div class="cat-icon">{{ c.icon }}</div>
+
+                <h3>{{ c.name }}</h3>
+
+                <a routerLink="/user/browse-gift">
+                    Explore Collection →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED GIFTS -->
+    <section class="featured-section">
+
+        <div class="section-heading">
+            <span class="mini-label">OUR CUSTOMERS' FAVOURITES</span>
+            <h2>Gifts Worth <span>Remembering</span></h2>
+            <p>A little inspiration for your next special surprise.</p>
+        </div>
+
+        <div class="gift-grid">
+
+            <div class="gift-card" *ngFor="let g of gifts">
+
+                <div class="gift-img">
+
+                    <img [src]="g.image" [alt]="g.name">
+
+                    <span class="tag">{{ g.tag }}</span>
+
+                </div>
+
+                <div class="gift-info">
+
+                    <h3>{{ g.name }}</h3>
+
+                    <div class="price">
+                        <b>₹{{ g.price }}</b>
+                        <s>₹{{ g.oldPrice }}</s>
+
+                        <span class="off">
+                            SAVE ₹{{ g.oldPrice - g.price }}
+                        </span>
+                    </div>
+
+                    <div class="card-btns">
+
+                        <a routerLink="/user/customize-gift" class="customize-btn">
+                            Customize
+                        </a>
+
+                        <a routerLink="/user/browse-gift" class="view-btn">
+                            View Gift →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="view-all">
+            <a routerLink="/user/browse-gift">
+                Explore All Gifts →
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- PERSONALIZATION BANNER -->
+    <section class="personalize-banner">
+
+        <div class="personalize-content">
+            <span>MAKE IT UNIQUELY YOURS ♡</span>
+
+            <h2>Because Every Gift<br>Should Tell a Story.</h2>
+
+            <p>
+                Add names, photographs and heartfelt messages
+                to create a gift that feels truly personal.
+            </p>
+
+            <a routerLink="/user/customize-gift">
+                Personalize Your Gift →
+            </a>
+        </div>
+
+        <div class="personalize-icon">
+            🎀
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+
+        <div class="section-heading">
+            <span class="mini-label">SIMPLE & SPECIAL</span>
+            <h2>How It <span>Works</span></h2>
+            <p>Your perfect gift is just three steps away.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-icon">🎁</div>
+                <h3>Choose Your Gift</h3>
+                <p>Explore our collection and find something special.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-icon">💌</div>
+                <h3>Add Your Touch</h3>
+                <p>Personalize it with photos, names and messages.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-icon">🚚</div>
+                <h3>Make Someone Smile</h3>
+                <p>Place your order and let us deliver the happiness.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM MESSAGE -->
+    <section class="bottom-message">
+        <span>♡</span>
+        <h2>Make someone feel special today.</h2>
+        <p>It's not just a gift. It's a memory wrapped with love.</p>
+    </section>
+
+</div>

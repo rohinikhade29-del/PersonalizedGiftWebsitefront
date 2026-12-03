@@ -1,0 +1,83 @@
+<div class="wrap-track">
+
+    <!-- HERO - MOTHA -->
+    <div class="hero">
+        <div class="hero-left">
+            <span class="pill">✦ LIVE TRACKING ✦</span>
+            <h1>Where is your<br><span>Surprise?</span></h1>
+            <p>Your gift is on its way, packed with love.<br>Track it live, step by step.</p>
+        </div>
+        <div class="hero-right">🎁</div>
+    </div>
+
+    <!-- SEARCH - MOTHA -->
+    <div class="search-big">
+        <div class="search-row">
+            <span class="icon">🔍</span>
+            <input [(ngModel)]="orderId" (keyup.enter)="trackOrder()" placeholder="Enter Order ID  •  WW1001" />
+            <button (click)="trackOrder()">TRACK NOW →</button>
+        </div>
+        <div class="demo">
+            <span>Try Live Demo:</span>
+            <button (click)="orderId='WW1001'; trackOrder()">WW1001 - Shipped</button>
+            <button (click)="orderId='WW1002'; trackOrder()">WW1002 - Packed</button>
+            <button (click)="orderId='WW1003'; trackOrder()">WW1003 - Delivered</button>
+        </div>
+    </div>
+
+    <div *ngIf="notFound" class="not-found">
+        <h2>😕 Order Not Found</h2>
+        <p>Order ID chukicha ahe. Parat check karun tak.</p>
+    </div>
+
+    <!-- RESULT - MOTHA CARD -->
+    <div *ngIf="order" class="result">
+
+        <div class="top-card">
+            <div class="left">
+                <div class="big-emoji">{{ order.image }}</div>
+                <div>
+                    <span class="order-id">ORDER #{{ order.id }}</span>
+                    <h2>{{ order.product }}</h2>
+                    <p class="meta">Ordered on {{ order.date }} • 📍 {{ order.address }}</p>
+                    <div class="badges">
+                        <span class="badge green">● {{ steps[order.status].label }}</span>
+                        <span class="badge">Expected: {{ order.delivery }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="right">
+                <span class="price">₹{{ order.price }}</span>
+                <span class="paid">✓ Paid</span>
+            </div>
+        </div>
+
+        <!-- PROGRESS BAR MOTHA -->
+        <div class="progress-section">
+            <div class="progress-head">
+                <h3>Delivery Progress</h3>
+                <b>{{ getProgress() | number:'1.0-0' }}% Completed</b>
+            </div>
+            <div class="bar">
+                <div class="fill" [style.width.%]="getProgress()"></div>
+            </div>
+        </div>
+
+        <!-- TIMELINE - AADVA (Horizontal) -->
+        <div class="timeline">
+            <div *ngFor="let step of steps; let i = index" class="step" [class.done]="i <= order.status"
+                [class.active]="i === order.status">
+                <div class="circle">{{ i <= order.status ? '✓' : step.icon }}</div>
+                        <b>{{ step.label }}</b>
+                        <span>{{ step.desc }}</span>
+                        <small *ngIf="i === order.status">• LIVE NOW</small>
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div>💬 <b>Need Help?</b> Chat with WrapWish Team</div>
+                <div>📞 1800-XXX-XXXX &nbsp; | &nbsp; ✉️ hello@wrapwish.in</div>
+            </div>
+
+        </div>
+    </div>

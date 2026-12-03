@@ -1,0 +1,158 @@
+.details-page {
+    background: white;
+    padding: 15px 20px;
+    background: #FFF0F5;
+}
+
+.details-container {
+    max-width: 950px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.left-image {
+    flex: 0 0 380px;
+}
+
+.left-image img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.right-details {
+    flex: 1;
+}
+
+.breadcrumb {
+    color: #6b2f2f;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.title {
+    font-size: 24px;
+    color: #3d1a1a;
+    line-height: 1.2;
+    margin: 5px 0;
+}
+
+.rating {
+    font-size: 14px;
+}
+
+.rating span {
+    font-size: 18px;
+    color: #333;
+}
+
+.price {
+    color: #b91c1c;
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.features-title {
+    font-size: 16px;
+    margin: 12px 0 6px 0;
+}
+
+.features-list {
+    font-size: 13px;
+    line-height: 1.6;
+    padding-left: 0;
+    list-style: none;
+}
+
+.features-list li {
+    margin-bottom: 3px;
+}
+
+.qty-label {
+    font-size: 13px;
+    margin: 10px 0 5px 0;
+}
+
+.qty.box {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    background: #eba3b4;
+    color: #fff;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.qty-num {
+    font-size: 14px;
+    color: #000;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.add-btn {
+    background: #f8a4b8;
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-btn {
+    background: #d6336c;
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delivery-note {
+    color: #6b2f2f;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .details-container {
+        flex-direction: column;
+    }
+
+    .left-image {
+        flex: 1;
+        width: 100%;
+    }
+
+    .left-image img {
+        height: auto;
+        width: 100%;
+    }
+}

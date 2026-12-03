@@ -1,0 +1,123 @@
+.login-split {
+    display: flex;
+    min-height: calc(100vh - 70px);
+    font-family: Arial, sans-serif;
+}
+
+/* LEFT SIDE - Baby Pink */
+.left-panel {
+    flex: 1;
+    background: linear-gradient(135deg, #FFF0F5, #FFE4EC);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.left-panel h1 {
+    color: #FF8FAB;
+    font-size: 32px;
+    margin: 0;
+}
+
+.left-panel h2 {
+    font-size: 36px;
+    margin: 15px 0 10px 0;
+    color: #111;
+}
+
+.left-panel p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.badge {
+    background: white;
+    color: #FF8FAB;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+    width: fit-content;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* RIGHT SIDE - White Form */
+.right-panel {
+    flex: 1;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.right-panel h2 {
+    font-size: 28px;
+    margin: 0;
+    color: #111;
+}
+
+.sub {
+    color: #777;
+    margin: 5px 0 25px 0;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #FFD1DC;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    background: #FFF8FA;
+}
+
+button {
+    width: 100%;
+    background: #FF8FAB;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #FF6B9D;
+}
+
+.link {
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+    font-size: 14px;
+}
+
+.link a {
+    color: #FF8FAB;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .login-split {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        padding: 25px;
+        text-align: center;
+        align-items: center;
+    }
+}

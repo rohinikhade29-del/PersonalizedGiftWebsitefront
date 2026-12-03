@@ -1,0 +1,58 @@
+<div class="custom-page">
+    <h2>🎁 Manage Customization</h2>
+    <p>Custom gift requests from customers</p>
+
+    <div class="top-stats">
+        <div class="stat pending" (click)="setFilter('Pending')">⏳ Pending<br><b>{{ pendingCount }}</b></div>
+        <div class="stat approved" (click)="setFilter('Approved')">✅ Approved<br><b>{{ approvedCount }}</b></div>
+        <div class="stat completed" (click)="setFilter('Completed')">🎉 Completed<br><b>{{ completedCount }}</b></div>
+        <div class="stat all" (click)="setFilter('All')">📋 All Requests<br><b>{{ requests.length }}</b></div>
+    </div>
+
+    <div class="pills">
+        <button [class.active]="filterStatus==='All'" (click)="setFilter('All')">All</button>
+        <button [class.active]="filterStatus==='Pending'" (click)="setFilter('Pending')">Pending</button>
+        <button [class.active]="filterStatus==='Approved'" (click)="setFilter('Approved')">Approved</button>
+        <button [class.active]="filterStatus==='Completed'" (click)="setFilter('Completed')">Completed</button>
+    </div>
+
+    <!-- Gift Cards - NOT Table, NOT Payment Cards -->
+    <div class="gift-grid">
+        <div class="gift-card" *ngFor="let r of filtered">
+            <div class="img-box">
+                <img [src]="r.photo" />
+                <span class="badge" [ngClass]="r.status">{{ r.status }}</span>
+            </div>
+            <div class="body">
+                <small>{{ r.id }} • {{ r.date }}</small>
+                <h3>{{ r.gift }}</h3>
+                <p><b>By:</b> {{ r.user }}</p>
+                <p class="msg">"{{ r.message }}"</p>
+                <div class="price-row">
+                    <b>₹{{ r.price }}</b>
+                    <button class="view-btn" (click)="viewReq(r)">View Details</button>
+                </div>
+                <div class="btn-row">
+                    <button class="approve" *ngIf="r.status==='Pending'" (click)="approve(r)">Approve</button>
+                    <button class="reject" *ngIf="r.status==='Pending'" (click)="reject(r)">Reject</button>
+                    <button class="complete" *ngIf="r.status==='Approved'" (click)="complete(r)">Mark Completed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p *ngIf="filtered.length===0" class="empty">No requests in this status.</p>
+
+    <div class="modal" *ngIf="selected">
+        <div class="modal-box">
+            <img [src]="selected.photo" />
+            <h3>{{ selected.gift }}</h3>
+            <p><b>ID:</b> {{ selected.id }}</p>
+            <p><b>User:</b> {{ selected.user }}</p>
+            <p><b>Message on Gift:</b> "{{ selected.message }}"</p>
+            <p><b>Price:</b> ₹{{ selected.price }}</p>
+            <p><b>Status:</b> {{ selected.status }}</p>
+            <button (click)="closeView()">Close</button>
+        </div>
+    </div>
+</div>

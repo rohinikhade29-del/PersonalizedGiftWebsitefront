@@ -1,0 +1,109 @@
+<div class="lux">
+    <div class="hero">
+        <div class="hero-text">
+            <div class="eyebrow">— WRAPWISH ATELIER • EST. 2025</div>
+            <h1>Gift Beautifully,<br><em>Love Deeply.</em></h1>
+            <p>Handcrafted, personalized gifts made with love —<br>wrapped in stories, not just paper.</p>
+            <div class="cta-row"><button class="btn-gold" routerLink="/shop">Explore Collection →</button><button
+                    class="btn-line" routerLink="/customize">✦ Create Yours</button></div>
+            <div class="avatars"><img src="https://i.pravatar.cc/40?img=32" /><img
+                    src="https://i.pravatar.cc/40?img=12" /><img src="https://i.pravatar.cc/40?img=45" /><span><b>12k+
+                        Happy
+                        Customers</b><small>★★★★★ 4.9 Rating</small></span></div>
+        </div>
+        <div class="hero-visual">
+            <div class="main-img-wrap"><img src="surprise.jpg" />
+            </div>
+            <div class="card-float top"><span>🎁</span>
+                <div><small>ORDER #WW1026</small><b>Delivered Today</b></div><i>✓</i>
+            </div>
+            <div class="card-float bottom">
+                <div class="mini-img">💝</div>
+                <div><b>Anniversary Box</b><small>₹1,499 • 4.9 ★</small></div><button>+ Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee">✦ FREE SHIPPING OVER ₹999 &nbsp; ✦ HANDWRITTEN NOTE &nbsp; ✦ PREMIUM WRAPPING &nbsp; ✦ COD
+        AVAILABLE &nbsp; ✦</div>
+
+    <!-- STATS LUXURY -->
+    <div class="lux-stats">
+        <div><span>🛍️</span>
+            <div><b>12</b>
+                <p>Total Orders</p>
+            </div>
+        </div>
+        <div><span>❤️</span>
+            <div><b>08</b>
+                <p>Wishlist</p>
+            </div>
+        </div>
+        <div><span>🎁</span>
+            <div><b>05</b>
+                <p>Gifts Sent</p>
+            </div>
+        </div>
+        <div class="gold"><span>⭐</span>
+            <div><b>250 Pts</b>
+                <p>Gold Member</p>
+            </div><button>Rewards →</button>
+        </div>
+    </div>
+
+    <!-- COLLECTIONS -->
+    <div class="section-head">
+        <div><small>CURATED FOR YOU</small>
+            <h2>Shop by Feeling</h2>
+        </div><a routerLink="/shop">View All →</a>
+    </div>
+    <div class="collections">
+        <div class="col-card"><img src="for her.jpg" />
+            <div class="col-label"><b>For Her</b><span>128 items →</span></div>
+        </div>
+        <div class="col-card"><img src="for him.jpg" />
+            <div class="col-label"><b>For Him</b><span>96 items →</span></div>
+        </div>
+        <div class="col-card"><img src="bdayy.jpg" />
+            <div class="col-label"><b>Birthday</b><span>210 items →</span></div>
+        </div>
+        <div class="col-card"><img src="anniversary.jpg" />
+            <div class="col-label"><b>Anniversary</b><span>84 items →</span></div>
+        </div>
+    </div>
+
+    <!-- ORDERS + RECOMMEND -->
+    <div class="split">
+        <div class="white-card">
+            <div class="head">
+                <h3>Your Recent Orders</h3><a routerLink="/orders">View All</a>
+            </div>
+            <div class="order" *ngFor="let o of recentOrders">
+                <img [src]="o.img" />
+                <div class="o-info"><b>{{o.name}}</b><small>{{o.id}} • {{o.date}}</small>
+                    <div class="bar">
+                        <div [style.width]="o.progress+'%'"></div>
+                    </div>
+                </div>
+                <div class="o-right"><b>{{o.price}}</b><span [ngClass]="o.status.toLowerCase()">{{o.status}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="white-card">
+            <div class="head">
+                <h3>Recommended For You</h3><a routerLink="/shop">See All</a>
+            </div>
+            <div class="rec" *ngFor="let p of suggestions">
+                <img [src]="p.img" />
+                <div><span class="tag">{{p.tag}}</span><b>{{p.name}}</b>
+                    <p><b>{{p.price}}</b> <s>{{p.old}}</s> <i>★ 4.9</i></p>
+                </div><button class="add">+</button>
+            </div>
+            <div class="vip"><span>👑 VIP OFFER</span>
+                <h3>Flat 30% Off</h3>
+                <p>Code: <b>WRAP30</b> • Ends Tonight</p><button>Claim Now</button>
+            </div>
+        </div>
+    </div>
+</div>

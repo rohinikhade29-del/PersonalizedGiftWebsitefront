@@ -1,0 +1,86 @@
+<div class="wrap">
+    <div class="toast" *ngIf="showToast">
+        <span class="toast-icon">✓</span>
+        <div class="toast-text">
+            <b>{{ toastMsg }}</b>
+            <p>Your gift is saved in your cart</p>
+        </div>
+        <a routerLink="/user/cart" class="toast-btn">View Cart →</a>
+    </div>
+    <!-- NEW HEADER -->
+    <div class="hero">
+        <div class="hero-left">
+            <span class="pill">♡ WrapWish · Saved by You</span>
+            <h1>Your Wishlist,<br><em>Beautifully Saved.</em></h1>
+            <p>Every gift you loved, in one soft place. Come back anytime and make it yours.</p>
+            <div class="hero-stats">
+                <div><b>{{ wishlistItems.length }}</b><span>Saved Gifts</span></div>
+                <div><b>Free</b><span>Gift Wrap</span></div>
+                <div><b>4.9 ★</b><span>Loved by Users</span></div>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="personalized.jpg" alt="Gift">
+            <div class="hero-card">
+                <span>♡</span>
+                <div><b>7 Gifts Saved</b>
+                    <p>Ready to surprise someone</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+        <div class="card" *ngFor="let item of wishlistItems">
+            <div class="img-box">
+                <img [src]="item.image" [alt]="item.name">
+                <span class="tag">{{ item.tag }}</span>
+                <button class="heart" (click)="removeFromWishlist(item.id)">♥</button>
+            </div>
+            <div class="body">
+                <span class="cat">{{ item.category }}</span>
+                <h3>{{ item.name }}</h3>
+                <p class="desc">{{ item.desc }}</p>
+                <div class="price"><b>₹{{ item.price }}</b><s>₹{{ item.oldPrice }}</s><span class="save">Save ₹{{
+                        item.oldPrice - item.price }}</span></div>
+                <button class="add" (click)="moveToCart(item)">Add to Cart</button>
+                <button class="remove" (click)="removeFromWishlist(item.id)">Remove from wishlist</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW AFTER IMAGES -->
+    <div class="extra">
+        <h2>Make It Extra Special</h2>
+        <p class="extra-sub">Add a little more love to any gift in your wishlist</p>
+        <div class="extra-grid">
+            <div class="extra-card">
+                <div class="icon">✉️</div>
+                <h3>Handwritten Note</h3>
+                <p>Add a personal message, written by hand on premium card.</p>
+                <b>Free</b>
+            </div>
+            <div class="extra-card">
+                <div class="icon">🎀</div>
+                <h3>Luxury Wrapping</h3>
+                <p>Blush pink box, satin ribbon & dried flowers. Ready to gift.</p>
+                <b>₹99 Only</b>
+            </div>
+            <div class="extra-card">
+                <div class="icon">🚚</div>
+                <h3>Same-Day Delivery</h3>
+                <p>Order before 4 PM and surprise them today itself.</p>
+                <b>Available</b>
+            </div>
+        </div>
+
+        <div class="help">
+            <div>
+                <h3>Can't decide which gift to choose?</h3>
+                <p>Our gifting expert will help you pick the perfect one in 2 minutes.</p>
+            </div>
+            <button routerLink="/user/browse-gifts">Explore More Gifts →</button>
+        </div>
+    </div>
+</div>

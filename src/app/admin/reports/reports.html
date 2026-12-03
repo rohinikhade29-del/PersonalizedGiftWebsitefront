@@ -1,0 +1,48 @@
+<div class="reports-page">
+    <h2>📊 Reports</h2>
+    <p class="subtitle">Overview of all your offers</p>
+
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <h3>{{ totalOffers }}</h3>
+            <p>Total Offers</p>
+        </div>
+        <div class="stat-card active">
+            <h3>{{ activeOffers }}</h3>
+            <p>Active</p>
+        </div>
+        <div class="stat-card pending">
+            <h3>{{ pendingOffers }}</h3>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card expired">
+            <h3>{{ expiredOffers }}</h3>
+            <p>Expired</p>
+        </div>
+    </div>
+
+    <input class="search-box" [(ngModel)]="searchText" placeholder="🔍 Search by title or code...">
+
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Code</th>
+                <th>Discount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let o of filteredOffers">
+                <td>{{ o.title }}</td>
+                <td><b>{{ o.code }}</b></td>
+                <td>{{ o.discount }}</td>
+                <td><span class="badge" [ngClass]="o.status?.toLowerCase()">{{ o.status }}</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="no-result" *ngIf="filteredOffers.length === 0">
+        😔 No offers found for "{{ searchText }}"
+    </div>
+</div>

@@ -1,0 +1,84 @@
+.ww-navbar {
+    width: 100%;
+    background: linear-gradient(110deg, #fff8f4, #f8dfe5, #fff4ed);
+    padding: 14px 25px;
+    border-bottom: 1px solid #efd1d8;
+    box-shadow: 0 4px 15px rgba(85, 35, 50, 0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.ww-brand {
+    color: #542b39;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.ww-brand:hover {
+    color: #a64b6b;
+}
+
+.ww-brand small {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    color: #956879;
+}
+
+.ww-navbar .nav-link {
+    color: #542b39;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 9px;
+    transition: 0.3s ease;
+}
+
+.ww-navbar .nav-link:hover {
+    color: #c04f78;
+    transform: translateY(-2px);
+}
+
+.logout-btn {
+    background: #6b3047;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #a64b6b;
+}
+
+.ww-navbar .navbar-toggler {
+    border: 1px solid #b7798e;
+    box-shadow: none;
+}
+
+.ww-navbar .navbar-toggler-icon {
+    filter: brightness(0.4);
+}
+
+@media (max-width: 991px) {
+    .ww-navbar .navbar-nav {
+        padding: 15px 0;
+        align-items: stretch;
+    }
+
+    .ww-navbar .nav-link {
+        padding: 10px 15px;
+    }
+
+    .logout-btn {
+        margin: 10px 12px;
+    }
+}

@@ -1,0 +1,136 @@
+.page {
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.card {
+    flex: 1;
+    background: #f0f0ff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.card b {
+    font-size: 24px;
+}
+
+.card.green {
+    background: #e8f5e9;
+}
+
+.card.red {
+    background: #ffebee;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.controls input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.controls select {
+    padding: 10px;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: #f8f8f8;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.badge.Active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge.Blocked {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.view {
+    background: #2196f3;
+    color: #fff;
+}
+
+.block {
+    background: #ff9800;
+    color: #fff;
+}
+
+.del {
+    background: #f44336;
+    color: #fff;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+}
+
+.modal-box button {
+    background: #333;
+    color: #fff;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+}

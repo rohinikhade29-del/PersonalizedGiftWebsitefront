@@ -1,0 +1,192 @@
+:host {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.ww-footer,
+.ww-footer * {
+    box-sizing: border-box;
+}
+
+.ww-footer {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px 5% 0;
+
+    background: linear-gradient(110deg, #fff8f4, #f8dfe5, #fff4ed);
+
+    color: #542b39;
+    font-family: 'Segoe UI', sans-serif;
+
+    border-radius: 30px 30px 0 0;
+    overflow: hidden;
+    box-shadow: 0 -5px 20px rgba(80, 30, 50, 0.10);
+}
+
+/* BRAND HEADING */
+
+.ww-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.ww-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.ww-heading p {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* THREE COLUMN LAYOUT */
+
+.ww-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 55px;
+    max-width: 1250px;
+    margin: auto;
+    padding-bottom: 35px;
+}
+
+.ww-column h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.ww-underline {
+    width: 55px;
+    height: 2px;
+    background: #873e55;
+    margin-bottom: 22px;
+}
+
+/* LINKS */
+
+.ww-column a:not(.ww-contact-button) {
+    display: block;
+    width: fit-content;
+    color: #542b39;
+    text-decoration: none;
+    margin-bottom: 13px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.ww-column a:hover {
+    color: #a33f60;
+    transform: translateX(4px);
+}
+
+/* ADDRESS */
+
+.ww-address,
+.ww-message,
+.ww-contact-detail {
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 18px;
+}
+
+/* MAP */
+
+.ww-map {
+    width: 100%;
+    max-width: 390px;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(80, 30, 50, 0.15);
+}
+
+.ww-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.ww-directions {
+    margin-top: 15px;
+}
+
+/* CONTACT BUTTON */
+
+.ww-contact-button {
+    display: inline-block;
+    background: #71354b;
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.ww-contact-button:hover {
+    background: #4f2435;
+    transform: translateY(-2px);
+}
+
+.ww-social {
+    display: flex;
+    gap: 17px;
+    margin-top: 25px;
+    font-size: 23px;
+}
+
+/* COPYRIGHT */
+
+.ww-bottom {
+    border-top: 1px solid rgba(84, 43, 57, 0.2);
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.ww-bottom p {
+    margin: 0;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 768px) {
+    .ww-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ww-map {
+        max-width: 100%;
+    }
+
+    .ww-heading h2 {
+        font-size: 28px;
+    }
+
+    .ww-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .ww-footer {
+        width: calc(100% - 24px);
+        margin: 12px auto 0;
+        padding: 25px 20px 0;
+        border-radius: 22px;
+    }
+}

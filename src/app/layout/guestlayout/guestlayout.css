@@ -1,0 +1,97 @@
+.ww-navbar {
+    width: 100%;
+    background: linear-gradient(110deg, #fff8f4, #f8dfe5, #fff4ed);
+    padding: 14px 25px;
+    border-bottom: 1px solid #efd1d8;
+    box-shadow: 0 4px 15px rgba(85, 35, 50, 0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Brand */
+.ww-brand {
+    color: #542b39;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ww-brand:hover {
+    color: #a64b6b;
+}
+
+.brand-heart {
+    display: inline;
+    font-size: 25px;
+}
+
+.ww-brand small {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    color: #956879;
+}
+
+/* Navigation links */
+.ww-navbar .nav-link {
+    color: #542b39;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    transition: 0.3s ease;
+}
+
+.ww-navbar .nav-link:hover {
+    color: #c04f78;
+    transform: translateY(-2px);
+}
+
+/* Login */
+.ww-navbar .login-link {
+    margin-left: 8px;
+}
+
+/* Register button */
+.ww-navbar .register-btn {
+    background: #6b3047;
+    color: white;
+    border-radius: 25px;
+    padding: 10px 22px;
+    margin-left: 8px;
+}
+
+.ww-navbar .register-btn:hover {
+    background: #a64b6b;
+    color: white;
+}
+
+/* Mobile menu button */
+.ww-navbar .navbar-toggler {
+    border: 1px solid #b7798e;
+    box-shadow: none;
+}
+
+.ww-navbar .navbar-toggler-icon {
+    filter: brightness(0.4);
+}
+
+/* Mobile view */
+@media (max-width: 991px) {
+    .ww-navbar .navbar-nav {
+        padding: 15px 0;
+        align-items: stretch;
+    }
+
+    .ww-navbar .nav-link {
+        padding: 10px 15px;
+    }
+
+    .ww-navbar .register-btn {
+        display: inline-block;
+        width: fit-content;
+        margin: 8px 12px;
+    }
+}

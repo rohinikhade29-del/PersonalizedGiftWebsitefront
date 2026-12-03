@@ -1,0 +1,217 @@
+<div class="orders-page">
+
+    <div class="page-header">
+        <div>
+            <p class="small-heading">WRAPWISH ADMIN PANEL</p>
+            <h1>Order Fulfilment Centre</h1>
+            <p class="subtitle">Manage, monitor and update customer orders.</p>
+        </div>
+
+        <div class="order-count">
+            <span>✦</span>
+            {{ orders.length }} Total Orders
+        </div>
+    </div>
+
+    <div class="summary-row">
+
+        <div class="summary-card">
+            <div class="summary-icon">📦</div>
+            <div>
+                <p>Total Orders</p>
+                <h2>{{ orders.length }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">⏳</div>
+            <div>
+                <p>Active Orders</p>
+                <h2>{{ pendingCount }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">🎁</div>
+            <div>
+                <p>Delivered</p>
+                <h2>{{ deliveredCount }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">₹</div>
+            <div>
+                <p>Order Revenue</p>
+                <h2>₹{{ totalRevenue }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="filter-section">
+        <div>
+            <h2>All Customer Orders</h2>
+            <p>Track every gift from placement to delivery.</p>
+        </div>
+
+        <div class="filters">
+            <input type="text" [(ngModel)]="searchText" placeholder="Search order, customer or gift...">
+
+            <select [(ngModel)]="selectedStatus">
+                <option value="All">All Status</option>
+                <option *ngFor="let status of statuses" [value]="status">
+                    {{ status }}
+                </option>
+            </select>
+        </div>
+    </div>
+
+    <div class="orders-list">
+
+        <div class="empty-state" *ngIf="filteredOrders.length === 0">
+            <div class="empty-icon">📭</div>
+            <h3>No orders found</h3>
+            <p>Customer orders will appear here after they place an order.</p>
+        </div>
+
+        <div class="order-card" *ngFor="let order of filteredOrders">
+
+            <div class="order-top">
+                <div>
+                    <span class="order-label">ORDER ID</span>
+                    <h3>#{{ getOrderId(order) }}</h3>
+                </div>
+
+                <span class="status-badge" [ngClass]="{
+            'placed': order.status === 'Order Placed',
+            'processing': order.status === 'Processing',
+            'shipped': order.status === 'Shipped',
+            'delivery': order.status === 'Out for Delivery',
+            'delivered': order.status === 'Delivered',
+            'cancelled': order.status === 'Cancelled'
+          }">
+                    {{ order.status }}
+                </span>
+            </div>
+
+            <div class="order-middle">
+
+                <div class="customer-info">
+                    <div class="avatar">
+                        {{ getInitials(getCustomerName(order)) }}
+                    </div>
+
+                    <div>
+                        <h4>{{ getCustomerName(order) }}</h4>
+                        <p>Customer</p>
+                    </div>
+                </div>
+
+                <div class="gift-info">
+                    <span>GIFT ITEM</span>
+                    <h4>{{ getGiftName(order) }}</h4>
+                </div>
+
+                <div class="price-info">
+                    <span>ORDER VALUE</span>
+                    <h4>₹{{ getAmount(order) }}</h4>
+                </div>
+
+                <div class="date-info">
+                    <span>ORDER DATE</span>
+                    <h4>{{ getOrderDate(order) || 'Not available' }}</h4>
+                </div>
+
+            </div>
+
+            <div class="order-bottom">
+
+                <div class="status-update">
+                    <label>Update Order Status</label>
+
+                    <select [ngModel]="order.status" (ngModelChange)="updateStatus(order, $event)">
+                        <option *ngFor="let status of statuses" [value]="status">
+                            {{ status }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="view-btn" (click)="viewOrder(order)">
+                        View Details
+                    </button>
+
+                    <button class="delete-btn" (click)="deleteOrder(order)">
+                        Delete
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ORDER DETAILS POPUP -->
+
+<div class="modal-overlay" *ngIf="selectedOrder" (click)="closeDetails()">
+
+    <div class="details-modal" (click)="$event.stopPropagation()">
+
+        <button class="close-btn" (click)="closeDetails()">×</button>
+
+        <p class="small-heading">WRAPWISH ORDER DETAILS</p>
+        <h2>Order Information</h2>
+
+        <div class="detail-line">
+            <span>Order ID</span>
+            <strong>#{{ getOrderId(selectedOrder) }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Customer</span>
+            <strong>{{ getCustomerName(selectedOrder) }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Gift</span>
+            <strong>{{ getGiftName(selectedOrder) }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Amount</span>
+            <strong>₹{{ getAmount(selectedOrder) }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Quantity</span>
+            <strong>{{ selectedOrder.quantity || selectedOrder.gift?.quantity || 1 }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Email</span>
+            <strong>{{ selectedOrder.email || selectedOrder.customer?.email || 'Not available' }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Phone</span>
+            <strong>{{ selectedOrder.phone || selectedOrder.mobile || 'Not available' }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Address</span>
+            <strong>{{ selectedOrder.address || 'Not available' }}</strong>
+        </div>
+
+        <div class="detail-line">
+            <span>Status</span>
+            <strong>{{ selectedOrder.status }}</strong>
+        </div>
+
+        <button class="done-btn" (click)="closeDetails()">Close Details</button>
+
+    </div>
+</div>

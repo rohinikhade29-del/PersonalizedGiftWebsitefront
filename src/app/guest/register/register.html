@@ -1,0 +1,18 @@
+<div class="register-page">
+  <div class="register-card">
+    <div class="gift-icon">🎁</div>
+    <h2>Join WrapWish!</h2>
+    <p class="sub">Create your free account in 30 seconds</p>
+    <form (ngSubmit)="onRegister()">
+      <label>Full Name</label>
+      <input type="text" [(ngModel)]="user.name" name="name" placeholder="Your full name" required>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="user.email" name="email" placeholder="Your email" required>
+      <label>Password</label>
+      <input type="password" [(ngModel)]="user.password" name="password" placeholder="Create password" required>
+      <button type="submit">Create My Account ✨</button>
+    </form>
+    <p class="link">Already have account? <a routerLink="/login">Login Here</a></p>
+    <p class="note">By registering, you agree to our Terms & Privacy Policy</p>
+  </div>
+</div>

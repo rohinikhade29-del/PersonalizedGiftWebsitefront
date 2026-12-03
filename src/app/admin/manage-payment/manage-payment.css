@@ -1,0 +1,197 @@
+.pay-page {
+    padding: 20px;
+    background: #f6f7fb;
+    border-radius: 12px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-box {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 14px;
+    text-align: right;
+}
+
+.total-box h1 {
+    margin: 0;
+    color: #4ade80;
+}
+
+.methods {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.m-card {
+    flex: 1;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 5px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.m-card.upi {
+    border-color: #8b5cf6;
+}
+
+.m-card.card-pay {
+    border-color: #2196f3;
+}
+
+.m-card.cod {
+    border-color: #ff9800;
+}
+
+.m-card.bank {
+    border-color: #00b894;
+}
+
+.pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.pills button {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.pills button.active {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.search {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.pay-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pay-card {
+    background: #fff;
+    padding: 14px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon {
+    font-size: 26px;
+    background: #f0f0ff;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.amt {
+    font-size: 18px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.badge.Success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge.Pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge.Failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge.Refunded {
+    background: #e2e3ff;
+    color: #383d7a;
+}
+
+.actions button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #2196f3;
+    color: #fff;
+    margin-left: 5px;
+}
+
+.actions .refund {
+    background: #ff9800;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+}
+
+.modal-box button {
+    background: #333;
+    color: #fff;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+}

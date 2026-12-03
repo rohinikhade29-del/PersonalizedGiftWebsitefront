@@ -1,0 +1,218 @@
+.offers-page {
+    padding: 25px;
+    font-family: Arial;
+    background: #f6f5f4;
+    min-height: 100vh;
+}
+
+.offers-title {
+    background: rgb(239, 210, 187);
+}
+
+.offers-title h1 {
+    font-size: 36px;
+    margin: 0;
+    color: #222;
+    background: transparent;
+}
+
+.offers-title p {
+    color: #666;
+}
+
+.add-btn {
+    background: linear-gradient(90deg, #ff6b00, #ff3d00);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.offer-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #ff6b00;
+    transition: 0.3s;
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.discount-badge {
+    background: #ffe0cc;
+    color: #ff3d00;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.offer-card h2 {
+    margin: 12px 0 5px;
+    font-size: 21px;
+}
+
+.product {
+    color: #777;
+    margin: 0;
+}
+
+.coupon-box {
+    background: #fff8e1;
+    border: 2px dashed #ffb300;
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coupon-box span {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.coupon-box b {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.valid {
+    font-size: 13px;
+    color: #999;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.status {
+    background: #e6ffe6;
+    color: #0a9d0a;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #b77900;
+}
+
+.edit {
+    background: #2196f3;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete {
+    background: #ffe8e8;
+    color: #f44336;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.form-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+}
+
+.form-card h3 {
+    margin-top: 0;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.save-btn {
+    background: #ff6b00;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #eee;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 13px 18px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-box:focus {
+    border-color: #ff6b00;
+    box-shadow: 0 0 0 3px #ffe0cc;
+}
+
+.copy-btn {
+    background: #ff6b00;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 8px;
+}

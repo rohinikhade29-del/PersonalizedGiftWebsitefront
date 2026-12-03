@@ -1,0 +1,72 @@
+<div class="contact-page">
+    <div class="contact-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="left-box">
+            <h2>Get In Touch</h2>
+            <p>We'd love to hear from you! Whether you have a question about your order, a custom gift idea, or just
+                want to say hello.</p>
+
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <div>
+                    <b>Our Address</b><br>
+                    <span>Omerga, Maharashtra, India</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">📞</span>
+                <div>
+                    <b>Phone</b><br>
+                    <span>+91 95794 63088</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">✉️</span>
+                <div>
+                    <b>Email</b><br>
+                    <span>wrapwish.official@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">🕐</span>
+                <div>
+                    <b>Working Hours</b><br>
+                    <span>Mon - Sat: 9 AM - 9 PM</span>
+                </div>
+            </div>
+
+            <div class="social">
+                <span>Follow Us: </span>
+                <b>Instagram | Facebook | WhatsApp</b>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-box">
+            <h2>Send Us a Message</h2>
+            <p class="sub">Fill the form and we will reply within 24 hours</p>
+
+            <form (ngSubmit)="sendMessage()">
+                <label>Your Name</label>
+                <input type="text" [(ngModel)]="name" name="name" placeholder="Enter your name" required>
+
+                <label>Email Address</label>
+                <input type="email" [(ngModel)]="email" name="email" placeholder="Enter your email" required>
+
+                <label>Subject</label>
+                <input type="text" [(ngModel)]="subject" name="subject" placeholder="What is this about?">
+
+                <label>Your Message</label>
+                <textarea [(ngModel)]="message" name="message" rows="4" placeholder="Write your message here..."
+                    required></textarea>
+
+                <button type="submit">Send Message 💌</button>
+            </form>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,155 @@
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span>🎀</span>
+            <h2>WrapWish</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="menu">
+            <a routerLink="/admin/dashboard" class="active">⌂ Dashboard</a>
+            <a routerLink="/admin/products">🎁 Manage Products</a>
+            <a routerLink="/admin/orders">📦 Manage Orders</a>
+            <a routerLink="/admin/customers">👥 Customers</a>
+            <a routerLink="/admin/feedback">⭐ Feedback</a>
+        </nav>
+
+        <a routerLink="/admin-login" class="logout">↩ Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back! Here's what's happening at WrapWish.</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>👩🏻‍💻</span>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Store Manager</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <p>Total Orders</p>
+                <h2>{{ totalOrders }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p>Total Customers</p>
+                <h2>{{ totalCustomers }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎁</div>
+                <p>Total Products</p>
+                <h2>{{ totalProducts }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <p>Total Feedback</p>
+                <h2>{{ totalFeedback }}</h2>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-section">
+            <h2>Quick Management</h2>
+
+            <div class="quick-grid">
+
+                <a routerLink="/admin/products" class="quick-card">
+                    <span>🎁</span>
+                    <h3>Manage Products</h3>
+                    <p>Add, edit and delete gift boxes.</p>
+                </a>
+
+                <a routerLink="/admin/orders" class="quick-card">
+                    <span>📦</span>
+                    <h3>Manage Orders</h3>
+                    <p>View and update customer orders.</p>
+                </a>
+
+                <a routerLink="/admin/customers" class="quick-card">
+                    <span>👥</span>
+                    <h3>Customers</h3>
+                    <p>View registered customer details.</p>
+                </a>
+
+                <a routerLink="/admin/feedback" class="quick-card">
+                    <span>⭐</span>
+                    <h3>Customer Feedback</h3>
+                    <p>Read customer reviews and ratings.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Recent Orders -->
+        <section class="orders-section">
+
+            <div class="section-heading">
+                <h2>Recent Orders</h2>
+                <a routerLink="/admin/orders">View All →</a>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Gift Box</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let order of recentOrders">
+                            <td>{{ order.orderId }}</td>
+                            <td>{{ getCustomerName(order) }}</td>
+                            <td>{{ getGiftName(order) }}</td>
+                            <td>₹{{ order.total }}</td>
+                            <td>
+                                <span class="status">
+                                    {{ getStatus(order) }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr *ngIf="recentOrders.length === 0">
+                            <td colspan="5" class="empty">
+                                No orders available yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 WrapWish | Admin Panel
+        </footer>
+
+    </main>
+</div>

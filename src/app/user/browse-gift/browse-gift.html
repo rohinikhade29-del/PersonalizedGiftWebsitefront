@@ -1,0 +1,213 @@
+<div class="browse-page">
+
+    <!-- HERO SECTION -->
+    <section class="browse-hero">
+        <div class="hero-content">
+            <span class="eyebrow">THE ART OF GIFTING</span>
+            <h1>Find the gift<br>that says <em>it all.</em></h1>
+            <p>
+                Thoughtfully chosen surprises, beautiful little details
+                and unforgettable moments — all wrapped with love.
+            </p>
+
+            <a href="#gift-collection" class="hero-btn">
+                Explore the collection <span>→</span>
+            </a>
+
+            <div class="hero-note">
+                <span>✦</span> Made personal. Made memorable.
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="surprise1.jpg" alt="Beautiful gift arrangement">
+            <div class="image-caption">
+                <span>GIFT WITH LOVE</span>
+                <strong>Little things. Big feelings.</strong>
+            </div>
+        </div>
+
+        <div class="hero-decoration">W</div>
+    </section>
+
+    <!-- PROMISE STRIP -->
+    <section class="promise-strip">
+        <div><span>✧</span> Thoughtfully curated gifts</div>
+        <div><span>♡</span> Personalised with love</div>
+        <div><span>✦</span> Made for every occasion</div>
+    </section>
+
+    <!-- OCCASIONS -->
+    <section class="occasion-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">A GIFT FOR EVERY FEELING</span>
+                <h2>Shop by <em>occasion</em></h2>
+            </div>
+            <p>Because every special moment deserves a little magic.</p>
+        </div>
+
+        <div class="occasion-grid">
+            <div class="occasion-card birthday" (click)="selectCategory('Birthday')">
+                <span>🎂</span>
+                <div>
+                    <small>MAKE IT SPECIAL</small>
+                    <h3>Birthday</h3>
+                    <p>Celebrate their day →</p>
+                </div>
+            </div>
+
+            <div class="occasion-card anniversary" (click)="selectCategory('Anniversary')">
+                <span>♡</span>
+                <div>
+                    <small>MADE FOR TWO</small>
+                    <h3>Anniversary</h3>
+                    <p>Celebrate your story →</p>
+                </div>
+            </div>
+
+            <div class="occasion-card wedding" (click)="selectCategory('Wedding')">
+                <span>💍</span>
+                <div>
+                    <small>FOREVER BEGINS</small>
+                    <h3>Wedding</h3>
+                    <p>For their new chapter →</p>
+                </div>
+            </div>
+
+            <div class="occasion-card friendship" (click)="selectCategory('Friendship')">
+                <span>🦋</span>
+                <div>
+                    <small>JUST BECAUSE</small>
+                    <h3>Friendship</h3>
+                    <p>For your favourite people →</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT COLLECTION -->
+    <section class="collection-section" id="gift-collection">
+
+        <div class="collection-heading">
+            <div>
+                <span class="eyebrow">THE WRAPWISH EDIT</span>
+                <h2>Gifts worth <em>remembering.</em></h2>
+                <p>Discover something beautiful for someone special.</p>
+            </div>
+
+            <div class="collection-count">
+                <span>✧</span>
+                A LITTLE HAPPINESS
+            </div>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="filter-area">
+            <div class="category-tabs">
+                <button *ngFor="let category of categories" [class.active]="selectedCategory === category.name"
+                    (click)="selectCategory(category.name)">
+                    {{ category.icon }} {{ category.name }}
+                </button>
+            </div>
+
+            <div class="search-sort">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" placeholder="Search your perfect gift..." [(ngModel)]="searchText">
+                </div>
+
+                <select [(ngModel)]="sortBy">
+                    <option value="featured">Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-count">
+            Showing {{ filteredGifts.length }} beautiful gifts
+        </div>
+
+        <!-- PRODUCT CARDS -->
+        <div class="gift-grid">
+
+            <article class="gift-card" *ngFor="let gift of filteredGifts">
+
+                <div class="gift-image">
+                    <img [src]="gift.image" [alt]="gift.name">
+
+                    <span class="gift-tag">{{ gift.tag }}</span>
+
+                    <button class="quick-add" (click)="addToCart(gift)">
+                        +
+                    </button>
+                </div>
+
+                <div class="gift-info">
+                    <span class="gift-category">{{ gift.category }}</span>
+
+                    <h3>{{ gift.name }}</h3>
+
+                    <p>{{ gift.description }}</p>
+
+                    <div class="gift-bottom">
+                        <div class="price">
+                            <strong>₹{{ gift.price }}</strong>
+                            <del>₹{{ gift.oldPrice }}</del>
+                        </div>
+
+                        <button class="add-btn" (click)="addToCart(gift)">
+                            Add to bag <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="empty-state" *ngIf="filteredGifts.length === 0">
+            <span>♡</span>
+            <h3>No gifts found</h3>
+            <p>Try another search or choose a different category.</p>
+            <button (click)="searchText = ''; selectCategory('All Gifts')">
+                View all gifts
+            </button>
+        </div>
+
+    </section>
+
+    <!-- PERSONALISATION BANNER -->
+    <section class="personal-banner">
+        <div class="personal-image">
+            <img src="surprise2.jpg" alt="Personalised gift box">
+        </div>
+
+        <div class="personal-content">
+            <span class="eyebrow">A LITTLE MORE PERSONAL</span>
+            <h2>Not just a gift.<br><em>A memory made yours.</em></h2>
+            <p>
+                Add names, photographs and heartfelt messages.
+                Turn an ordinary present into something they will treasure.
+            </p>
+            <a routerLink="/user/customize-gift" class="personal-btn">
+                Create your own gift <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- BOTTOM QUOTE -->
+    <section class="closing-section">
+        <span>✧</span>
+        <h2>It's not about the gift.<br><em>It's about how it makes them feel.</em></h2>
+        <p>Make someone's day a little more beautiful with WrapWish.</p>
+    </section>
+
+    <!-- ADD TO CART MESSAGE -->
+    <div class="toast-message" *ngIf="addedMessage">
+        <span>✓</span> {{ addedMessage }}
+    </div>
+
+</div>

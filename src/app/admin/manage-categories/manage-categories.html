@@ -1,0 +1,85 @@
+<div class="category-page">
+
+    <div class="header">
+        <div>
+            <span class="subtitle">WRAPWISH ADMIN PANEL</span>
+            <h1>Category Collection</h1>
+            <p>Organize your gifts into beautiful collections.</p>
+        </div>
+
+        <div class="count-box">
+            <span>{{ categories.length }}</span>
+            <small>Total Categories</small>
+        </div>
+    </div>
+
+    <div class="top-section">
+        <div>
+            <h2>Your Collections</h2>
+            <p>Manage all your gifting categories here.</p>
+        </div>
+
+        <button class="add-btn" (click)="resetForm()">
+            + Add New Category
+        </button>
+    </div>
+
+    <div class="category-form">
+        <h3>{{ editId !== null ? 'Update Collection' : 'Create New Collection' }}</h3>
+
+        <form (ngSubmit)="addCategory()">
+            <div class="form-grid">
+                <div>
+                    <label>Category Name</label>
+                    <input type="text" [(ngModel)]="categoryName" name="categoryName" placeholder="e.g. Birthday Gifts"
+                        required>
+                </div>
+
+                <div>
+                    <label>Category Description</label>
+                    <input type="text" [(ngModel)]="categoryDescription" name="categoryDescription"
+                        placeholder="Write a short description">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">
+                    {{ editId !== null ? 'Save Changes' : 'Create Category' }}
+                </button>
+
+                <button type="button" class="clear-btn" (click)="resetForm()">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="collection-grid">
+
+        <div class="collection-card" *ngFor="let category of categories; let i = index">
+
+            <div class="card-top">
+                <span class="number">0{{ i + 1 }}</span>
+                <img class="category-img" [src]="category.image" [alt]="category.name">
+            </div>
+
+            <h3>{{ category.name }}</h3>
+
+            <p>{{ category.description || 'A special collection of thoughtful gifts.' }}</p>
+
+            <div class="card-actions">
+                <button class="edit-btn" (click)="editCategory(category)">Edit</button>
+                <button class="delete-btn" (click)="deleteCategory(category.id)">Delete</button>
+            </div>
+
+        </div>
+
+        <div class="empty-state" *ngIf="categories.length === 0">
+            <span>🌸</span>
+            <h3>No Categories Yet</h3>
+            <p>Create your first gift collection.</p>
+        </div>
+
+    </div>
+
+</div>

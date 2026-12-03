@@ -1,0 +1,43 @@
+.navbar,
+header,
+nav,
+.header,
+.top-nav,
+footer,
+.footer,
+.footer-section {
+    background: linear-gradient(90deg, #A64B6B, #D97A9A);
+    background-color: #A64B6B;
+    color: white;
+}
+
+.navbar a,
+header a,
+nav a,
+footer a {
+    color: white;
+}
+
+
+/* REMOVE LEFT GAP - FINAL FIX */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+app-footer {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}

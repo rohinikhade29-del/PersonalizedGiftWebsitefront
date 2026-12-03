@@ -1,0 +1,176 @@
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">✦ THOUGHTFUL GIFTS, BEAUTIFUL MEMORIES ✦</span>
+
+        <h1>
+            Make Every Moment
+            <span>Unforgettable.</span>
+        </h1>
+
+        <p>
+            Find the perfect gift, personalize it with love
+            and make your special people feel truly special.
+        </p>
+
+        <div class="hero-buttons">
+            <a routerLink="/view-gifts" class="primary-btn">
+                Explore Gifts <span>→</span>
+            </a>
+
+            <a routerLink="/about" class="secondary-btn">
+                Discover Our Story
+            </a>
+        </div>
+
+        <div class="hero-note">
+            <span>♡</span> Every gift tells a beautiful story.
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="img12.jpg" alt="Beautiful personalized gift hamper">
+        <div class="floating-note">
+            <span>♡</span>
+            Made with love
+        </div>
+    </div>
+
+</section>
+
+<!-- TRUST STRIP -->
+
+<section class="trust-strip">
+    <div>♡ Personalised with Care</div>
+    <div>✦ Beautiful Gift Hampers</div>
+    <div>🎀 Special for Every Occasion</div>
+</section>
+
+<!-- FEATURED CATEGORIES -->
+
+<section class="categories-section">
+
+    <div class="section-heading">
+        <span class="section-tag">FIND SOMETHING SPECIAL</span>
+        <h2>Gifts for Every Occasion</h2>
+        <p>Whatever the celebration, there's a little something waiting for you.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <a routerLink="/categories" class="category-card">
+            <img src="/birthday.jpg" alt="Birthday gifts">
+            <div class="category-overlay">
+                <h3>Birthday Gifts</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a routerLink="/categories" class="category-card">
+            <img src="/love.jpg" alt="Love gifts">
+            <div class="category-overlay">
+                <h3>Love & Romance</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a routerLink="/categories" class="category-card">
+            <img src="/wedding.jpg" alt="Wedding gifts">
+            <div class="category-overlay">
+                <h3>Wedding Gifts</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a routerLink="/categories" class="category-card">
+            <img src="/selfcare.jpg" alt="Self care gifts">
+            <div class="category-overlay">
+                <h3>Self-Care Hampers</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- WHY WRAPWISH -->
+
+<section class="why-section">
+
+    <div class="why-image">
+        <img src="img11.jpg" alt="Personalized gift collection">
+    </div>
+
+    <div class="why-content">
+        <span class="section-tag">A LITTLE MORE PERSONAL</span>
+
+        <h2>Not Just a Gift.<br><span>A Memory to Keep.</span></h2>
+
+        <p>
+            At WrapWish, we believe the best gifts are the ones that
+            come straight from the heart. That's why we bring together
+            thoughtful gift ideas and personal touches to help you
+            celebrate the people who matter most.
+        </p>
+
+        <a routerLink="/view-gifts" class="primary-btn">
+            Find Your Perfect Gift →
+        </a>
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features-section">
+
+    <div class="section-heading">
+        <span class="section-tag">THE WRAPWISH EXPERIENCE</span>
+        <h2>What Makes Us Special?</h2>
+        <p>Little details that make your gifting experience memorable.</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card" *ngFor="let feature of features">
+            <div class="feature-icon">{{ feature.icon }}</div>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="steps-section">
+
+    <div class="section-heading">
+        <span class="section-tag">SIMPLE & SPECIAL</span>
+        <h2>How WrapWish Works</h2>
+        <p>Your perfect gift is just three steps away.</p>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step-card" *ngFor="let step of steps">
+            <span class="step-number">{{ step.number }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+        </div>
+
+    </div>
+
+    <a routerLink="/view-gifts" class="primary-btn final-shop-btn">
+        Start Gifting →
+    </a>
+
+</section>
+
+<!-- FOOTER -->

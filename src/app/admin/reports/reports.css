@@ -1,0 +1,110 @@
+.reports-page {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.subtitle {
+    color: #888;
+    margin-top: -10px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.stat-card.total h3 {
+    color: #333;
+}
+
+.stat-card.active h3 {
+    color: #22c55e;
+}
+
+.stat-card.pending h3 {
+    color: #f59e0b;
+}
+
+.stat-card.expired h3 {
+    color: #ef4444;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.report-table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.report-table th {
+    background: #fff7f0;
+    padding: 12px;
+    text-align: left;
+}
+
+.report-table td {
+    padding: 12px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.badge.active {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.badge.pending {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.badge.expired {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.no-result {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    background: #fff7f0;
+    border-radius: 15px;
+    margin-top: 10px;
+}

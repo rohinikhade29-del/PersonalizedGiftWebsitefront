@@ -1,0 +1,127 @@
+<div class="manage-container">
+
+    <div class="page-heading">
+        <div>
+            <h1>Manage Gifts 🎁</h1>
+            <p>Add and manage your personalized gift collections.</p>
+        </div>
+
+        <div class="total-count">
+            Total Gifts: {{ gifts.length }}
+        </div>
+    </div>
+
+    <!-- Add / Edit Gift Form -->
+
+    <div class="form-card">
+
+        <h2>{{ editingId !== null ? 'Edit Gift' : 'Add New Gift' }}</h2>
+
+        <form (ngSubmit)="saveGift()">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Gift Name</label>
+                    <input type="text" name="name" [(ngModel)]="gift.name" placeholder="Enter gift name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" name="price" [(ngModel)]="gift.price" placeholder="Enter price" min="1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" [(ngModel)]="gift.category" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Self-Care">Self-Care</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Festive Collection">Festive Collection</option>
+                        <option value="Chocolate Hampers">Chocolate Hampers</option>
+                        <option value="Baby Shower">Baby Shower</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Gift Image URL</label>
+                    <input type="text" name="image" [(ngModel)]="gift.image" placeholder="Enter image URL" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Gift Description</label>
+                    <textarea name="description" [(ngModel)]="gift.description"
+                        placeholder="Write a beautiful gift description..." rows="4" required>
+          </textarea>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit" class="save-btn">
+                    {{ editingId !== null ? 'Update Gift' : '+ Add Gift' }}
+                </button>
+
+                <button type="button" class="cancel-btn" (click)="resetForm()">
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Gift Products -->
+
+    <div class="products-section">
+
+        <h2>All Gift Products</h2>
+
+        <div class="gift-grid">
+
+            <div class="gift-card" *ngFor="let item of gifts">
+
+                <img [src]="item.image" [alt]="item.name">
+
+                <div class="gift-info">
+
+                    <span class="category">{{ item.category }}</span>
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>{{ item.description }}</p>
+
+                    <h4>₹{{ item.price }}</h4>
+
+                    <div class="action-buttons">
+
+                        <button class="edit-btn" (click)="editGift(item)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" (click)="deleteGift(item.id)">
+                            Delete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="empty-message" *ngIf="gifts.length === 0">
+            <span>🎁</span>
+            <h3>No Gifts Added Yet</h3>
+            <p>Add your first gift product using the form above.</p>
+        </div>
+
+    </div>
+
+</div>

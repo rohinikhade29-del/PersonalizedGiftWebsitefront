@@ -1,0 +1,454 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+.cart2 {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 24px 60px;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: white;
+    color: #111
+}
+
+.steps {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 28px
+}
+
+.steps .active {
+    color: #111;
+    font-weight: 700
+}
+
+.steps .line {
+    flex: 1;
+    height: 1px;
+    background: #eee
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 24px
+}
+
+.head h1 {
+    font-size: 42px;
+    letter-spacing: -1px
+}
+
+.head h1 sup {
+    font-size: 18px;
+    color: #aaa
+}
+
+.head a {
+    color: #111;
+    font-size: 13px
+}
+
+.empty {
+    text-align: center;
+    padding: 80px 0
+}
+
+.empty h2 {
+    font-size: 32px;
+    margin-bottom: 16px
+}
+
+.empty a {
+    background: #111;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    display: inline-block
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 32px;
+    align-items: start
+}
+
+.ship-banner {
+    background: #EEF7EE;
+    border-radius: 12px;
+    padding: 16px;
+    position: relative
+}
+
+.ship-banner p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px
+}
+
+.ship-banner>span {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    font-weight: 700;
+    font-size: 13px
+}
+
+.bar {
+    height: 6px;
+    background: #D6E8D6;
+    border-radius: 100px;
+    margin-top: 12px;
+    overflow: hidden
+}
+
+.bar div {
+    height: 100%;
+    background: #1a7a2e;
+    border-radius: 100px
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid #eee
+}
+
+.row>img {
+    width: 110px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px
+}
+
+.info {
+    flex: 1
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.top h3 {
+    font-size: 17px
+}
+
+.top p {
+    font-size: 13px;
+    color: #888;
+    margin-top: 2px
+}
+
+.gift {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFF8E6;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 14px 0;
+    cursor: pointer
+}
+
+.gift span {
+    margin-left: auto;
+    background: #111;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 11px
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 18px
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 100px
+}
+
+.qty button {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 16px
+}
+
+.qty span {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600
+}
+
+.save,
+.del {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555
+}
+
+.del {
+    color: #c00
+}
+
+.msg-card,
+.date-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 18px
+}
+
+.msg-card h3,
+.date-card h3 {
+    font-size: 16px
+}
+
+.msg-card p {
+    font-size: 12px;
+    color: #888;
+    margin: 4px 0 10px
+}
+
+.msg-card textarea {
+    width: 100%;
+    height: 70px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    resize: none;
+    outline: none;
+    font-family: inherit
+}
+
+.msg-card span {
+    font-size: 11px;
+    color: #aaa
+}
+
+.dates {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px
+}
+
+.dates button {
+    flex: 1;
+    border: 1px solid #ddd;
+    background: white;
+    padding: 12px 6px;
+    border-radius: 10px;
+    cursor: pointer
+}
+
+.dates button.active {
+    border-color: #111;
+    background: #111;
+    color: white
+}
+
+.dates button b,
+.dates button span,
+.dates button small {
+    display: block
+}
+
+.dates button span {
+    font-size: 12px;
+    margin: 2px 0
+}
+
+.dates button small {
+    font-size: 11px;
+    opacity: .7
+}
+
+.right {
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+    background: #FBFBFA
+}
+
+.right h3 {
+    font-size: 18px;
+    margin-bottom: 14px
+}
+
+.code {
+    display: flex;
+    gap: 8px
+}
+
+.code input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 100px;
+    outline: none
+}
+
+.code button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 100px;
+    cursor: pointer
+}
+
+.promo-msg {
+    font-size: 12px;
+    margin-top: 8px
+}
+
+.line-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 14px;
+    color: #444
+}
+
+.green {
+    color: #1a7a2e
+}
+
+.red {
+    color: #c00
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid #ddd;
+    font-size: 18px;
+    margin-top: 8px
+}
+
+.checkout {
+    width: 100%;
+    background: #111;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px
+}
+
+.secure {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin: 12px 0
+}
+
+.pay-icons {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 1px;
+    border-top: 1px solid #eee;
+    padding-top: 14px
+}
+
+.help {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 14px
+}
+
+.saved {
+    margin-top: 44px
+}
+
+.saved h2 {
+    font-size: 24px;
+    margin-bottom: 16px
+}
+
+.saved-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px
+}
+
+.saved-grid img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px
+}
+
+.saved-grid h4 {
+    font-size: 14px;
+    margin: 8px 0 2px
+}
+
+.saved-grid p {
+    font-size: 13px;
+    margin-bottom: 8px
+}
+
+.saved-grid button {
+    border: 1px solid #111;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 12px
+}
+
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr
+    }
+
+    .head h1 {
+        font-size: 30px
+    }
+
+    .row {
+        flex-direction: column
+    }
+
+    .row>img {
+        width: 100%;
+        height: 180px
+    }
+
+    .dates {
+        flex-wrap: wrap
+    }
+
+    .saved-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}

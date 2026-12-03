@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg ww-navbar">
+    <div class="container-fluid px-lg-5">
+
+        <!-- Brand -->
+        <a class="navbar-brand ww-brand" routerLink="/">
+            <span class="brand-heart">♡</span> WrapWish
+            <small>GIFTS MADE PERSONAL</small>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="view-gifts">View Gifts</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="categories">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="gift-details">Gift Details</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="customize">Customize Gift</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="contact">Contact Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link login-link" routerLink="login">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link register-link" routerLink="register">Register</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <router-outlet></router-outlet>
+</div>
+
+<app-footer></app-footer>

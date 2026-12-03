@@ -1,0 +1,64 @@
+<div class="page">
+    <h2>Manage Users</h2>
+
+    <!-- Stats Cards -->
+    <div class="stats">
+        <div class="card">Total Users<br><b>{{ totalUsers }}</b></div>
+        <div class="card green">Active Users<br><b>{{ activeUsers }}</b></div>
+        <div class="card red">Blocked Users<br><b>{{ blockedUsers }}</b></div>
+    </div>
+
+    <!-- Search + Filter -->
+    <div class="controls">
+        <input type="text" placeholder="🔍 Search name or email..." [(ngModel)]="searchText" (input)="applyFilter()" />
+        <select [(ngModel)]="filterStatus" (change)="applyFilter()">
+            <option value="All">All Status</option>
+            <option value="Active">Active Only</option>
+            <option value="Blocked">Blocked Only</option>
+        </select>
+    </div>
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Orders</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let u of filteredUsers">
+                <td><b>{{ u.name }}</b><br><small>{{ u.city }}</small></td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.phone }}</td>
+                <td>{{ u.orders }}</td>
+                <td><span class="badge" [ngClass]="u.status">{{ u.status }}</span></td>
+                <td>
+                    <button class="view" (click)="viewUser(u)">View</button>
+                    <button class="block" (click)="toggleBlock(u)">{{ u.status === 'Active' ? 'Block' : 'Unblock'
+                        }}</button>
+                    <button class="del" (click)="deleteUser(u.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p *ngIf="filteredUsers.length === 0" class="empty">No users found.</p>
+
+    <!-- View Popup -->
+    <div class="modal" *ngIf="selectedUser">
+        <div class="modal-box">
+            <h3>{{ selectedUser.name }}</h3>
+            <p><b>Email:</b> {{ selectedUser.email }}</p>
+            <p><b>Phone:</b> {{ selectedUser.phone }}</p>
+            <p><b>City:</b> {{ selectedUser.city }}</p>
+            <p><b>Total Orders:</b> {{ selectedUser.orders }}</p>
+            <p><b>Joined:</b> {{ selectedUser.joined }}</p>
+            <p><b>Status:</b> {{ selectedUser.status }}</p>
+            <button (click)="closeView()">Close</button>
+        </div>
+    </div>
+</div>

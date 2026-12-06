@@ -12,48 +12,58 @@ import { FormsModule } from '@angular/forms';
 export class ManagePayment implements OnInit {
   payments: any[] = [];
   filtered: any[] = [];
-  searchText: string = '';
-  filterStatus: string = 'All';
-  selectedPayment: any = null;
+  searchText = '';
+  statusFilter = 'All';
+  methodFilter = 'All';
+  selected: any = null;
+  toast = '';
+
+  chart = [
+    { day: 'Mon', val: 4200 }, { day: 'Tue', val: 6800 }, { day: 'Wed', val: 3100 },
+    { day: 'Thu', val: 8900 }, { day: 'Fri', val: 5400 }, { day: 'Sat', val: 12400 }, { day: 'Sun', val: 9800 },
+  ];
 
   ngOnInit() {
     this.payments = [
-      { id: 'PAY101', user: 'Priya Sharma', orderId: 'ORD101', amount: 1299, method: 'UPI', date: '2026-11-14', status: 'Success' },
-      { id: 'PAY102', user: 'Rahul Verma', orderId: 'ORD102', amount: 899, method: 'Card', date: '2026-11-15', status: 'Success' },
-      { id: 'PAY103', user: 'Ananya Iyer', orderId: 'ORD103', amount: 2499, method: 'COD', date: '2026-11-15', status: 'Pending' },
-      { id: 'PAY104', user: 'Aman Khan', orderId: 'ORD104', amount: 599, method: 'UPI', date: '2026-11-16', status: 'Failed' },
-      { id: 'PAY105', user: 'Priya Sharma', orderId: 'ORD105', amount: 1599, method: 'Net Banking', date: '2026-11-16', status: 'Refunded' },
+      { id: 'ORD-1001', customer: 'Priya Sharma', email: 'priya@gmail.com', gift: 'Custom Photo Mug 🎁', amount: 899, method: 'UPI', status: 'Paid', date: '05 Dec 2026', time: '11:20 AM', txn: 'UPI-98451234' },
+      { id: 'ORD-1002', customer: 'Aman Khan', email: 'aman@gmail.com', gift: 'Personalized Cushion 🧸', amount: 1499, method: 'Card', status: 'Paid', date: '05 Dec 2026', time: '10:05 AM', txn: 'CARD-77881234' },
+      { id: 'ORD-1003', customer: 'Rahul Verma', email: 'rahul@gmail.com', gift: 'Name Necklace 💌', amount: 1999, method: 'COD', status: 'Pending', date: '04 Dec 2026', time: '06:40 PM', txn: 'COD-55210098' },
+      { id: 'ORD-1004', customer: 'Sneha Patil', email: 'sneha@gmail.com', gift: 'Gift Hamper 🎀', amount: 2499, method: 'Wallet', status: 'Paid', date: '04 Dec 2026', time: '02:15 PM', txn: 'WAL-33129087' },
+      { id: 'ORD-1005', customer: 'Ananya Iyer', email: 'ananya@gmail.com', gift: 'Photo Frame 🖼️', amount: 1299, method: 'UPI', status: 'Refunded', date: '03 Dec 2026', time: '09:30 AM', txn: 'UPI-11098765' },
+      { id: 'ORD-1006', customer: 'Vikram Singh', email: 'vikram@gmail.com', gift: 'Custom T-Shirt 👕', amount: 999, method: 'Card', status: 'Failed', date: '03 Dec 2026', time: '08:10 PM', txn: 'CARD-00981234' },
     ];
-    this.applyFilter();
+    this.apply();
   }
 
-  get totalRevenue() { return this.payments.filter(p => p.status === 'Success').reduce((sum, p) => sum + p.amount, 0); }
-  get successCount() { return this.payments.filter(p => p.status === 'Success').length; }
+  get totalRevenue() { return this.payments.filter(p => p.status === 'Paid').reduce((s, p) => s + p.amount, 0); }
+  get todayRevenue() { return this.payments.filter(p => p.date === '05 Dec 2026' && p.status === 'Paid').reduce((s, p) => s + p.amount, 0); }
   get pendingCount() { return this.payments.filter(p => p.status === 'Pending').length; }
-  get failedCount() { return this.payments.filter(p => p.status === 'Failed').length; }
+  get refunded() { return this.payments.filter(p => p.status === 'Refunded').reduce((s, p) => s + p.amount, 0); }
+  get maxChart() { return Math.max(...this.chart.map(c => c.val)); }
 
-  applyFilter() {
+  setStatus(s: string) { this.statusFilter = s; this.apply(); }
+  setMethod(m: string) { this.methodFilter = m; this.apply(); }
+
+  apply() {
     this.filtered = this.payments.filter(p => {
-      const search = p.user.toLowerCase().includes(this.searchText.toLowerCase()) || p.orderId.toLowerCase().includes(this.searchText.toLowerCase()) || p.id.toLowerCase().includes(this.searchText.toLowerCase());
-      const status = this.filterStatus === 'All' || p.status === this.filterStatus;
-      return search && status;
+      const s = (p.customer + p.id + p.gift + p.email).toLowerCase().includes(this.searchText.toLowerCase());
+      const st = this.statusFilter === 'All' || p.status === this.statusFilter;
+      const me = this.methodFilter === 'All' || p.method === this.methodFilter;
+      return s && st && me;
     });
   }
 
-  viewPayment(p: any) { this.selectedPayment = p; }
-  closeView() { this.selectedPayment = null; }
+  markPaid(p: any) { p.status = 'Paid'; this.apply(); this.showToast('Marked as Paid ✅'); }
+  refund(p: any) { if (confirm('Refund ₹' + p.amount + ' to ' + p.customer + '?')) { p.status = 'Refunded'; this.apply(); this.showToast('Refund done 💸'); } }
+  initials(n: string) { return n.split(' ').map(x => x[0]).join('').toUpperCase(); }
+  methodIcon(m: string) { return m === 'UPI' ? '📱' : m === 'Card' ? '💳' : m === 'COD' ? '💵' : '👛'; }
 
-  markRefund(p: any) {
-    if (confirm(`Refund ₹${p.amount} to ${p.user}?`)) {
-      p.status = 'Refunded';
-      this.applyFilter();
-    }
+  exportCSV() {
+    const header = 'Order,Customer,Gift,Amount,Method,Status,Date\n';
+    const rows = this.filtered.map(p => `${p.id},${p.customer},${p.gift},${p.amount},${p.method},${p.status},${p.date}`).join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'payments.csv'; a.click();
+    this.showToast('Payments CSV Downloaded 📥');
   }
-  getMethodTotal(method: string) {
-    return this.payments.filter(p => p.method === method && p.status === 'Success').reduce((s, p) => s + p.amount, 0);
-  }
-
-  getMethodCount(method: string) {
-    return this.payments.filter(p => p.method === method).length;
-  }
+  showToast(m: string) { this.toast = m; setTimeout(() => this.toast = '', 2500); }
 }

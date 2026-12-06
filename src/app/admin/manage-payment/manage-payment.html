@@ -1,86 +1,117 @@
-<div class="pay-page">
-    <div class="top">
+<div class="wrap">
+    <!-- HERO -->
+    <header class="hero">
         <div>
-            <h2>💰 Payments</h2>
-            <p>Track all money coming in</p>
+            <span class="eyebrow">💰 GIFT STUDIO • PAYMENTS</span>
+            <h1>Payments & Earnings 💸</h1>
+            <p>Every gift paid, pending & refunded - in one place.</p>
         </div>
-        <div class="total-box">
-            <span>Total Revenue</span>
-            <h1>₹{{ totalRevenue }}</h1>
+        <div class="hero-card">
+            <small>TOTAL REVENUE</small>
+            <b>₹{{totalRevenue | number}}</b>
+            <i>Today: ₹{{todayRevenue | number}} ✨</i>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat"><span>💚</span>
+            <div><small>Total Revenue</small><b>₹{{totalRevenue | number}}</b></div><i class="up">↑ 18%</i>
+        </div>
+        <div class="stat"><span>⏳</span>
+            <div><small>Pending COD</small><b>{{pendingCount}} orders</b></div><i class="warn">Action needed</i>
+        </div>
+        <div class="stat"><span>💸</span>
+            <div><small>Refunded</small><b>₹{{refunded | number}}</b></div><i>2% of sales</i>
+        </div>
+        <div class="stat"><span>📦</span>
+            <div><small>Total Orders</small><b>{{payments.length}}</b></div><i class="up">↑ 12%</i>
         </div>
     </div>
 
-    <!-- Method Cards - Different from Users -->
-    <div class="methods">
-        <div class="m-card upi">
-            <span> UPI</span>
-            <h3>₹{{ getMethodTotal('UPI') }}</h3>
-            <small>{{ getMethodCount('UPI') }} payments</small>
-        </div>
-        <div class="m-card card-pay">
-            <span> Card</span>
-            <h3>₹{{ getMethodTotal('Card') }}</h3>
-            <small>{{ getMethodCount('Card') }} payments</small>
-        </div>
-        <div class="m-card cod">
-            <span> Cash on Delivery</span>
-            <h3>₹{{ getMethodTotal('COD') }}</h3>
-            <small>{{ getMethodCount('COD') }} payments</small>
-        </div>
-        <div class="m-card bank">
-            <span> Net Banking</span>
-            <h3>₹{{ getMethodTotal('Net Banking') }}</h3>
-            <small>{{ getMethodCount('Net Banking') }} payments</small>
-        </div>
-    </div>
-
-    <!-- Filter - Small pills, not dropdown -->
-    <div class="pills">
-        <button [class.active]="filterStatus==='All'" (click)="filterStatus='All'; applyFilter()">All</button>
-        <button [class.active]="filterStatus==='Success'" (click)="filterStatus='Success'; applyFilter()">✅ Success ({{
-            successCount }})</button>
-        <button [class.active]="filterStatus==='Pending'" (click)="filterStatus='Pending'; applyFilter()">⏳ Pending ({{
-            pendingCount }})</button>
-        <button [class.active]="filterStatus==='Failed'" (click)="filterStatus='Failed'; applyFilter()">❌ Failed ({{
-            failedCount }})</button>
-    </div>
-
-    <input class="search" type="text" placeholder="Search payment, order, user..." [(ngModel)]="searchText"
-        (input)="applyFilter()" />
-
-    <!-- Payment Cards - NOT Table -->
-    <div class="pay-list">
-        <div class="pay-card" *ngFor="let p of filtered">
-            <div class="left">
-                <div class="icon" [ngClass]="p.method">{{ p.method === 'UPI' ? '📱' : p.method === 'Card' ? '💳' :
-                    p.method === 'COD' ? '💵' : '🏦' }}</div>
-                <div>
-                    <b>{{ p.user }}</b>
-                    <small>{{ p.id }} • {{ p.orderId }} • {{ p.date }}</small>
+    <!-- CHART + FILTERS -->
+    <div class="top-grid">
+        <div class="chart-card">
+            <div class="chart-head">
+                <h3>📈 This Week Revenue</h3><span>₹{{totalRevenue | number}}</span>
+            </div>
+            <div class="bars">
+                <div class="bar-col" *ngFor="let c of chart">
+                    <span class="bar-val">₹{{c.val/1000}}k</span>
+                    <div class="bar" [style.height.px]="(c.val/maxChart)*120"></div>
+                    <small>{{c.day}}</small>
                 </div>
             </div>
-            <div class="right">
-                <b class="amt">₹{{ p.amount }}</b>
-                <span class="badge" [ngClass]="p.status">{{ p.status }}</span>
+        </div>
+
+        <div class="filter-card">
+            <h3>🔍 Find Payment</h3>
+            <div class="search">🔍 <input [(ngModel)]="searchText" (input)="apply()"
+                    placeholder="Order ID, name, gift..."></div>
+            <label>Status</label>
+            <div class="pills">
+                <button *ngFor="let s of ['All','Paid','Pending','Refunded','Failed']" [class.on]="statusFilter===s"
+                    (click)="setStatus(s)">{{s}}</button>
+            </div>
+            <label>Method</label>
+            <div class="pills">
+                <button *ngFor="let m of ['All','UPI','Card','COD','Wallet']" [class.on]="methodFilter===m"
+                    (click)="setMethod(m)">{{m}}</button>
+            </div>
+            <button class="export" (click)="exportCSV()">📥 Export Payments</button>
+        </div>
+    </div>
+
+    <!-- PAYMENT CARDS -->
+    <div class="grid">
+        <article class="pay-card" *ngFor="let p of filtered" [class.refunded]="p.status==='Refunded'"
+            [class.failed]="p.status==='Failed'">
+            <div class="pay-top">
+                <div class="cust">
+                    <div class="ava">{{initials(p.customer)}}</div>
+                    <div><b>{{p.customer}}</b><small>{{p.id}} • {{p.date}}</small></div>
+                </div>
+                <span class="badge" [class.paid]="p.status==='Paid'" [class.pending]="p.status==='Pending'"
+                    [class.refund]="p.status==='Refunded'" [class.fail]="p.status==='Failed'">{{p.status}}</span>
+            </div>
+            <p class="gift">{{p.gift}}</p>
+            <div class="amount-row">
+                <div><small>Amount</small><b class="amt">₹{{p.amount | number}}</b></div>
+                <div class="method"><span>{{methodIcon(p.method)}}</span><b>{{p.method}}</b><small>{{p.txn}}</small>
+                </div>
             </div>
             <div class="actions">
-                <button (click)="viewPayment(p)">View</button>
-                <button class="refund" *ngIf="p.status==='Success'" (click)="markRefund(p)">Refund</button>
+                <button class="ghost" (click)="selected=p">🧾 Receipt</button>
+                <button class="mini-btn" *ngIf="p.status==='Pending'" (click)="markPaid(p)">Mark Paid</button>
+                <button class="mini-btn refund-btn" *ngIf="p.status==='Paid'" (click)="refund(p)">Refund</button>
+                <button class="mini-btn" *ngIf="p.status==='Failed'" (click)="markPaid(p)">Retry</button>
             </div>
-        </div>
+        </article>
     </div>
+    <p class="empty" *ngIf="filtered.length===0">No payments found 💸 Try another search</p>
+</div>
 
-    <p *ngIf="filtered.length===0" class="empty">No payments found.</p>
-
-    <div class="modal" *ngIf="selectedPayment">
-        <div class="modal-box">
-            <h3>{{ selectedPayment.id }}</h3>
-            <p><b>User:</b> {{ selectedPayment.user }}</p>
-            <p><b>Order:</b> {{ selectedPayment.orderId }}</p>
-            <p><b>Amount:</b> ₹{{ selectedPayment.amount }}</p>
-            <p><b>Method:</b> {{ selectedPayment.method }}</p>
-            <p><b>Status:</b> {{ selectedPayment.status }}</p>
-            <button (click)="closeView()">Close</button>
+<!-- RECEIPT POPUP -->
+<div class="overlay" *ngIf="selected" (click)="selected=null">
+    <div class="receipt" (click)="$event.stopPropagation()">
+        <button class="x" (click)="selected=null">✕</button>
+        <div class="receipt-head"><span>🎁</span>
+            <h2>Gift Studio</h2>
+            <p>Thank you for spreading love!</p>
         </div>
+        <div class="dashed"></div>
+        <div class="r-row"><span>Order ID</span><b>{{selected.id}}</b></div>
+        <div class="r-row"><span>Customer</span><b>{{selected.customer}}</b></div>
+        <div class="r-row"><span>Gift</span><b>{{selected.gift}}</b></div>
+        <div class="r-row"><span>Method</span><b>{{methodIcon(selected.method)}} {{selected.method}} •
+                {{selected.txn}}</b></div>
+        <div class="r-row"><span>Date</span><b>{{selected.date}} • {{selected.time}}</b></div>
+        <div class="r-row"><span>Status</span><b>{{selected.status}}</b></div>
+        <div class="dashed"></div>
+        <div class="r-row total"><span>Total Paid</span><b>₹{{selected.amount | number}}</b></div>
+        <button class="ghost full" (click)="showToast('Receipt downloaded 🧾'); selected=null">Download Receipt
+            →</button>
     </div>
 </div>
+
+<div class="toast" *ngIf="toast">{{toast}}</div>

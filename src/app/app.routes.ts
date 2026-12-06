@@ -75,7 +75,7 @@ export const routes: Routes = [
         path: 'admin',
         component: Adminlayout,
         children: [
-            { path: '', component: AdminLogin },
+            { path: 'login', component: AdminLogin },
             { path: 'dashboard', component: AdminDashboard },
             { path: 'manage-gifts', component: ManageGifts },
             { path: 'manage-categories', component: ManageCategories },

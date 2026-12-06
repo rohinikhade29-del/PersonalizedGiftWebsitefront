@@ -1,90 +1,118 @@
-<div class="review-page">
-    <h2>⭐ Manage Reviews</h2>
-    <p>What customers are saying about your gifts</p>
-
-    <div class="summary">
-        <div class="avg-box">
-            <h1>{{ avgRating }} ⭐</h1>
-            <p>Average Rating</p>
-            <small>{{ totalReviews }} total reviews</small>
-        </div>
-
-        <div class="breakdown">
-            <div class="star-row"><span>Very Good</span>
-                <div class="bar">
-                    <div class="fill" [style.width.%]="fiveStar / totalReviews * 100"></div>
-                </div><b>{{ fiveStar }}</b>
-            </div>
-            <div class="star-row"><span>Good</span>
-                <div class="bar">
-                    <div class="fill" style="width: 22%"></div>
-                </div><b>1</b>
-            </div>
-            <div class="star-row"><span>Ok-Ok</span>
-                <div class="bar">
-                    <div class="fill" style="width: 16%"></div>
-                </div><b>1</b>
-            </div>
-            <div class="star-row"><span>Bad</span>
-                <div class="bar">
-                    <div class="fill" style="width: 15%"></div>
-                </div><b>1</b>
-            </div>
-            <div class="star-row"><span>Very Bad</span>
-                <div class="bar">
-                    <div class="fill" style="width: 9%"></div>
-                </div><b>1</b>
-            </div>
-            <p class="hint">Click below to filter by stars 👇</p>
-        </div>
-
-        <div class="pending-box">
-            <h2>{{ pendingCount }}</h2>
-            <p>Pending Approval</p>
-        </div>
-    </div>
-
-    <div class="pills">
-        <button [class.active]="filterRating===0" (click)="setFilter(0)">All Reviews</button>
-        <button [class.active]="filterRating===5" (click)="setFilter(5)">⭐⭐⭐⭐⭐ 5 Star</button>
-        <button [class.active]="filterRating===4" (click)="setFilter(4)">⭐⭐⭐⭐ 4 Star</button>
-        <button [class.active]="filterRating===3" (click)="setFilter(3)">⭐⭐⭐ 3 Star</button>
-        <button [class.active]="filterRating===2" (click)="setFilter(2)">⭐⭐ 2 Star</button>
-        <button [class.active]="filterRating===1" (click)="setFilter(1)">⭐ 1 Star</button>
-    </div>
-
-    <div class="review-list">
-        <div class="review-card" *ngFor="let r of filtered" [ngClass]="'rate-' + r.rating">
-            <div class="avatar">{{ r.user.charAt(0) }}</div>
-            <div class="content">
-                <div class="top-row">
-                    <b>{{ r.user }}</b>
-                    <span class="badge" [ngClass]="r.status">{{ r.status }}</span>
-                </div>
-                <small>{{ r.product }} • {{ r.date }}</small>
-                <div class="stars">{{ getStars(r.rating) }}</div>
-                <p>"{{ r.comment }}"</p>
-                <div class="btn-row">
-                    <button class="approve" *ngIf="r.status==='Pending'" (click)="approve(r)">Approve</button>
-                    <button class="hide" (click)="hideReview(r)">Hide</button>
-                    <button class="view" (click)="viewReview(r)">View</button>
-                    <button class="del" (click)="deleteReview(r.id)">Delete</button>
+<div class="wrap">
+    <header class="love-hero">
+        <div class="love-left">
+            <div class="love-badge">💬 CUSTOMER LOVE WALL</div>
+            <h1>They said it<br><span>better than us.</span></h1>
+            <p>Real words from real people who gifted love.</p>
+            <div class="big-rating">
+                <b>{{avg}}</b>
+                <div>
+                    <div class="stars-big">★★★★★</div><small>{{total}} reviews • {{fiveStar}} five-star love</small>
                 </div>
             </div>
         </div>
+        <div class="love-right">
+            <div class="bubble b1">“Best gift ever! 😭❤️” <small>- Priya</small></div>
+            <div class="bubble b2">“Delivery 1 day early! 🚀” <small>- Aman</small></div>
+            <div class="bubble b3">“Looks magical at night ✨” <small>- Ananya</small></div>
+            <div class="rating-card">
+                <h3>Rating Breakdown</h3>
+                <div class="dist" *ngFor="let s of [5,4,3,2,1]">
+                    <span>{{s}} ★</span>
+                    <div class="dist-bar">
+                        <div [style.width.%]="dist(s)"></div>
+                    </div><b>{{dist(s)}}%</b>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bar">
+        <div class="search">🔍 <input [(ngModel)]="searchText" (input)="apply()"
+                placeholder="Search name, gift, review..."></div>
+        <div class="pills">
+            <button *ngFor="let r of ['All','5','4','3','2','1']" [class.on]="ratingFilter===r"
+                (click)="setRating(r)">{{r==='All' ? 'All Stars' : r+' ★'}}</button>
+        </div>
+        <div class="pills">
+            <button *ngFor="let s of ['All','Approved','Pending','Hidden']" [class.on]="statusFilter===s"
+                (click)="setStatus(s)">{{s}}</button>
+        </div>
     </div>
 
-    <p *ngIf="filtered.length===0" class="empty">No reviews with this rating.</p>
+    <!-- LINE BY LINE LIST - ONE REVIEW PER ROW -->
+    <div class="list">
+        <article class="review-row" *ngFor="let r of filtered" [class.low]="r.rating<=2">
 
-    <div class="modal" *ngIf="selected">
-        <div class="modal-box">
-            <h3>{{ selected.user }}</h3>
-            <div class="stars">{{ getStars(selected.rating) }}</div>
-            <p><b>Product:</b> {{ selected.product }}</p>
-            <p><b>Comment:</b> "{{ selected.comment }}"</p>
-            <p><b>Date:</b> {{ selected.date }}</p>
-            <p><b>Status:</b> {{ selected.status }}</p>
-            <button (click)="closeView()">Close</button>
-        </div>
+            <!-- LINE 1 : NAME -->
+            <div class="line line-name">
+                <div class="ava">{{initials(r.name)}}</div>
+                <b>{{r.name}}</b>
+                <span class="status" [class.approved]="r.status==='Approved'" [class.pending]="r.status==='Pending'"
+                    [class.hidden]="r.status==='Hidden'">{{r.status}}</span>
+            </div>
+
+            <!-- LINE 2 : STARS + GIFT -->
+            <div class="line line-stars">
+                <span class="stars">{{stars(r.rating)}}</span>
+                <span class="gift-name">{{r.gift}}</span>
+            </div>
+
+            <!-- LINE 3 : DATE -->
+            <div class="line line-date">Reviewed on {{r.date}}</div>
+
+            <!-- LINE 4 : MESSAGE -->
+            <div class="line line-text">“{{r.text}}”</div>
+
+            <!-- LINE 5 : YOUR REPLY IF ANY -->
+            <div class="line line-reply" *ngIf="r.reply">💌 <b>Your Reply:</b> {{r.reply}}</div>
+
+            <!-- LINE 6 : HELPFUL -->
+            <div class="line line-helpful">
+                <button class="helpful-btn" (click)="markHelpful(r)">👍 Helpful ({{r.helpful}})</button>
+            </div>
+
+            <!-- LINE 7 : REPLY -->
+            <div class="line line-action">
+                <button class="link-btn" (click)="selected=r; replyText=''">Reply →</button>
+            </div>
+
+            <!-- LINE 8 : SHARE -->
+            <div class="line line-action">
+                <button class="link-btn" (click)="showToast('Link copied 📋')">Share →</button>
+            </div>
+
+            <!-- LINE 9 : ADMIN -->
+            <div class="line line-admin" *ngIf="r.status==='Pending'">
+                <span>⏳ Waiting for approval</span>
+                <button (click)="approve(r)">Publish Review →</button>
+            </div>
+            <div class="line line-admin done" *ngIf="r.status==='Approved'">
+                <span>✓ Live on website</span>
+                <button (click)="reject(r)">Hide Review</button>
+            </div>
+            <div class="line line-admin hidden-line" *ngIf="r.status==='Hidden'">
+                <span>Hidden from website</span>
+                <button (click)="approve(r)">Publish Again →</button>
+            </div>
+
+        </article>
+    </div>
+
+    <p class="empty" *ngIf="filtered.length===0">No reviews found 💬</p>
+    <footer class="footer">✦ Thank you for every star, every word, every smile. ✦</footer>
+</div>
+
+<div class="overlay" *ngIf="selected" (click)="selected=null">
+    <div class="sheet" (click)="$event.stopPropagation()">
+        <button class="x" (click)="selected=null">✕</button>
+        <div class="ava big">{{initials(selected.name)}}</div>
+        <h2>{{selected.name}}</h2>
+        <div class="stars center">{{stars(selected.rating)}}</div>
+        <p class="sheet-text">“{{selected.text}}”</p>
+        <label>Reply to {{selected.name}} 💌</label>
+        <textarea [(ngModel)]="replyText" rows="3" placeholder="Thank you so much! Your words mean..."></textarea>
+        <button class="ghost full" (click)="sendReply()">Send Reply →</button>
     </div>
 </div>
+<div class="toast" *ngIf="toast">{{toast}}</div>

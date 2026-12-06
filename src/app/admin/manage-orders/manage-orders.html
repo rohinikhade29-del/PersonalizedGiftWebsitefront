@@ -1,217 +1,323 @@
-<div class="orders-page">
+<div class="order-atelier">
 
-    <div class="page-header">
-        <div>
-            <p class="small-heading">WRAPWISH ADMIN PANEL</p>
-            <h1>Order Fulfilment Centre</h1>
-            <p class="subtitle">Manage, monitor and update customer orders.</p>
+    <!-- TOP EDITORIAL HEADER -->
+    <section class="atelier-hero">
+
+        <div class="atelier-topline">
+            <span>WRAPWISH / ORDER ATELIER</span>
+            <span>FULFILMENT STUDIO · 2026</span>
         </div>
 
-        <div class="order-count">
-            <span>✦</span>
-            {{ orders.length }} Total Orders
-        </div>
-    </div>
+        <div class="atelier-hero-content">
+            <div class="atelier-heading">
+                <span class="atelier-kicker">THE ART OF PERFECT DELIVERY</span>
+                <h1>Every order.<br><em>A little story.</em></h1>
+                <p>
+                    From the first click to the final delivery,
+                    keep every special gift moving beautifully.
+                </p>
 
-    <div class="summary-row">
+                <div class="atelier-hero-bottom">
+                    <span>ORDER OPERATIONS</span>
+                    <span>✳</span>
+                    <span>LIVE WORKSPACE</span>
+                </div>
+            </div>
 
-        <div class="summary-card">
-            <div class="summary-icon">📦</div>
-            <div>
-                <p>Total Orders</p>
-                <h2>{{ orders.length }}</h2>
+            <div class="hero-order-art">
+                <div class="hero-art-circle"></div>
+                <div class="hero-art-number">WW</div>
+                <div class="hero-art-caption">
+                    <span>PACKED WITH CARE</span>
+                    <span>DELIVERED WITH LOVE</span>
+                </div>
             </div>
         </div>
 
-        <div class="summary-card">
-            <div class="summary-icon">⏳</div>
+        <div class="atelier-hero-footer">
+            <span>THE WRAPWISH DELIVERY EXPERIENCE</span>
+            <span>01 — 05 / DECEMBER</span>
+        </div>
+
+    </section>
+
+    <!-- ORDER FLOW -->
+    <section class="order-flow-section">
+
+        <div class="section-heading">
             <div>
-                <p>Active Orders</p>
-                <h2>{{ pendingCount }}</h2>
+                <span class="atelier-kicker">THE DELIVERY JOURNEY</span>
+                <h2>Order <em>flow.</em></h2>
             </div>
+            <span class="flow-caption">A QUICK OVERVIEW</span>
         </div>
 
-        <div class="summary-card">
-            <div class="summary-icon">🎁</div>
-            <div>
-                <p>Delivered</p>
-                <h2>{{ deliveredCount }}</h2>
+        <div class="order-flow">
+
+            <div class="flow-step">
+                <span class="flow-number">01</span>
+                <span class="flow-icon">✧</span>
+                <strong>{{ placedCount }}</strong>
+                <small>PLACED</small>
             </div>
-        </div>
 
-        <div class="summary-card">
-            <div class="summary-icon">₹</div>
-            <div>
-                <p>Order Revenue</p>
-                <h2>₹{{ totalRevenue }}</h2>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="flow-number">02</span>
+                <span class="flow-icon">◇</span>
+                <strong>{{ processingCount }}</strong>
+                <small>PREPARING</small>
             </div>
+
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="flow-number">03</span>
+                <span class="flow-icon">↗</span>
+                <strong>{{ shippedCount }}</strong>
+                <small>SHIPPED</small>
+            </div>
+
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="flow-number">04</span>
+                <span class="flow-icon">♡</span>
+                <strong>{{ deliveredCount }}</strong>
+                <small>DELIVERED</small>
+            </div>
+
         </div>
 
-    </div>
+    </section>
 
-    <div class="filter-section">
-        <div>
-            <h2>All Customer Orders</h2>
-            <p>Track every gift from placement to delivery.</p>
+    <!-- ORDER CONTROL BAR -->
+    <section class="order-control">
+
+        <div class="control-heading">
+            <span class="atelier-kicker">THE DISPATCH REGISTER</span>
+            <h2>Orders <em>& fulfilment.</em></h2>
+            <p>Every detail, carefully in place.</p>
         </div>
 
-        <div class="filters">
-            <input type="text" [(ngModel)]="searchText" placeholder="Search order, customer or gift...">
+        <div class="order-filters">
 
-            <select [(ngModel)]="selectedStatus">
-                <option value="All">All Status</option>
-                <option *ngFor="let status of statuses" [value]="status">
-                    {{ status }}
-                </option>
+            <div class="order-search">
+                <span>⌕</span>
+                <input type="text" placeholder="Search order, customer or product..." [value]="searchTerm"
+                    (input)="onSearch($event)">
+            </div>
+
+            <select [value]="statusFilter" (change)="onFilter($event)">
+                <option value="All">All orders</option>
+                <option value="Placed">Placed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
             </select>
+
+            <button class="clear-filter" (click)="resetFilters()">
+                RESET ↺
+            </button>
+
         </div>
+
+    </section>
+
+    <!-- ORDER COUNT -->
+    <div class="order-results-heading">
+        <span>YOUR ORDER COLLECTION</span>
+        <span>{{ filteredOrders.length }} ORDERS FOUND</span>
     </div>
 
-    <div class="orders-list">
+    <!-- ORDER CARDS -->
+    <section class="order-card-grid">
 
-        <div class="empty-state" *ngIf="filteredOrders.length === 0">
-            <div class="empty-icon">📭</div>
-            <h3>No orders found</h3>
-            <p>Customer orders will appear here after they place an order.</p>
-        </div>
+        <article class="order-card" *ngFor="let order of filteredOrders">
 
-        <div class="order-card" *ngFor="let order of filteredOrders">
-
-            <div class="order-top">
+            <!-- CARD HEADER -->
+            <div class="order-card-top">
                 <div>
-                    <span class="order-label">ORDER ID</span>
-                    <h3>#{{ getOrderId(order) }}</h3>
+                    <span class="order-reference">ORDER REFERENCE</span>
+                    <h3>{{ order.id }}</h3>
                 </div>
 
-                <span class="status-badge" [ngClass]="{
-            'placed': order.status === 'Order Placed',
-            'processing': order.status === 'Processing',
-            'shipped': order.status === 'Shipped',
-            'delivery': order.status === 'Out for Delivery',
-            'delivered': order.status === 'Delivered',
-            'cancelled': order.status === 'Cancelled'
-          }">
+                <span class="order-status" [class.status-placed]="order.status === 'Placed'"
+                    [class.status-processing]="order.status === 'Processing'"
+                    [class.status-shipped]="order.status === 'Shipped'"
+                    [class.status-delivered]="order.status === 'Delivered'"
+                    [class.status-cancelled]="order.status === 'Cancelled'">
+                    <span></span>
                     {{ order.status }}
                 </span>
             </div>
 
-            <div class="order-middle">
+            <!-- PRODUCT IMAGE AND DETAILS -->
+            <div class="order-product">
+
+                <div class="order-product-image">
+                    <img [src]="order.image" [alt]="order.product">
+                    <span>01</span>
+                </div>
+
+                <div class="order-product-info">
+                    <span class="product-label">THE GIFT SELECTION</span>
+                    <h4>{{ order.product }}</h4>
+                    <p>{{ order.description }}</p>
+                    <strong>₹{{ order.amount }}</strong>
+                </div>
+
+            </div>
+
+            <!-- CUSTOMER DETAILS -->
+            <div class="order-customer">
+                <div class="customer-avatar">{{ order.initials }}</div>
 
                 <div class="customer-info">
-                    <div class="avatar">
-                        {{ getInitials(getCustomerName(order)) }}
-                    </div>
-
-                    <div>
-                        <h4>{{ getCustomerName(order) }}</h4>
-                        <p>Customer</p>
-                    </div>
+                    <span>ORDERED BY</span>
+                    <strong>{{ order.customer }}</strong>
+                    <small>{{ order.email }}</small>
                 </div>
 
-                <div class="gift-info">
-                    <span>GIFT ITEM</span>
-                    <h4>{{ getGiftName(order) }}</h4>
-                </div>
-
-                <div class="price-info">
-                    <span>ORDER VALUE</span>
-                    <h4>₹{{ getAmount(order) }}</h4>
-                </div>
-
-                <div class="date-info">
+                <div class="order-date">
                     <span>ORDER DATE</span>
-                    <h4>{{ getOrderDate(order) || 'Not available' }}</h4>
+                    <strong>{{ order.date }}</strong>
+                </div>
+            </div>
+
+            <!-- DELIVERY AND PAYMENT -->
+            <div class="order-extra">
+                <div>
+                    <span>PAYMENT</span>
+                    <strong>{{ order.payment }}</strong>
+                </div>
+
+                <div>
+                    <span>DELIVERY</span>
+                    <strong>{{ order.delivery }}</strong>
+                </div>
+            </div>
+
+            <!-- CARD ACTIONS -->
+            <div class="order-card-actions">
+
+                <button class="details-button" (click)="viewOrder(order)">
+                    VIEW DETAILS ↗
+                </button>
+
+                <button class="progress-button" *ngIf="order.status !== 'Delivered' && order.status !== 'Cancelled'"
+                    (click)="advanceOrder(order)">
+                    {{ nextActionLabel(order) }} →
+                </button>
+
+                <span class="completed-label" *ngIf="order.status === 'Delivered'">
+                    ✓ COMPLETED
+                </span>
+
+                <span class="cancelled-label" *ngIf="order.status === 'Cancelled'">
+                    ORDER CANCELLED
+                </span>
+
+            </div>
+
+        </article>
+
+        <!-- NO ORDERS -->
+        <div class="no-orders" *ngIf="filteredOrders.length === 0">
+            <span>◇</span>
+            <h3>No orders found.</h3>
+            <p>Try another search or choose a different order status.</p>
+            <button (click)="resetFilters()">VIEW ALL ORDERS</button>
+        </div>
+
+    </section>
+
+    <!-- ORDER DETAILS POPUP -->
+    <div class="order-modal-backdrop" *ngIf="selectedOrder" (click)="closeOrder()">
+
+        <section class="order-modal" (click)="$event.stopPropagation()">
+
+            <button class="modal-close" (click)="closeOrder()">×</button>
+
+            <span class="atelier-kicker">WRAPWISH / ORDER DETAILS</span>
+
+            <h2>Your order <em>story.</em></h2>
+
+            <div class="modal-reference">
+                <span>ORDER REFERENCE</span>
+                <strong>{{ selectedOrder.id }}</strong>
+            </div>
+
+            <div class="modal-product">
+                <img [src]="selectedOrder.image" [alt]="selectedOrder.product">
+                <div>
+                    <span>GIFT SELECTION</span>
+                    <h3>{{ selectedOrder.product }}</h3>
+                    <strong>₹{{ selectedOrder.amount }}</strong>
+                </div>
+            </div>
+
+            <div class="modal-details">
+
+                <div>
+                    <span>CUSTOMER</span>
+                    <strong>{{ selectedOrder.customer }}</strong>
+                </div>
+
+                <div>
+                    <span>EMAIL</span>
+                    <strong>{{ selectedOrder.email }}</strong>
+                </div>
+
+                <div>
+                    <span>ORDER DATE</span>
+                    <strong>{{ selectedOrder.date }}</strong>
+                </div>
+
+                <div>
+                    <span>PAYMENT METHOD</span>
+                    <strong>{{ selectedOrder.payment }}</strong>
+                </div>
+
+                <div>
+                    <span>DELIVERY DATE</span>
+                    <strong>{{ selectedOrder.delivery }}</strong>
+                </div>
+
+                <div>
+                    <span>ORDER STATUS</span>
+                    <strong>{{ selectedOrder.status }}</strong>
                 </div>
 
             </div>
 
-            <div class="order-bottom">
-
-                <div class="status-update">
-                    <label>Update Order Status</label>
-
-                    <select [ngModel]="order.status" (ngModelChange)="updateStatus(order, $event)">
-                        <option *ngFor="let status of statuses" [value]="status">
-                            {{ status }}
-                        </option>
-                    </select>
-                </div>
-
-                <div class="action-buttons">
-                    <button class="view-btn" (click)="viewOrder(order)">
-                        View Details
-                    </button>
-
-                    <button class="delete-btn" (click)="deleteOrder(order)">
-                        Delete
-                    </button>
-                </div>
-
+            <div class="modal-address">
+                <span>DELIVERY ADDRESS</span>
+                <p>{{ selectedOrder.address }}</p>
             </div>
 
-        </div>
+            <button class="modal-progress"
+                *ngIf="selectedOrder.status !== 'Delivered' && selectedOrder.status !== 'Cancelled'"
+                (click)="advanceOrder(selectedOrder)">
+                {{ nextActionLabel(selectedOrder) }} →
+            </button>
+
+        </section>
 
     </div>
 
-</div>
-
-<!-- ORDER DETAILS POPUP -->
-
-<div class="modal-overlay" *ngIf="selectedOrder" (click)="closeDetails()">
-
-    <div class="details-modal" (click)="$event.stopPropagation()">
-
-        <button class="close-btn" (click)="closeDetails()">×</button>
-
-        <p class="small-heading">WRAPWISH ORDER DETAILS</p>
-        <h2>Order Information</h2>
-
-        <div class="detail-line">
-            <span>Order ID</span>
-            <strong>#{{ getOrderId(selectedOrder) }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Customer</span>
-            <strong>{{ getCustomerName(selectedOrder) }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Gift</span>
-            <strong>{{ getGiftName(selectedOrder) }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Amount</span>
-            <strong>₹{{ getAmount(selectedOrder) }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Quantity</span>
-            <strong>{{ selectedOrder.quantity || selectedOrder.gift?.quantity || 1 }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Email</span>
-            <strong>{{ selectedOrder.email || selectedOrder.customer?.email || 'Not available' }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Phone</span>
-            <strong>{{ selectedOrder.phone || selectedOrder.mobile || 'Not available' }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Address</span>
-            <strong>{{ selectedOrder.address || 'Not available' }}</strong>
-        </div>
-
-        <div class="detail-line">
-            <span>Status</span>
-            <strong>{{ selectedOrder.status }}</strong>
-        </div>
-
-        <button class="done-btn" (click)="closeDetails()">Close Details</button>
-
+    <!-- TOAST -->
+    <div class="order-toast" *ngIf="message">
+        <span>✳</span> {{ message }}
     </div>
+
+    <!-- PAGE END -->
+    <footer class="atelier-footer">
+        <span>WRAPWISH · ORDER ATELIER</span>
+        <p>Every parcel carries a little happiness.</p>
+        <span>MADE WITH CARE ♡</span>
+    </footer>
+
 </div>

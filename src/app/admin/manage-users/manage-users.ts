@@ -1,55 +1,200 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+
+interface User {
+  id: string;
+  name: string;
+  initials: string;
+  email: string;
+  joined: string;
+  status: 'Active' | 'Blocked';
+  color: string;
+}
 
 @Component({
   selector: 'app-manage-users',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './manage-users.html',
   styleUrls: ['./manage-users.css']
 })
-export class ManageUsers implements OnInit {
-  users: any[] = [];
-  filteredUsers: any[] = [];
-  searchText: string = '';
-  filterStatus: string = 'All';
-  selectedUser: any = null;
+export class ManageUsers {
 
-  ngOnInit() {
-    this.users = [
-      { id: 1, name: 'Priya Sharma', email: 'priya@gmail.com', phone: '9876543210', city: 'Ballarpur', orders: 5, joined: '2026-01-10', status: 'Active' },
-      { id: 2, name: 'Rahul Verma', email: 'rahul@gmail.com', phone: '9123456789', city: 'Chandrapur', orders: 2, joined: '2026-02-15', status: 'Active' },
-      { id: 3, name: 'Ananya Iyer', email: 'ananya@gmail.com', phone: '9988776655', city: 'Nagpur', orders: 0, joined: '2026-03-01', status: 'Blocked' },
-      { id: 4, name: 'Aman Khan', email: 'aman@gmail.com', phone: '9876501234', city: 'Ballarpur', orders: 8, joined: '2025-12-20', status: 'Active' },
-    ];
-    this.applyFilter();
+  searchTerm = '';
+  statusFilter = 'All';
+  selectedUser: User | null = null;
+  message = '';
+
+  users: User[] = [
+    {
+      id: 'WW001',
+      name: 'Aarav Sharma',
+      initials: 'AS',
+      email: 'aarav.sharma@example.com',
+      joined: '02 Dec 2026',
+      status: 'Active',
+      color: '#e9d5c2'
+    },
+    {
+      id: 'WW002',
+      name: 'Ananya Patil',
+      initials: 'AP',
+      email: 'ananya.patil@example.com',
+      joined: '28 Nov 2026',
+      status: 'Active',
+      color: '#d9e3d2'
+    },
+    {
+      id: 'WW003',
+      name: 'Riya Deshmukh',
+      initials: 'RD',
+      email: 'riya.d@example.com',
+      joined: '24 Nov 2026',
+      status: 'Active',
+      color: '#ead8e3'
+    },
+    {
+      id: 'WW004',
+      name: 'Vivaan Joshi',
+      initials: 'VJ',
+      email: 'vivaan.j@example.com',
+      joined: '20 Nov 2026',
+      status: 'Blocked',
+      color: '#e4d8c9'
+    },
+    {
+      id: 'WW005',
+      name: 'Ishita Kulkarni',
+      initials: 'IK',
+      email: 'ishita.k@example.com',
+      joined: '15 Nov 2026',
+      status: 'Active',
+      color: '#d9dce9'
+    },
+    {
+      id: 'WW006',
+      name: 'Kabir Shah',
+      initials: 'KS',
+      email: 'kabir.shah@example.com',
+      joined: '10 Nov 2026',
+      status: 'Active',
+      color: '#e8dfc7'
+    },
+    {
+      id: 'WW007',
+      name: 'Meera Pawar',
+      initials: 'MP',
+      email: 'meera.p@example.com',
+      joined: '05 Nov 2026',
+      status: 'Blocked',
+      color: '#ead7d2'
+    },
+    {
+      id: 'WW008',
+      name: 'Reyansh More',
+      initials: 'RM',
+      email: 'reyansh.m@example.com',
+      joined: '01 Nov 2026',
+      status: 'Active',
+      color: '#d5e3e0'
+    }
+  ];
+
+  get totalUsers(): number {
+    return this.users.length;
   }
 
-  get totalUsers() { return this.users.length; }
-  get activeUsers() { return this.users.filter(u => u.status === 'Active').length; }
-  get blockedUsers() { return this.users.filter(u => u.status === 'Blocked').length; }
+  get activeUsers(): number {
+    return this.users.filter(user => user.status === 'Active').length;
+  }
 
-  applyFilter() {
-    this.filteredUsers = this.users.filter(u => {
-      const matchesSearch = u.name.toLowerCase().includes(this.searchText.toLowerCase()) || u.email.toLowerCase().includes(this.searchText.toLowerCase());
-      const matchesStatus = this.filterStatus === 'All' || u.status === this.filterStatus;
+  get blockedUsers(): number {
+    return this.users.filter(user => user.status === 'Blocked').length;
+  }
+
+  get newUsers(): number {
+    return this.users.filter(user =>
+      new Date('2026-11-20') <= this.parseDate(user.joined)
+    ).length;
+  }
+
+  get filteredUsers(): User[] {
+    const search = this.searchTerm.toLowerCase().trim();
+
+    return this.users.filter(user => {
+      const matchesSearch =
+        user.name.toLowerCase().includes(search) ||
+        user.email.toLowerCase().includes(search) ||
+        user.id.toLowerCase().includes(search);
+
+      const matchesStatus =
+        this.statusFilter === 'All' ||
+        user.status === this.statusFilter;
+
       return matchesSearch && matchesStatus;
     });
   }
 
-  viewUser(user: any) { this.selectedUser = user; }
-  closeView() { this.selectedUser = null; }
-
-  toggleBlock(user: any) {
-    user.status = user.status === 'Active' ? 'Blocked' : 'Active';
-    this.applyFilter();
+  onSearch(event: Event): void {
+    this.searchTerm = (event.target as HTMLInputElement).value;
   }
 
-  deleteUser(id: number) {
-    if (confirm('Are you sure you want to delete this user?')) {
-      this.users = this.users.filter(u => u.id !== id);
-      this.applyFilter();
+  onFilter(event: Event): void {
+    this.statusFilter = (event.target as HTMLSelectElement).value;
+  }
+
+  resetFilters(): void {
+    this.searchTerm = '';
+    this.statusFilter = 'All';
+  }
+
+  viewUser(user: User): void {
+    this.selectedUser = user;
+  }
+
+  closeDetails(): void {
+    this.selectedUser = null;
+  }
+
+  toggleStatus(user: User): void {
+    user.status = user.status === 'Active' ? 'Blocked' : 'Active';
+
+    this.showMessage(
+      user.name + ' account is now ' + user.status.toLowerCase() + '.'
+    );
+  }
+
+  deleteUser(user: User): void {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete ' + user.name + '?'
+    );
+
+    if (!confirmed) {
+      return;
     }
+
+    this.users = this.users.filter(item => item.id !== user.id);
+
+    if (this.selectedUser?.id === user.id) {
+      this.selectedUser = null;
+    }
+
+    this.showMessage('User removed from this demo directory.');
+  }
+
+  private parseDate(date: string): Date {
+    const [day, month, year] = date.split(' ');
+    const monthNumber = new Date(`${month} 1, ${year}`).getMonth();
+
+    return new Date(Number(year), monthNumber, Number(day));
+  }
+
+  private showMessage(text: string): void {
+    this.message = text;
+
+    setTimeout(() => {
+      this.message = '';
+    }, 3000);
   }
 }

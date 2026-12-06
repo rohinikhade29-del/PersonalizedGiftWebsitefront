@@ -1,145 +1,233 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+
+type OrderStatus =
+  | 'Placed'
+  | 'Processing'
+  | 'Shipped'
+  | 'Delivered'
+  | 'Cancelled';
+
+interface Order {
+  id: string;
+  customer: string;
+  initials: string;
+  email: string;
+  product: string;
+  description: string;
+  amount: number;
+  image: string;
+  date: string;
+  payment: string;
+  delivery: string;
+  address: string;
+  status: OrderStatus;
+}
 
 @Component({
   selector: 'app-manage-orders',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './manage-orders.html',
-  styleUrl: './manage-orders.css'
+  styleUrls: ['./manage-orders.css']
 })
-export class ManageOrders implements OnInit {
+export class ManageOrders {
 
-  orders: any[] = [];
-  searchText = '';
-  selectedStatus = 'All';
-  selectedOrder: any = null;
+  searchTerm = '';
+  statusFilter = 'All';
+  selectedOrder: Order | null = null;
+  message = '';
 
-  statuses = [
-    'Order Placed',
-    'Processing',
-    'Shipped',
-    'Out for Delivery',
-    'Delivered',
-    'Cancelled'
+  orders: Order[] = [
+    {
+      id: 'WW-2026-001',
+      customer: 'Ananya Patil',
+      initials: 'AP',
+      email: 'ananya@example.com',
+      product: 'Blush Bloom Hamper',
+      description: 'A beautiful collection of thoughtful surprises.',
+      amount: 1499,
+      image: 'blush1.jpg',
+      date: '05 Dec 2026',
+      payment: 'UPI · Paid',
+      delivery: '10 Dec 2026',
+      address: 'Sangli, Maharashtra',
+      status: 'Placed'
+    },
+    {
+      id: 'WW-2026-002',
+      customer: 'Riya Deshmukh',
+      initials: 'RD',
+      email: 'riya@example.com',
+      product: 'Golden Celebration Box',
+      description: 'A golden-themed gift for memorable occasions.',
+      amount: 1899,
+      image: 'golden1.jpg',
+      date: '04 Dec 2026',
+      payment: 'Card · Paid',
+      delivery: '09 Dec 2026',
+      address: 'Kolhapur, Maharashtra',
+      status: 'Processing'
+    },
+    {
+      id: 'WW-2026-003',
+      customer: 'Meera Pawar',
+      initials: 'MP',
+      email: 'meera@example.com',
+      product: 'Little Joy Gift Box',
+      description: 'A sweet little box filled with happiness.',
+      amount: 999,
+      image: 'littlejoy.jpg',
+      date: '03 Dec 2026',
+      payment: 'UPI · Paid',
+      delivery: '08 Dec 2026',
+      address: 'Pune, Maharashtra',
+      status: 'Shipped'
+    },
+    {
+      id: 'WW-2026-004',
+      customer: 'Ishita Kulkarni',
+      initials: 'IK',
+      email: 'ishita@example.com',
+      product: 'Personalised Memory Box',
+      description: 'A keepsake made special with personal memories.',
+      amount: 1299,
+      image: 'memory.jpg',
+      date: '01 Dec 2026',
+      payment: 'Card · Paid',
+      delivery: '04 Dec 2026',
+      address: 'Mumbai, Maharashtra',
+      status: 'Delivered'
+    },
+    {
+      id: 'WW-2026-005',
+      customer: 'Aarav Sharma',
+      initials: 'AS',
+      email: 'aarav@example.com',
+      product: 'Love Letter Box',
+      description: 'A thoughtful keepsake for a special person.',
+      amount: 899,
+      image: 'letters.jpg',
+      date: '30 Nov 2026',
+      payment: 'COD',
+      delivery: 'Cancelled',
+      address: 'Nashik, Maharashtra',
+      status: 'Cancelled'
+    },
+    {
+      id: 'WW-2026-006',
+      customer: 'Kabir Shah',
+      initials: 'KS',
+      email: 'kabir@example.com',
+      product: 'Custom Photo Gift Set',
+      description: 'A personalised collection of photo memories.',
+      amount: 1599,
+      image: 'photoset.jpg',
+      date: '29 Nov 2026',
+      payment: 'UPI · Paid',
+      delivery: '07 Dec 2026',
+      address: 'Satara, Maharashtra',
+      status: 'Processing'
+    }
   ];
 
-  ngOnInit(): void {
-    this.loadOrders();
+  get placedCount(): number {
+    return this.orders.filter(o => o.status === 'Placed').length;
   }
 
-  loadOrders(): void {
-    const savedOrders = localStorage.getItem('orders');
-    this.orders = savedOrders ? JSON.parse(savedOrders) : [];
-
-    this.orders = this.orders.map(order => ({
-      ...order,
-      status: order.status || order.orderStatus || 'Order Placed'
-    }));
-
-    this.saveOrders();
+  get processingCount(): number {
+    return this.orders.filter(o => o.status === 'Processing').length;
   }
 
-  saveOrders(): void {
-    localStorage.setItem('orders', JSON.stringify(this.orders));
+  get shippedCount(): number {
+    return this.orders.filter(o => o.status === 'Shipped').length;
   }
 
-  get filteredOrders(): any[] {
+  get deliveredCount(): number {
+    return this.orders.filter(o => o.status === 'Delivered').length;
+  }
+
+  get filteredOrders(): Order[] {
+    const search = this.searchTerm.toLowerCase().trim();
+
     return this.orders.filter(order => {
-      const search = this.searchText.toLowerCase();
-
       const matchesSearch =
-        this.getOrderId(order).toLowerCase().includes(search) ||
-        this.getCustomerName(order).toLowerCase().includes(search) ||
-        this.getGiftName(order).toLowerCase().includes(search);
+        order.id.toLowerCase().includes(search) ||
+        order.customer.toLowerCase().includes(search) ||
+        order.product.toLowerCase().includes(search) ||
+        order.email.toLowerCase().includes(search);
 
       const matchesStatus =
-        this.selectedStatus === 'All' ||
-        order.status === this.selectedStatus;
+        this.statusFilter === 'All' ||
+        order.status === this.statusFilter;
 
       return matchesSearch && matchesStatus;
     });
   }
 
-  getOrderId(order: any): string {
-    return String(order.orderId || order.id || 'N/A');
+  onSearch(event: Event): void {
+    this.searchTerm =
+      (event.target as HTMLInputElement).value;
   }
 
-  getCustomerName(order: any): string {
-    return order.customerName ||
-      order.name ||
-      order.customer?.name ||
-      order.customerDetails?.name ||
-      'Customer';
+  onFilter(event: Event): void {
+    this.statusFilter =
+      (event.target as HTMLSelectElement).value;
   }
 
-  getGiftName(order: any): string {
-    return order.giftName ||
-      order.name ||
-      order.gift?.name ||
-      order.productName ||
-      'Personalized Gift';
+  resetFilters(): void {
+    this.searchTerm = '';
+    this.statusFilter = 'All';
   }
 
-  getAmount(order: any): number {
-    return Number(
-      order.totalAmount ||
-      order.total ||
-      order.amount ||
-      order.gift?.totalAmount ||
-      order.gift?.price ||
-      0
-    );
-  }
-
-  getOrderDate(order: any): string {
-    return order.orderDate || order.date || order.createdAt || '';
-  }
-
-  getInitials(name: string): string {
-    return name.split(' ')
-      .map(part => part.charAt(0))
-      .slice(0, 2)
-      .join('')
-      .toUpperCase();
-  }
-
-  updateStatus(order: any, newStatus: string): void {
-    order.status = newStatus;
-    this.saveOrders();
-  }
-
-  viewOrder(order: any): void {
+  viewOrder(order: Order): void {
     this.selectedOrder = order;
   }
 
-  closeDetails(): void {
+  closeOrder(): void {
     this.selectedOrder = null;
   }
 
-  deleteOrder(order: any): void {
-    if (confirm('Are you sure you want to delete this order?')) {
-      this.orders = this.orders.filter(item => item !== order);
-      this.saveOrders();
+  nextActionLabel(order: Order): string {
+    switch (order.status) {
+      case 'Placed':
+        return 'START PREPARING';
+      case 'Processing':
+        return 'MARK AS SHIPPED';
+      case 'Shipped':
+        return 'MARK AS DELIVERED';
+      default:
+        return 'UPDATE ORDER';
     }
   }
 
-  get pendingCount(): number {
-    return this.orders.filter(order =>
-      !['Delivered', 'Cancelled'].includes(order.status)
-    ).length;
+  advanceOrder(order: Order): void {
+    const steps: OrderStatus[] = [
+      'Placed',
+      'Processing',
+      'Shipped',
+      'Delivered'
+    ];
+
+    const currentIndex = steps.indexOf(order.status);
+
+    if (currentIndex === -1 || currentIndex === steps.length - 1) {
+      return;
+    }
+
+    order.status = steps[currentIndex + 1];
+
+    this.showMessage(
+      order.id + ' updated to ' + order.status + '.'
+    );
   }
 
-  get deliveredCount(): number {
-    return this.orders.filter(order =>
-      order.status === 'Delivered'
-    ).length;
-  }
+  private showMessage(text: string): void {
+    this.message = text;
 
-  get totalRevenue(): number {
-    return this.orders
-      .filter(order => order.status !== 'Cancelled')
-      .reduce((sum, order) => sum + this.getAmount(order), 0);
+    setTimeout(() => {
+      this.message = '';
+    }, 3000);
   }
 }

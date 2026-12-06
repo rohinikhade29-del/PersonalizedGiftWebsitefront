@@ -1,85 +1,96 @@
-<div class="category-page">
+<div class="wrap">
 
-    <div class="header">
-        <div>
-            <span class="subtitle">WRAPWISH ADMIN PANEL</span>
-            <h1>Category Collection</h1>
-            <p>Organize your gifts into beautiful collections.</p>
+    <!-- HERO WITH PHOTOS -->
+    <header class="cat-hero">
+        <div class="hero-left">
+            <div class="badge">📂 CATEGORY SHELVES • ORGANIZE YOUR SHOP</div>
+            <h1>Every gift<br><span>has its shelf.</span></h1>
+            <p>8 shelves, 328 gifts, one beautiful shop.<br>Keep it neat, customers find faster.</p>
+            <button class="btn-create" (click)="showForm=!showForm">+ Add New Category</button>
+            <div class="hero-stats">
+                <span><b>{{categories.length}}</b> Categories</span>
+                <span><b>{{totalGifts}}</b> Gifts</span>
+                <span><b>{{totalOrders}}</b> Orders</span>
+            </div>
         </div>
-
-        <div class="count-box">
-            <span>{{ categories.length }}</span>
-            <small>Total Categories</small>
-        </div>
-    </div>
-
-    <div class="top-section">
-        <div>
-            <h2>Your Collections</h2>
-            <p>Manage all your gifting categories here.</p>
-        </div>
-
-        <button class="add-btn" (click)="resetForm()">
-            + Add New Category
-        </button>
-    </div>
-
-    <div class="category-form">
-        <h3>{{ editId !== null ? 'Update Collection' : 'Create New Collection' }}</h3>
-
-        <form (ngSubmit)="addCategory()">
-            <div class="form-grid">
-                <div>
-                    <label>Category Name</label>
-                    <input type="text" [(ngModel)]="categoryName" name="categoryName" placeholder="e.g. Birthday Gifts"
-                        required>
+        <div class="hero-right">
+            <div class="shelf-preview">
+                <div class="shelf-photos">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=200&q=80"
+                        (error)="onImageError($event)">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=200&q=80"
+                        (error)="onImageError($event)">
+                    <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=200&q=80"
+                        (error)="onImageError($event)">
+                    <img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=200&q=80"
+                        (error)="onImageError($event)">
                 </div>
-
-                <div>
-                    <label>Category Description</label>
-                    <input type="text" [(ngModel)]="categoryDescription" name="categoryDescription"
-                        placeholder="Write a short description">
-                </div>
+                <div class="shelf-line"></div>
+                <p>Your shop at a glance</p>
             </div>
+            <div class="float-tag">BEST: Personalized • 524 orders</div>
+        </div>
+    </header>
 
-            <div class="form-actions">
-                <button type="submit" class="save-btn">
-                    {{ editId !== null ? 'Save Changes' : 'Create Category' }}
-                </button>
-
-                <button type="button" class="clear-btn" (click)="resetForm()">
-                    Cancel
-                </button>
-            </div>
-        </form>
+    <!-- ADD FORM - NOW IMAGE LINK, NOT EMOJI -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>Add New Category</h3>
+        <div class="form-grid">
+            <input [(ngModel)]="newCat.name" placeholder="Category Name - e.g. Baby Shower">
+            <input [(ngModel)]="newCat.image" placeholder="Photo Link - paste image URL">
+            <input [(ngModel)]="newCat.desc" placeholder="Description">
+            <input type="color" [(ngModel)]="newCat.color">
+            <button class="btn-save" (click)="addCategory()">Add Category →</button>
+        </div>
+        <small class="form-hint">Tip: Go to unsplash.com → copy image → paste link here. Or use your own photo from
+            assets folder.</small>
     </div>
 
-    <div class="collection-grid">
-
-        <div class="collection-card" *ngFor="let category of categories; let i = index">
-
-            <div class="card-top">
-                <span class="number">0{{ i + 1 }}</span>
-                <img class="category-img" [src]="category.image" [alt]="category.name">
-            </div>
-
-            <h3>{{ category.name }}</h3>
-
-            <p>{{ category.description || 'A special collection of thoughtful gifts.' }}</p>
-
-            <div class="card-actions">
-                <button class="edit-btn" (click)="editCategory(category)">Edit</button>
-                <button class="delete-btn" (click)="deleteCategory(category.id)">Delete</button>
-            </div>
-
-        </div>
-
-        <div class="empty-state" *ngIf="categories.length === 0">
-            <span>🌸</span>
-            <h3>No Categories Yet</h3>
-            <p>Create your first gift collection.</p>
-        </div>
-
+    <!-- SEARCH -->
+    <div class="bar">
+        <div class="search">🔍 <input [(ngModel)]="searchText" (input)="apply()" placeholder="Search category..."></div>
+        <span class="count-text">Showing {{filtered.length}} categories</span>
     </div>
 
+    <!-- CATEGORIES - PHOTO CARDS -->
+    <div class="grid">
+        <article class="cat-card" *ngFor="let c of filtered" [style.background]="c.bg">
+            <!-- PHOTO ON TOP -->
+            <div class="photo-box">
+                <img [src]="c.image" (error)="onImageError($event)" [alt]="c.name">
+                <span class="status" [class.hidden]="c.status==='Hidden'">{{c.status}}</span>
+                <span class="photo-count">{{c.gifts}} gifts</span>
+            </div>
+
+            <h3>{{c.name}}</h3>
+            <p class="desc">{{c.desc}}</p>
+
+            <div class="numbers">
+                <div><b>{{c.gifts}}</b><small>Gifts</small></div>
+                <div><b>{{c.orders}}</b><small>Orders</small></div>
+                <div><b>{{c.orders * 2}}%</b><small>Growth</small></div>
+            </div>
+
+            <div class="progress">
+                <div [style.width.%]="(c.orders/524)*100" [style.background]="c.color"></div>
+            </div>
+
+            <div class="actions">
+                <button (click)="edit(c)">Edit Name</button>
+                <button (click)="toggle(c)">{{c.status==='Active' ? 'Hide' : 'Show'}}</button>
+                <button class="red" (click)="deleteCat(c)">Delete</button>
+            </div>
+
+            <div class="edit-box" *ngIf="editing===c">
+                <input [(ngModel)]="c.name" placeholder="New name">
+                <input [(ngModel)]="c.image" placeholder="New photo link">
+                <button (click)="editing=null">Done</button>
+            </div>
+        </article>
+    </div>
+
+    <p class="empty" *ngIf="filtered.length===0">No category found</p>
+    <footer class="footer">✦ Neat shelves, happy customers. ✦</footer>
 </div>
+
+<div class="toast" *ngIf="toast">{{toast}}</div>

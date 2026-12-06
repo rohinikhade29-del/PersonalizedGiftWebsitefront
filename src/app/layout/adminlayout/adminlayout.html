@@ -1,52 +1,45 @@
-<div class="page">
-    <!--sidebar-->
+<div class="layout">
+    <!-- SIDEBAR - SAME LINKS, NEW COLOUR -->
     <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🎁</span>
+            <div>
+                <b>GiftJoy</b>
+                <small>ADMIN PANEL</small>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-ava">A</div>
+            <div><b>Admin</b><small>admin@giftjoy.in</small></div>
+            <span class="live">● Live</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
         <ul>
-            <li>
-                <a routerLink="/admin/">AdminLogin</a>
-            </li>
-            <li>
-                <a routerLink="/admin/dashboard">AdminDashboard</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-gifts">ManageGifts</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-categories">ManageCategories</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-users">ManageUsers</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-orders">ManageOrders</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-payment">ManagePayment</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-customization">ManageCustomization</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-reviews">ManageReviews</a>
-            </li>
-            <li>
-                <a routerLink="/admin/manage-offers">ManageOffers</a>
-            </li>
-            <li>
-                <a routerLink="/admin/reports">Reports</a>
-            </li>
-            <li class="nav-item">
-                <a (click)="logout()">Logout</a>
-            </li>
+            <li><a routerLink="/admin/login" routerLinkActive="on">🏠 Login</a></li>
+            <li><a routerLink="/admin/dashboard" routerLinkActive="on">🏠 Dashboard</a></li>
+            <li><a routerLink="/admin/manage-gifts" routerLinkActive="on">🎁 Manage Gifts</a></li>
+            <li><a routerLink="/admin/manage-categories" routerLinkActive="on">📂 Manage Categories</a></li>
+            <li><a routerLink="/admin/manage-orders" routerLinkActive="on">🛍️ Manage Orders</a></li>
+            <li><a routerLink="/admin/manage-users" routerLinkActive="on">👥 Manage Users</a></li>
+            <li><a routerLink="/admin/manage-payment" routerLinkActive="on">💳 Manage Payment</a></li>
+            <li><a routerLink="/admin/manage-customization" routerLinkActive="on">✨ Manage Customization</a></li>
+            <li><a routerLink="/admin/manage-reviews" routerLinkActive="on">💬 Manage Reviews</a></li>
+            <li><a routerLink="/admin/manage-offers" routerLinkActive="on">🎟️ Manage Offers</a></li>
+            <li><a routerLink="/admin/reports" routerLinkActive="on">📊 Reports</a></li>
         </ul>
+
+        <button class="logout" (click)="logout()">↩ Logout</button>
+
+        <div class="sidebar-footer">
+            <b>✦ GiftJoy v1.0</b>
+            <small>Made with ❤️ in Nashik</small>
+        </div>
     </div>
-    <!--main div-->
-    <div class="main-container">
-        <div class="top">
-            Welcome to Admin Dashboard
-        </div>
-        <div>
-            <router-outlet></router-outlet>
-        </div>
+
+    <!-- MAIN CONTENT - SAME AS BEFORE -->
+    <div class="main">
+        <router-outlet></router-outlet>
     </div>
 </div>

@@ -1,48 +1,98 @@
-<div class="reports-page">
-    <h2>📊 Reports</h2>
-    <p class="subtitle">Overview of all your offers</p>
+<div class="wrap">
 
-    <div class="stats-grid">
-        <div class="stat-card total">
-            <h3>{{ totalOffers }}</h3>
-            <p>Total Offers</p>
+    <!-- UNIQUE HERO - NEWSPAPER + LIVE BOARD -->
+    <header class="report-hero">
+        <div class="hero-left">
+            <div class="live-dot"><span></span> LIVE • UPDATED 2 MIN AGO</div>
+            <h1>The Business<br><span>Story</span> <em>in Numbers.</em></h1>
+            <p>Not just charts. This is what your shop<br>is really telling you this month.</p>
+            <div class="hero-actions">
+                <button class="btn-dark" (click)="download()">⬇ Download PDF Report</button>
+                <button class="btn-light" (click)="showToast('Report shared 📤')">Share Report ↗</button>
+            </div>
         </div>
-        <div class="stat-card active">
-            <h3>{{ activeOffers }}</h3>
-            <p>Active</p>
+        <div class="hero-right">
+            <div class="big-card">
+                <small>TOTAL REVENUE • {{range}}</small>
+                <b>₹{{totalRev() | number:'1.0-0'}}</b>
+                <div class="up">▲ 28% vs last month <span>Great growth!</span></div>
+                <div class="mini-stats">
+                    <div><b>{{totalOrders()}}</b><small>Orders</small></div>
+                    <div><b>₹892</b><small>Avg Order</small></div>
+                    <div><b>4.8 ★</b><small>Rating</small></div>
+                </div>
+            </div>
+            <div class="stamp">★ TOP<br>PERFORMER ★</div>
         </div>
-        <div class="stat-card pending">
-            <h3>{{ pendingOffers }}</h3>
-            <p>Pending</p>
-        </div>
-        <div class="stat-card expired">
-            <h3>{{ expiredOffers }}</h3>
-            <p>Expired</p>
-        </div>
+    </header>
+
+    <!-- RANGE FILTER - LIKE NEWSPAPER TABS -->
+    <div class="tabs">
+        <button *ngFor="let r of ['Today','This Week','This Month','This Year']" [class.on]="range===r"
+            (click)="setRange(r)">{{r}}</button>
+        <span class="tabs-right">📅 01 Dec - 05 Dec 2026 • Nashik, India</span>
     </div>
 
-    <input class="search-box" [(ngModel)]="searchText" placeholder="🔍 Search by title or code...">
+    <!-- UNIQUE CHART - SKYLINE BARS -->
+    <section class="chart-section">
+        <div class="chart-head">
+            <div>
+                <h2>📈 Sales Skyline</h2>
+                <p>Each building = one day's sales. Taller = better day.</p>
+            </div>
+            <span class="best">🏆 Best Day: Saturday • ₹51,200</span>
+        </div>
+        <div class="skyline">
+            <div class="bar-col" *ngFor="let s of sales">
+                <span class="bar-amt">₹{{s.amt/1000}}k</span>
+                <div class="bar" [style.height.%]="s.val"></div>
+                <span class="bar-day">{{s.day}}</span>
+            </div>
+        </div>
+        <div class="skyline-base"></div>
+    </section>
 
-    <table class="report-table">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Code</th>
-                <th>Discount</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let o of filteredOffers">
-                <td>{{ o.title }}</td>
-                <td><b>{{ o.code }}</b></td>
-                <td>{{ o.discount }}</td>
-                <td><span class="badge" [ngClass]="o.status?.toLowerCase()">{{ o.status }}</span></td>
-            </tr>
-        </tbody>
-    </table>
+    <!-- 2 COLUMNS - TOP GIFTS + INSIGHTS -->
+    <div class="two-col">
 
-    <div class="no-result" *ngIf="filteredOffers.length === 0">
-        😔 No offers found for "{{ searchText }}"
+        <!-- TOP GIFTS - RANKING LIST -->
+        <section class="rank-box">
+            <h2>🏆 Top 5 Gifts - Leaderboard</h2>
+            <div class="rank-row" *ngFor="let g of topGifts; let i = index">
+                <span class="rank-num">{{i+1}}</span>
+                <div class="rank-info">
+                    <b>{{g.name}}</b>
+                    <small>{{g.orders}} orders • ₹{{g.rev | number}} revenue</small>
+                </div>
+                <span class="trend" [class.down]="g.trend.includes('-')">{{g.trend}}</span>
+            </div>
+        </section>
+
+        <!-- SMART INSIGHTS - STORY CARDS -->
+        <section class="insight-box">
+            <h2>💡 Smart Insights <span>AI thinks...</span></h2>
+            <div class="insight" *ngFor="let ins of insights">
+                <span class="ins-icon">{{ins.icon}}</span>
+                <div><b>{{ins.title}}</b>
+                    <p>{{ins.text}}</p>
+                </div>
+            </div>
+            <div class="tip-box">
+                <b>🎯 Next Move:</b> Launch <span>LOVE20</span> again this Friday 8 PM - it gave +32% sales last time.
+                <button (click)="showToast('Offer scheduled for Friday 8 PM ✅')">Schedule It →</button>
+            </div>
+        </section>
     </div>
+
+    <!-- UNIQUE BOTTOM - FUN FACT STRIP -->
+    <div class="fact-strip">
+        <div>🎁 <b>1,240</b><small>Gifts Delivered</small></div>
+        <div>😍 <b>96%</b><small>Happy Customers</small></div>
+        <div>🚀 <b>1.2 days</b><small>Avg Delivery</small></div>
+        <div>🔁 <b>42%</b><small>Come Back Again</small></div>
+    </div>
+
+    <footer class="footer">✦ Numbers tell stories. Your story is growing. ✦</footer>
 </div>
+
+<div class="toast" *ngIf="toast">{{toast}}</div>

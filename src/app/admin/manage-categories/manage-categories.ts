@@ -1,111 +1,56 @@
-
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-interface Category {
-  id: number;
-  name: string;
-  description: string;
-  image?: string;
-}
 
 @Component({
   selector: 'app-manage-categories',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './manage-categories.html',
-  styleUrl: './manage-categories.css'
+  styleUrls: ['./manage-categories.css']
 })
 export class ManageCategories implements OnInit {
+  categories: any[] = [];
+  filtered: any[] = [];
+  searchText = '';
+  showForm = false;
+  toast = '';
+  newCat: any = { name: '', image: '', desc: '', color: '#5A0F1B' };
+  editing: any = null;
 
-  categories: Category[] = [];
-  categoryName = '';
-  categoryDescription = '';
-  editId: number | null = null;
-
-  ngOnInit(): void {
-    this.loadCategories();
+  ngOnInit() {
+    this.categories = [
+      { name: 'Birthday Gifts', image: 'bdaygift.jpg', desc: 'Cakes, balloons, surprise boxes for birthdays', gifts: 48, orders: 342, color: '#FF8A9A', bg: '#FFF0F2', status: 'Active' },
+      { name: 'Anniversary', image: 'wedanni.jpg', desc: 'Romantic gifts for couples & partners', gifts: 32, orders: 268, color: '#B01A2E', bg: '#FDF0F0', status: 'Active' },
+      { name: 'Wedding', image: 'wedcouple.jpg', desc: 'Premium wedding & couple gifts', gifts: 24, orders: 154, color: '#E8C97A', bg: '#FFF9E6', status: 'Active' },
+      { name: 'For Him', image: 'forhim.jpg', desc: 'Wallets, watches, grooming for men', gifts: 38, orders: 298, color: '#3B0A12', bg: '#F5EFEF', status: 'Active' },
+      { name: 'For Her', image: 'forher.jpg', desc: 'Jewellery, flowers, cute gifts for her', gifts: 52, orders: 412, color: '#FF6B9D', bg: '#FFF0F5', status: 'Active' },
+      { name: 'Kids & Toys', image: 'kidtoy.jpg', desc: 'Toys, games & fun for little ones', gifts: 29, orders: 186, color: '#4CAF50', bg: '#F0F9F0', status: 'Active' },
+      { name: 'Festival', image: 'festival.jpg', desc: 'Diwali, Rakhi, Christmas special', gifts: 41, orders: 376, color: '#FF9800', bg: '#FFF4E6', status: 'Active' },
+      { name: 'Personalized', image: 'personall.jpg', desc: 'Photo mugs, frames, name gifts', gifts: 64, orders: 524, color: '#9C27B0', bg: '#FBF0FF', status: 'Active' },
+    ];
+    this.apply();
   }
 
-  loadCategories(): void {
-    const saved = localStorage.getItem('categories');
+  get totalGifts() { return this.categories.reduce((s, c) => s + c.gifts, 0); }
+  get totalOrders() { return this.categories.reduce((s, c) => s + c.orders, 0); }
 
-    if (saved) {
-      this.categories = JSON.parse(saved);
-    } else {
-      this.categories = [
-        { id: 1, name: 'Birthday', description: 'Special birthday surprises', image: '/birthday.jpg' },
-        { id: 2, name: 'Love', description: 'Romantic gifts for loved ones', image: '/love.jpg' },
-        { id: 3, name: 'Wedding', description: 'Beautiful wedding gifts', image: '/we.jpg' },
-        { id: 4, name: 'Anniversary', description: 'Celebrate special moments', image: '/annii.jpg' },
-        { id: 5, name: 'Self-Care', description: 'Relaxation and pampering gifts', image: '/selfcare.jpg' },
-        { id: 6, name: 'Personalized', description: 'Customized gifts', image: '/personal.jpg' },
-      ];
-      this.saveCategories();
-    }
-  }
-
-  saveCategories(): void {
-    localStorage.setItem('categories', JSON.stringify(this.categories));
-  }
-
-  addCategory(): void {
-    const name = this.categoryName.trim();
-
-    if (!name) {
-      alert('Please enter category name.');
-      return;
-    }
-
-    const duplicate = this.categories.some(
-      c => c.name.toLowerCase() === name.toLowerCase() && c.id !== this.editId
+  apply() {
+    this.filtered = this.categories.filter(c =>
+      (c.name + c.desc).toLowerCase().includes(this.searchText.toLowerCase())
     );
-
-    if (duplicate) {
-      alert('This category already exists.');
-      return;
-    }
-
-    if (this.editId !== null) {
-      const category = this.categories.find(c => c.id === this.editId);
-
-      if (category) {
-        category.name = name;
-        category.description = this.categoryDescription.trim();
-      }
-
-      alert('Category updated successfully!');
-    } else {
-      this.categories.push({
-        id: Date.now(),
-        name,
-        description: this.categoryDescription.trim()
-      });
-
-      alert('Category added successfully!');
-    }
-
-    this.saveCategories();
-    this.resetForm();
   }
-
-  editCategory(category: Category): void {
-    this.editId = category.id;
-    this.categoryName = category.name;
-    this.categoryDescription = category.description;
+  addCategory() {
+    if (!this.newCat.name) { this.showToast('Enter category name'); return; }
+    this.categories.unshift({ name: this.newCat.name, image: this.newCat.image || 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=80', desc: this.newCat.desc || 'New category', gifts: 0, orders: 0, color: this.newCat.color, bg: '#FFF9E6', status: 'Active' });
+    this.showForm = false;
+    this.newCat = { name: '', image: '', desc: '', color: '#5A0F1B' };
+    this.apply();
+    this.showToast('Category added 🎉');
   }
-
-  deleteCategory(id: number): void {
-    if (confirm('Are you sure you want to delete this category?')) {
-      this.categories = this.categories.filter(c => c.id !== id);
-      this.saveCategories();
-    }
-  }
-
-  resetForm(): void {
-    this.categoryName = '';
-    this.categoryDescription = '';
-    this.editId = null;
-  }
+  onImageError(event: any) { event.target.src = 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=80'; }
+  toggle(c: any) { c.status = c.status === 'Active' ? 'Hidden' : 'Active'; this.showToast(c.name + ' is ' + c.status); }
+  deleteCat(c: any) { if (confirm('Delete ' + c.name + '?')) { this.categories = this.categories.filter(x => x !== c); this.apply(); this.showToast('Category deleted'); } }
+  edit(c: any) { this.editing = c; this.showToast('Edit: ' + c.name); }
+  showToast(m: string) { this.toast = m; setTimeout(() => this.toast = '', 2800); }
 }

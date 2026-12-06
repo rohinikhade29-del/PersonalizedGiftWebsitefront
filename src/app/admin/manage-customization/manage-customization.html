@@ -1,58 +1,118 @@
-<div class="custom-page">
-    <h2>🎁 Manage Customization</h2>
-    <p>Custom gift requests from customers</p>
+<div class="wrap">
 
-    <div class="top-stats">
-        <div class="stat pending" (click)="setFilter('Pending')">⏳ Pending<br><b>{{ pendingCount }}</b></div>
-        <div class="stat approved" (click)="setFilter('Approved')">✅ Approved<br><b>{{ approvedCount }}</b></div>
-        <div class="stat completed" (click)="setFilter('Completed')">🎉 Completed<br><b>{{ completedCount }}</b></div>
-        <div class="stat all" (click)="setFilter('All')">📋 All Requests<br><b>{{ requests.length }}</b></div>
+    <!-- NEW HERO - LIGHT STUDIO, TOTALLY DIFFERENT -->
+    <header class="studio-hero">
+        <div class="studio-left">
+            <div class="studio-badge">✦ CUSTOM STUDIO • EST. 2026 ✦</div>
+            <h1>Make it<br><span class="script">Yours.</span></h1>
+            <p>Not just a gift. <b>Your words,</b> your photo,<br>your memory - crafted into something<br>they'll keep
+                forever.</p>
+            <div class="studio-btns">
+                <button class="btn-dark" (click)="setStatus('Pending')">Review Pending →</button>
+                <button class="btn-light">🎨 {{pending}} waiting for you</button>
+            </div>
+            <div class="avatars">
+                <span>☕</span><span>🧸</span><span>💌</span><span>🎀</span>
+                <small><b>1,240+</b> custom gifts made</small>
+            </div>
+        </div>
+
+        <div class="studio-right">
+            <div class="main-card">
+                <span class="float-emoji">💝</span>
+                <p class="card-label">LIVE PREVIEW</p>
+                <h3>“Happy Birthday<br>Aaru ❤️”</h3>
+                <p class="card-sub">Custom Photo Mug • Blush Pink • Cursive</p>
+                <div class="card-footer"><span>By Priya Sharma</span><b>₹899</b></div>
+            </div>
+            <div class="mini-card c1">✍️ Name Engraving</div>
+            <div class="mini-card c2">🖼️ Your Photo</div>
+            <div class="mini-card c3">🎨 Your Colour</div>
+            <div class="circle-text">✦ MADE<br>WITH LOVE ✦</div>
+        </div>
+    </header>
+
+    <div class="marquee"><span>PERSONALISED • HANDCRAFTED • MADE WITH LOVE • YOUR STORY • YOUR GIFT
+            •&nbsp;</span><span>PERSONALISED • HANDCRAFTED • MADE WITH LOVE • YOUR STORY • YOUR GIFT •&nbsp;</span>
     </div>
 
-    <div class="pills">
-        <button [class.active]="filterStatus==='All'" (click)="setFilter('All')">All</button>
-        <button [class.active]="filterStatus==='Pending'" (click)="setFilter('Pending')">Pending</button>
-        <button [class.active]="filterStatus==='Approved'" (click)="setFilter('Approved')">Approved</button>
-        <button [class.active]="filterStatus==='Completed'" (click)="setFilter('Completed')">Completed</button>
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat"><b>{{total}}</b><span>Total Requests</span></div>
+        <div class="stat hot"><b>{{pending}}</b><span>⏳ Pending Review</span></div>
+        <div class="stat"><b>{{inProgress}}</b><span>🎨 In Progress</span></div>
+        <div class="stat gold"><b>{{approved}}</b><span>✅ Approved</span></div>
     </div>
 
-    <!-- Gift Cards - NOT Table, NOT Payment Cards -->
-    <div class="gift-grid">
-        <div class="gift-card" *ngFor="let r of filtered">
-            <div class="img-box">
-                <img [src]="r.photo" />
-                <span class="badge" [ngClass]="r.status">{{ r.status }}</span>
-            </div>
-            <div class="body">
-                <small>{{ r.id }} • {{ r.date }}</small>
-                <h3>{{ r.gift }}</h3>
-                <p><b>By:</b> {{ r.user }}</p>
-                <p class="msg">"{{ r.message }}"</p>
-                <div class="price-row">
-                    <b>₹{{ r.price }}</b>
-                    <button class="view-btn" (click)="viewReq(r)">View Details</button>
-                </div>
-                <div class="btn-row">
-                    <button class="approve" *ngIf="r.status==='Pending'" (click)="approve(r)">Approve</button>
-                    <button class="reject" *ngIf="r.status==='Pending'" (click)="reject(r)">Reject</button>
-                    <button class="complete" *ngIf="r.status==='Approved'" (click)="complete(r)">Mark Completed</button>
-                </div>
-            </div>
+    <!-- SECTION TITLE - DIFFERENT -->
+    <h2 class="section-title">Designs waiting for <span>your touch</span> ✍️</h2>
+
+    <!-- FILTERS -->
+    <div class="bar">
+        <div class="search">🔍 <input [(ngModel)]="searchText" (input)="apply()"
+                placeholder="Search customer, gift, text..."></div>
+        <div class="pills">
+            <button *ngFor="let s of ['All','Pending','In Progress','Approved','Rejected']"
+                [class.on]="statusFilter===s" (click)="setStatus(s)">{{s}}</button>
         </div>
     </div>
 
-    <p *ngIf="filtered.length===0" class="empty">No requests in this status.</p>
+    <!-- CARDS -->
+    <div class="grid">
+        <article class="cus-card" *ngFor="let i of filtered">
+            <div class="preview">
+                <img [src]="i.image" [alt]="i.gift" class="preview-photo">
+                <span class="status" [class.pending]="i.status==='Pending'" [class.progress]="i.status==='In Progress'"
+                    [class.approved]="i.status==='Approved'"
+                    [class.rejected]="i.status==='Rejected'">{{i.status}}</span>
+                <span class="id">{{i.id}}</span>
+            </div>
+            <div class="body">
+                <div class="cust">
+                    <div class="ava">{{initials(i.customer)}}</div>
+                    <div><b>{{i.customer}}</b><small>{{i.gift}} • {{i.date}}</small></div><b
+                        class="price">₹{{i.price}}</b>
+                </div>
+                <div class="quote">“{{i.text}}”</div>
+                <p class="note">📝 {{i.note}}</p>
+                <div class="tags"><span>🎨 {{i.font}}</span><span>🎨 {{i.color}}</span><span>🖼️ {{i.photo}}</span>
+                </div>
+                <div class="actions">
+                    <button class="ghost" (click)="selected=i">View Design →</button>
+                    <button class="ok" *ngIf="i.status==='Pending'" (click)="startWork(i)">Start</button>
+                    <button class="ok" *ngIf="i.status==='In Progress'" (click)="approve(i)">Approve</button>
+                    <button class="no" *ngIf="i.status==='Pending' || i.status==='In Progress'"
+                        (click)="reject(i)">✕</button>
+                </div>
+            </div>
+        </article>
+    </div>
+    <p class="empty" *ngIf="filtered.length===0">No customisation requests found 🎨</p>
 
-    <div class="modal" *ngIf="selected">
-        <div class="modal-box">
-            <img [src]="selected.photo" />
-            <h3>{{ selected.gift }}</h3>
-            <p><b>ID:</b> {{ selected.id }}</p>
-            <p><b>User:</b> {{ selected.user }}</p>
-            <p><b>Message on Gift:</b> "{{ selected.message }}"</p>
-            <p><b>Price:</b> ₹{{ selected.price }}</p>
-            <p><b>Status:</b> {{ selected.status }}</p>
-            <button (click)="closeView()">Close</button>
+    <footer class="footer">✦ Every parcel carries a little happiness. ✦</footer>
+</div>
+
+<!-- DETAIL POPUP -->
+<div class="overlay" *ngIf="selected" (click)="selected=null">
+    <div class="sheet" (click)="$event.stopPropagation()">
+        <button class="x" (click)="selected=null">✕</button>
+        <div class="sheet-preview" [style.background]="selected.bg">
+            <img [src]="selected.image" class="preview-photo">
+            <h3>{{selected.gift}}</h3>
+        </div>
+        <h2>“{{selected.text}}”</h2>
+        <p class="sub">By {{selected.customer}} • {{selected.id}}</p>
+        <div class="r-row"><span>Font</span><b>{{selected.font}}</b></div>
+        <div class="r-row"><span>Colour</span><b>{{selected.color}}</b></div>
+        <div class="r-row"><span>Photo</span><b>{{selected.photo}}</b></div>
+        <div class="r-row"><span>Customer Note</span><b>{{selected.note}}</b></div>
+        <div class="r-row"><span>Price</span><b>₹{{selected.price}}</b></div>
+        <div class="r-row"><span>Status</span><b>{{selected.status}}</b></div>
+        <div class="sheet-actions">
+            <button class="approve" (click)="approve(selected); selected=null">✓ Approve Design</button>
+            <button class="reject" (click)="reject(selected); selected=null">Reject</button>
         </div>
     </div>
 </div>
+
+<div class="toast" *ngIf="toast">{{toast}}</div>

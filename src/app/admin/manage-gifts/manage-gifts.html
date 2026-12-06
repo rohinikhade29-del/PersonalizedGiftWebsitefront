@@ -1,127 +1,97 @@
-<div class="manage-container">
+<div class="wrap">
 
-    <div class="page-heading">
+    <!-- NEW HERO - COMPACT, NOT BIG CARD - DIFFERENT FROM CATEGORIES -->
+    <header class="gift-top">
         <div>
-            <h1>Manage Gifts 🎁</h1>
-            <p>Add and manage your personalized gift collections.</p>
+            <span class="eyebrow">GIFT SHOP • SELLER VIEW</span>
+            <h1>Your Gifts, <em>One by One.</em></h1>
+            <p>Check stock, price & sales at a glance - like a shopkeeper's register.</p>
         </div>
+        <div class="top-right">
+            <button class="btn-create" (click)="showForm=!showForm">+ Add New Gift</button>
+            <div class="mini-stats">
+                <span><b>{{total}}</b> Gifts</span>
+                <span><b>{{inStock}}</b> In Stock</span>
+                <span><b>{{totalSold}}</b> Sold</span>
+            </div>
+        </div>
+    </header>
 
-        <div class="total-count">
-            Total Gifts: {{ gifts.length }}
+    <!-- ADD FORM - HORIZONTAL -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>Add New Gift to Shop</h3>
+        <div class="form-grid">
+            <input [(ngModel)]="newGift.name" placeholder="Gift Name">
+            <input [(ngModel)]="newGift.price" placeholder="Price ₹">
+            <input [(ngModel)]="newGift.oldPrice" placeholder="Old Price ₹">
+            <select [(ngModel)]="newGift.category">
+                <option *ngFor="let c of cats.slice(1)">{{c}}</option>
+            </select>
+            <input [(ngModel)]="newGift.image" placeholder="Photo Link">
+            <input [(ngModel)]="newGift.stock" placeholder="Stock">
+            <button class="btn-save" (click)="addGift()">Add →</button>
         </div>
     </div>
 
-    <!-- Add / Edit Gift Form -->
-
-    <div class="form-card">
-
-        <h2>{{ editingId !== null ? 'Edit Gift' : 'Add New Gift' }}</h2>
-
-        <form (ngSubmit)="saveGift()">
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label>Gift Name</label>
-                    <input type="text" name="name" [(ngModel)]="gift.name" placeholder="Enter gift name" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Price (₹)</label>
-                    <input type="number" name="price" [(ngModel)]="gift.price" placeholder="Enter price" min="1"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label>Category</label>
-                    <select name="category" [(ngModel)]="gift.category" required>
-
-                        <option value="">Select Category</option>
-                        <option value="Birthday">Birthday</option>
-                        <option value="Self-Care">Self-Care</option>
-                        <option value="Wedding">Wedding</option>
-                        <option value="Festive Collection">Festive Collection</option>
-                        <option value="Chocolate Hampers">Chocolate Hampers</option>
-                        <option value="Baby Shower">Baby Shower</option>
-
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Gift Image URL</label>
-                    <input type="text" name="image" [(ngModel)]="gift.image" placeholder="Enter image URL" required>
-                </div>
-
-                <div class="form-group full-width">
-                    <label>Gift Description</label>
-                    <textarea name="description" [(ngModel)]="gift.description"
-                        placeholder="Write a beautiful gift description..." rows="4" required>
-          </textarea>
-                </div>
-
-            </div>
-
-            <div class="form-buttons">
-
-                <button type="submit" class="save-btn">
-                    {{ editingId !== null ? 'Update Gift' : '+ Add Gift' }}
-                </button>
-
-                <button type="button" class="cancel-btn" (click)="resetForm()">
-                    Clear
-                </button>
-
-            </div>
-
-        </form>
+    <!-- SEARCH + PILLS - IN ONE LINE -->
+    <div class="toolbar">
+        <div class="search">🔍 <input [(ngModel)]="searchText" (input)="apply()" placeholder="Search gift..."></div>
+        <div class="pills">
+            <button *ngFor="let c of cats" [class.on]="catFilter===c" (click)="setCat(c)">{{c}}</button>
+        </div>
     </div>
 
-    <!-- Gift Products -->
+    <!-- GIFTS - FULL-WIDTH ROWS, NOT GRID -->
+    <div class="list">
+        <article class="gift-row" *ngFor="let g of filtered" [class.out]="g.status==='Out of Stock'">
 
-    <div class="products-section">
+            <!-- LEFT: PHOTO -->
+            <div class="row-photo">
+                <img [src]="g.image" (error)="onImageError($event)" [alt]="g.name">
+                <span class="discount">-{{discount(g)}}%</span>
+            </div>
 
-        <h2>All Gift Products</h2>
-
-        <div class="gift-grid">
-
-            <div class="gift-card" *ngFor="let item of gifts">
-
-                <img [src]="item.image" [alt]="item.name">
-
-                <div class="gift-info">
-
-                    <span class="category">{{ item.category }}</span>
-
-                    <h3>{{ item.name }}</h3>
-
-                    <p>{{ item.description }}</p>
-
-                    <h4>₹{{ item.price }}</h4>
-
-                    <div class="action-buttons">
-
-                        <button class="edit-btn" (click)="editGift(item)">
-                            Edit
-                        </button>
-
-                        <button class="delete-btn" (click)="deleteGift(item.id)">
-                            Delete
-                        </button>
-
+            <!-- MIDDLE: INFO -->
+            <div class="row-info">
+                <div class="row-top">
+                    <span class="cat">{{g.category}}</span>
+                    <span class="tag" *ngIf="g.tag">{{g.tag}}</span>
+                    <span class="rating">⭐ {{g.rating}} • {{g.sold}} sold</span>
+                </div>
+                <h3>{{g.name}}</h3>
+                <p class="row-desc">Perfect for {{g.category}} • Loved by {{g.sold}} customers • Rated {{g.rating}} / 5
+                </p>
+                <div class="stock-line">
+                    <span [class.red]="g.stock===0">{{g.status}} • {{g.stock}} left</span>
+                    <div class="stock-bar">
+                        <div [style.width.%]="g.stock > 50 ? 100 : g.stock * 2"></div>
                     </div>
-
                 </div>
-
             </div>
 
-        </div>
+            <!-- RIGHT: PRICE + ACTIONS -->
+            <div class="row-right">
+                <div class="price">₹{{g.price}} <s>₹{{g.oldPrice}}</s></div>
+                <span class="save">You save ₹{{g.oldPrice - g.price}}</span>
+                <div class="row-actions">
+                    <button (click)="editing=g">Edit</button>
+                    <button (click)="toggleStock(g)">{{g.status==='Out of Stock' ? 'Back in Stock' : 'Out of
+                        Stock'}}</button>
+                    <button class="red" (click)="deleteGift(g)">Delete</button>
+                </div>
+                <div class="edit-box" *ngIf="editing===g">
+                    <input [(ngModel)]="g.name" placeholder="Name">
+                    <input [(ngModel)]="g.price" placeholder="Price">
+                    <input [(ngModel)]="g.image" placeholder="Photo link">
+                    <button (click)="editing=null">Done</button>
+                </div>
+            </div>
 
-        <div class="empty-message" *ngIf="gifts.length === 0">
-            <span>🎁</span>
-            <h3>No Gifts Added Yet</h3>
-            <p>Add your first gift product using the form above.</p>
-        </div>
-
+        </article>
     </div>
 
+    <p class="empty" *ngIf="filtered.length===0">No gifts found 🎁</p>
+    <footer class="footer">✦ One by one, every gift finds its home. ✦</footer>
 </div>
+
+<div class="toast" *ngIf="toast">{{toast}}</div>

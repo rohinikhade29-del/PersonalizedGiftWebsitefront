@@ -1,255 +1,444 @@
-.manage-container {
-    padding: 30px;
-    background: #fff8f7;
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
+* {
+    box-sizing: border-box
 }
 
-.page-heading {
+.wrap {
+    padding: 28px;
+    background: #FAF3E8;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Georgia, serif
+}
+
+/* TOP - COMPACT, NO BIG IMAGE CARD */
+.gift-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    gap: 15px;
+    gap: 20px;
+    align-items: flex-start;
+    background: #FFFCF5;
+    border: 1px solid #E8C97A;
+    border-radius: 20px;
+    padding: 24px 28px;
+    flex-wrap: wrap
 }
 
-.page-heading h1 {
-    color: #542033;
-    font-size: 28px;
-    margin: 0 0 8px;
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #B01A2E;
+    font-weight: 800
 }
 
-.page-heading p {
-    color: #987b83;
-    font-size: 14px;
+.gift-top h1 {
+    font-size: 38px;
+    margin: 8px 0 6px;
+    color: #3B0A12;
+    font-family: Georgia;
+    font-weight: 400;
+    line-height: 1.1
 }
 
-.total-count {
-    background: #762b43;
-    color: white;
+.gift-top h1 em {
+    font-style: italic;
+    color: #B01A2E
+}
+
+.gift-top p {
+    margin: 0;
+    color: #7A6A5E;
+    font-size: 14px
+}
+
+.top-right {
+    text-align: right
+}
+
+.btn-create {
+    background: #5A0F1B;
+    color: #fff;
+    border: none;
     padding: 12px 20px;
-    border-radius: 9px;
-    font-weight: 600;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 800;
+    font-family: inherit
 }
 
-/* Form */
+.mini-stats {
+    display: flex;
+    gap: 18px;
+    margin-top: 14px;
+    justify-content: flex-end
+}
 
+.mini-stats span {
+    font-size: 12px;
+    color: #7A6A5E;
+    text-align: right
+}
+
+.mini-stats b {
+    display: block;
+    font-size: 20px;
+    color: #3B0A12
+}
+
+/* FORM */
 .form-card {
-    background: white;
-    padding: 28px;
-    border-radius: 15px;
-    border: 1px solid #f0dce2;
-    box-shadow: 0 4px 15px rgba(84, 32, 51, 0.06);
-    margin-bottom: 40px;
+    background: #FFFCF5;
+    border: 1px solid #E8C97A;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0
 }
 
-.form-card h2,
-.products-section h2 {
-    color: #542033;
-    font-size: 21px;
-    margin-bottom: 25px;
+.form-card h3 {
+    margin: 0 0 14px;
+    color: #3B0A12
 }
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.form-group label {
-    color: #542033;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #e8cbd3;
-    border-radius: 8px;
+.form-grid input,
+.form-grid select {
+    padding: 12px;
+    border: 1px solid #E8D9B8;
+    border-radius: 10px;
     outline: none;
-    background: #fffafa;
-    font-size: 14px;
-    box-sizing: border-box;
+    font-family: inherit;
+    background: #fff
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #963d59;
+.btn-save {
+    background: #5A0F1B;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700
 }
 
-.full-width {
-    grid-column: span 2;
-}
-
-.form-buttons {
+/* TOOLBAR */
+.toolbar {
     display: flex;
     gap: 12px;
-    margin-top: 25px;
+    margin: 20px 0;
+    align-items: center;
+    flex-wrap: wrap
 }
 
-.save-btn,
-.cancel-btn {
-    padding: 13px 25px;
+.search {
+    flex: 1;
+    min-width: 240px;
+    background: #fff;
+    border: 1px solid #F0E0C8;
+    padding: 12px 16px;
+    border-radius: 999px;
+    display: flex;
+    gap: 10px
+}
+
+.search input {
     border: none;
-    border-radius: 8px;
+    outline: none;
+    flex: 1;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px
+}
+
+.pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.pills button {
+    border: 1px solid #E8D9B8;
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
     cursor: pointer;
-    font-weight: 600;
+    color: #5A0F1B;
+    font-family: inherit;
+    font-size: 13px
 }
 
-.save-btn {
-    background: #762b43;
-    color: white;
+.pills button.on {
+    background: #5A0F1B;
+    color: #E8C97A;
+    font-weight: 700
 }
 
-.save-btn:hover {
-    background: #542033;
+/* LIST - ONE ROW PER GIFT - TOTALLY DIFFERENT FROM CATEGORIES GRID */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px
 }
 
-.cancel-btn {
-    background: #f5e4e9;
-    color: #762b43;
+.gift-row {
+    display: flex;
+    gap: 20px;
+    background: #FFFCF5;
+    border: 1px solid #F0E0C8;
+    border-radius: 18px;
+    padding: 16px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(59, 10, 18, .04)
 }
 
-/* Gift Cards */
-
-.products-section {
-    margin-top: 30px;
+.gift-row.out {
+    opacity: .7
 }
 
-.gift-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 23px;
-}
-
-.gift-card {
-    background: white;
-    border-radius: 14px;
+.row-photo {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
     overflow: hidden;
-    border: 1px solid #f0dce2;
-    box-shadow: 0 4px 15px rgba(84, 32, 51, 0.06);
-    transition: 0.3s;
+    border-radius: 14px
 }
 
-.gift-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(84, 32, 51, 0.12);
-}
-
-.gift-card img {
+.row-photo img {
     width: 100%;
-    height: 210px;
+    height: 100%;
     object-fit: cover;
-    background: #fceef1;
+    display: block
 }
 
-.gift-info {
-    padding: 20px;
-}
-
-.category {
-    color: #963d59;
-    background: #fce8ed;
-    padding: 6px 11px;
-    border-radius: 20px;
+.discount {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #B01A2E;
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 999px;
     font-size: 12px;
+    font-weight: 800
 }
 
-.gift-info h3 {
-    color: #542033;
-    font-size: 19px;
-    margin: 15px 0 8px;
+.row-info {
+    flex: 1;
+    min-width: 0
 }
 
-.gift-info p {
-    color: #987b83;
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 40px;
-}
-
-.gift-info h4 {
-    color: #762b43;
-    font-size: 20px;
-}
-
-.action-buttons {
+.row-top {
     display: flex;
     gap: 10px;
-    margin-top: 15px;
+    align-items: center;
+    flex-wrap: wrap
 }
 
-.edit-btn,
-.delete-btn {
+.cat {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #B01A2E;
+    text-transform: uppercase;
+    font-weight: 800
+}
+
+.tag {
+    background: #E8C97A;
+    color: #3B0A12;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800
+}
+
+.rating {
+    color: #7A6A5E;
+    font-size: 13px
+}
+
+.row-info h3 {
+    margin: 8px 0 4px;
+    color: #3B0A12;
+    font-size: 20px;
+    font-family: Georgia
+}
+
+.row-desc {
+    margin: 0;
+    color: #7A6A5E;
+    font-size: 13px
+}
+
+.stock-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1A7A3A
+}
+
+.stock-line .red {
+    color: #B01A2E
+}
+
+.stock-bar {
     flex: 1;
-    padding: 10px;
+    max-width: 220px;
+    height: 6px;
+    background: #F0E0C8;
+    border-radius: 999px;
+    overflow: hidden
+}
+
+.stock-bar div {
+    height: 100%;
+    background: #E8C97A;
+    border-radius: 999px
+}
+
+.row-right {
+    width: 200px;
+    flex-shrink: 0;
+    text-align: right;
+    border-left: 1px dashed #E8D9B8;
+    padding-left: 18px
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #3B0A12
+}
+
+.price s {
+    font-size: 14px;
+    color: #9A7A6A;
+    font-weight: 400
+}
+
+.save {
+    display: block;
+    font-size: 11px;
+    color: #1A7A3A;
+    font-weight: 700;
+    margin: 2px 0 10px
+}
+
+.row-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-end
+}
+
+.row-actions button {
+    background: none;
     border: none;
-    border-radius: 7px;
     cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    color: #007185;
     font-weight: 600;
+    padding: 3px 0
 }
 
-.edit-btn {
-    background: #f7e4e9;
-    color: #762b43;
+.row-actions button.red {
+    color: #B03A2E
 }
 
-.delete-btn {
-    background: #fce8e8;
-    color: #b33b3b;
+.edit-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px
 }
 
-.empty-message {
+.edit-box input {
+    padding: 8px;
+    border: 1px solid #E8D9B8;
+    border-radius: 8px;
+    outline: none
+}
+
+.edit-box button {
+    background: #5A0F1B;
+    color: #fff;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.empty {
     text-align: center;
-    padding: 60px 20px;
-    background: white;
-    border-radius: 14px;
+    color: #9A7A6A;
+    padding: 30px
 }
 
-.empty-message span {
-    font-size: 45px;
+.footer {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 22px;
+    padding: 16px;
+    background: #3B0A12;
+    color: #E8C97A;
+    border-radius: 14px
 }
 
-.empty-message h3 {
-    color: #762b43;
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3B0A12;
+    color: #FFF8E7;
+    padding: 12px 20px;
+    border-radius: 999px;
+    z-index: 999
 }
 
-.empty-message p {
-    color: #987b83;
-}
-
-@media (max-width: 900px) {
-    .gift-grid {
-        grid-template-columns: repeat(2, 1fr);
+@media(max-width:900px) {
+    .gift-top {
+        flex-direction: column
     }
-}
 
-@media (max-width: 600px) {
-    .manage-container {
-        padding: 18px;
+    .top-right {
+        text-align: left
     }
 
-    .page-heading {
+    .mini-stats {
+        justify-content: flex-start
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .gift-row {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: flex-start
     }
 
-    .form-grid,
-    .gift-grid {
-        grid-template-columns: 1fr;
+    .row-photo {
+        width: 100%;
+        height: 200px
     }
 
-    .full-width {
-        grid-column: span 1;
+    .row-right {
+        width: 100%;
+        border-left: none;
+        padding-left: 0;
+        text-align: left;
+        border-top: 1px dashed #E8D9B8;
+        padding-top: 12px
+    }
+
+    .row-actions {
+        align-items: flex-start
     }
 }

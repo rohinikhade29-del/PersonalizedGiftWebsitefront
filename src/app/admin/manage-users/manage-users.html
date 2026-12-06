@@ -1,64 +1,262 @@
-<div class="page">
-    <h2>Manage Users</h2>
+<div class="admin-users-page">
 
-    <!-- Stats Cards -->
-    <div class="stats">
-        <div class="card">Total Users<br><b>{{ totalUsers }}</b></div>
-        <div class="card green">Active Users<br><b>{{ activeUsers }}</b></div>
-        <div class="card red">Blocked Users<br><b>{{ blockedUsers }}</b></div>
-    </div>
-
-    <!-- Search + Filter -->
-    <div class="controls">
-        <input type="text" placeholder="🔍 Search name or email..." [(ngModel)]="searchText" (input)="applyFilter()" />
-        <select [(ngModel)]="filterStatus" (change)="applyFilter()">
-            <option value="All">All Status</option>
-            <option value="Active">Active Only</option>
-            <option value="Blocked">Blocked Only</option>
-        </select>
-    </div>
-
-    <!-- Table -->
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Orders</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let u of filteredUsers">
-                <td><b>{{ u.name }}</b><br><small>{{ u.city }}</small></td>
-                <td>{{ u.email }}</td>
-                <td>{{ u.phone }}</td>
-                <td>{{ u.orders }}</td>
-                <td><span class="badge" [ngClass]="u.status">{{ u.status }}</span></td>
-                <td>
-                    <button class="view" (click)="viewUser(u)">View</button>
-                    <button class="block" (click)="toggleBlock(u)">{{ u.status === 'Active' ? 'Block' : 'Unblock'
-                        }}</button>
-                    <button class="del" (click)="deleteUser(u.id)">Delete</button>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <p *ngIf="filteredUsers.length === 0" class="empty">No users found.</p>
-
-    <!-- View Popup -->
-    <div class="modal" *ngIf="selectedUser">
-        <div class="modal-box">
-            <h3>{{ selectedUser.name }}</h3>
-            <p><b>Email:</b> {{ selectedUser.email }}</p>
-            <p><b>Phone:</b> {{ selectedUser.phone }}</p>
-            <p><b>City:</b> {{ selectedUser.city }}</p>
-            <p><b>Total Orders:</b> {{ selectedUser.orders }}</p>
-            <p><b>Joined:</b> {{ selectedUser.joined }}</p>
-            <p><b>Status:</b> {{ selectedUser.status }}</p>
-            <button (click)="closeView()">Close</button>
+    <!-- PAGE HEADING -->
+    <section class="users-heading">
+        <div>
+            <span class="eyebrow">WRAPWISH / ADMINISTRATION</span>
+            <h1>Manage <em>Users.</em></h1>
+            <p>Manage your community, monitor accounts and keep every connection organised.</p>
         </div>
+
+        <div class="heading-right">
+            <span class="live-dot"></span>
+            <span>USER MANAGEMENT</span>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="user-stats">
+
+        <div class="stat-card total-card">
+            <div class="stat-top">
+                <span class="stat-icon">♙</span>
+                <span class="stat-caption">ALL ACCOUNTS</span>
+            </div>
+            <h2>{{ totalUsers }}</h2>
+            <p>Total registered users</p>
+            <div class="stat-bottom">
+                <span>01</span>
+                <span class="stat-line"></span>
+                <span>COMMUNITY</span>
+            </div>
+        </div>
+
+        <div class="stat-card active-card">
+            <div class="stat-top">
+                <span class="stat-icon">✓</span>
+                <span class="stat-caption">ACTIVE MEMBERS</span>
+            </div>
+            <h2>{{ activeUsers }}</h2>
+            <p>Accounts currently active</p>
+            <div class="stat-bottom">
+                <span>02</span>
+                <span class="stat-line"></span>
+                <span>ENGAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="stat-card new-card">
+            <div class="stat-top">
+                <span class="stat-icon">✧</span>
+                <span class="stat-caption">NEW MEMBERS</span>
+            </div>
+            <h2>{{ newUsers }}</h2>
+            <p>Recently joined members</p>
+            <div class="stat-bottom">
+                <span>03</span>
+                <span class="stat-line"></span>
+                <span>GROWTH</span>
+            </div>
+        </div>
+
+        <div class="stat-card blocked-card">
+            <div class="stat-top">
+                <span class="stat-icon">⊘</span>
+                <span class="stat-caption">RESTRICTED</span>
+            </div>
+            <h2>{{ blockedUsers }}</h2>
+            <p>Blocked accounts</p>
+            <div class="stat-bottom">
+                <span>04</span>
+                <span class="stat-line"></span>
+                <span>SECURITY</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DIRECTORY HEADER -->
+    <section class="directory-heading">
+        <div>
+            <span class="eyebrow">THE CUSTOMER DIRECTORY</span>
+            <h2>Your <em>community.</em></h2>
+            <p>Every customer, one organised space.</p>
+        </div>
+
+        <div class="directory-count">
+            <strong>{{ filteredUsers.length }}</strong>
+            <span>RESULTS FOUND</span>
+        </div>
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="user-toolbar">
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" placeholder="Search by name or email..." [value]="searchTerm" (input)="onSearch($event)">
+        </div>
+
+        <div class="filter-box">
+            <span>FILTER BY</span>
+            <select [value]="statusFilter" (change)="onFilter($event)">
+                <option value="All">All accounts</option>
+                <option value="Active">Active</option>
+                <option value="Blocked">Blocked</option>
+            </select>
+        </div>
+
+        <button class="reset-btn" (click)="resetFilters()">
+            RESET ↺
+        </button>
+
+    </section>
+
+    <!-- USER TABLE -->
+    <section class="directory-card">
+
+        <div class="table-top">
+            <div>
+                <span class="eyebrow">MEMBER RECORDS</span>
+                <h3>Registered users</h3>
+            </div>
+            <span class="secure-label">♧ PRIVATE ADMIN VIEW</span>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>USER PROFILE</th>
+                        <th>EMAIL ADDRESS</th>
+                        <th>JOINED DATE</th>
+                        <th>STATUS</th>
+                        <th class="action-heading">ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let user of filteredUsers">
+
+                        <td>
+                            <div class="user-profile">
+                                <div class="avatar" [style.background]="user.color">
+                                    {{ user.initials }}
+                                </div>
+                                <div>
+                                    <strong>{{ user.name }}</strong>
+                                    <small>Customer ID · {{ user.id }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="email-cell">{{ user.email }}</td>
+
+                        <td class="date-cell">{{ user.joined }}</td>
+
+                        <td>
+                            <span class="status-pill" [class.status-active]="user.status === 'Active'"
+                                [class.status-blocked]="user.status === 'Blocked'">
+                                <span></span>
+                                {{ user.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="row-actions">
+                                <button class="view-btn" (click)="viewUser(user)" title="View details">
+                                    VIEW
+                                </button>
+
+                                <button class="status-btn" (click)="toggleStatus(user)"
+                                    [title]="user.status === 'Active' ? 'Block account' : 'Activate account'">
+                                    {{ user.status === 'Active' ? 'BLOCK' : 'ACTIVATE' }}
+                                </button>
+
+                                <button class="delete-btn" (click)="deleteUser(user)" title="Delete user">
+                                    ×
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="filteredUsers.length === 0">
+                        <td colspan="5">
+                            <div class="no-results">
+                                <span>⌕</span>
+                                <h3>No users found</h3>
+                                <p>Try another name, email or account filter.</p>
+                                <button (click)="resetFilters()">CLEAR FILTERS</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span>SHOWING {{ filteredUsers.length }} OF {{ totalUsers }} USERS</span>
+            <span>WRAPWISH · ADMIN PANEL</span>
+        </div>
+
+    </section>
+
+    <!-- USER DETAILS MODAL -->
+    <div class="modal-backdrop" *ngIf="selectedUser" (click)="closeDetails()">
+
+        <section class="user-modal" (click)="$event.stopPropagation()">
+
+            <button class="modal-close" (click)="closeDetails()">×</button>
+
+            <span class="eyebrow">CUSTOMER PROFILE</span>
+
+            <div class="modal-avatar" [style.background]="selectedUser.color">
+                {{ selectedUser.initials }}
+            </div>
+
+            <h2>{{ selectedUser.name }}</h2>
+            <p class="modal-subtitle">WrapWish community member</p>
+
+            <div class="modal-status">
+                <span class="status-pill" [class.status-active]="selectedUser.status === 'Active'"
+                    [class.status-blocked]="selectedUser.status === 'Blocked'">
+                    <span></span>
+                    {{ selectedUser.status }}
+                </span>
+            </div>
+
+            <div class="detail-list">
+                <div>
+                    <span>Customer ID</span>
+                    <strong>{{ selectedUser.id }}</strong>
+                </div>
+                <div>
+                    <span>Email address</span>
+                    <strong>{{ selectedUser.email }}</strong>
+                </div>
+                <div>
+                    <span>Registration date</span>
+                    <strong>{{ selectedUser.joined }}</strong>
+                </div>
+                <div>
+                    <span>Account type</span>
+                    <strong>Customer</strong>
+                </div>
+            </div>
+
+            <button class="modal-action" (click)="toggleStatus(selectedUser)">
+                {{ selectedUser.status === 'Active' ? 'BLOCK THIS ACCOUNT' : 'ACTIVATE THIS ACCOUNT' }}
+            </button>
+
+        </section>
+
     </div>
+
+    <!-- NOTIFICATION -->
+    <div class="admin-toast" *ngIf="message">
+        <span>✓</span> {{ message }}
+    </div>
+
 </div>

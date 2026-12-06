@@ -1,51 +1,114 @@
-<div class="offers-page">
-    <div class="offers-title">
-        <h1>Manage Offers 🎁</h1>
-        <p>Create and manage discount offers for your gifts</p>
-    </div>
+<div class="wrap">
 
-    <button class="add-btn" (click)="openAddForm()">+ Add New Offer</button>
-    <input class="search-box" [(ngModel)]="searchText" placeholder="Search by title or code...">
+    <!-- NEW HERO - TICKET / COUPON STYLE, DIFFERENT -->
+    <header class="offer-hero">
+        <div class="offer-left">
+            <div class="offer-badge">🎟️ OFFER VAULT • SAVE MORE • GIFT MORE</div>
+            <h1>Everyone loves<br><span>a little extra.</span></h1>
+            <p>Coupons that make customers smile<br>and orders grow bigger.</p>
+            <button class="btn-create" (click)="showForm=!showForm">+ Create New Offer</button>
+            <div class="hero-stats">
+                <span><b>{{total}}</b> Offers</span>
+                <span><b>{{active}}</b> Live Now</span>
+                <span><b>{{totalUsed}}</b> Times Used</span>
+            </div>
+        </div>
+        <div class="offer-right">
+            <div class="ticket">
+                <div class="ticket-left"><span>20% OFF</span><small>ALL GIFTS</small></div>
+                <div class="ticket-dots"></div>
+                <div class="ticket-right"><b>LOVE20</b><small>TAP TO COPY</small></div>
+            </div>
+            <div class="ticket t2">
+                <div class="ticket-left"><span>₹100 OFF</span><small>FIRST ORDER</small></div>
+                <div class="ticket-dots"></div>
+                <div class="ticket-right"><b>FIRST100</b><small>TAP TO COPY</small></div>
+            </div>
+            <div class="float-tag">🔥 HOT DEAL</div>
+        </div>
+    </header>
 
-    <!-- ADD / EDIT FORM -->
+    <!-- CREATE FORM -->
     <div class="form-card" *ngIf="showForm">
-        <h3>{{ isEditing ? 'Edit Offer ✏️' : 'Add New Offer ✨' }}</h3>
-        <input [(ngModel)]="newOffer.title" placeholder="Offer Title - ex: Diwali Special">
-        <input [(ngModel)]="newOffer.code" placeholder="Code - ex: DIWALI20">
-        <input [(ngModel)]="newOffer.discount" placeholder="Discount - ex: 20% OFF">
-        <input [(ngModel)]="newOffer.product" placeholder="Product - ex: All Products">
-        <input type="date" [(ngModel)]="newOffer.validTill">
-        <select [(ngModel)]="newOffer.status">
-            <option>Active</option>
-            <option>Pending</option>
-        </select>
-        <div class="form-btns">
-            <button class="save-btn" (click)="saveOffer()">{{ isEditing ? 'Update' : 'Save' }}</button>
-            <button class="cancel-btn" (click)="cancel()">Cancel</button>
+        <h3>✨ Create New Offer</h3>
+        <div class="form-grid">
+            <input [(ngModel)]="newOffer.code" placeholder="Code - e.g. LOVE30">
+            <input [(ngModel)]="newOffer.title" placeholder="Title - e.g. Winter Sale">
+            <input [(ngModel)]="newOffer.discount" placeholder="Discount - e.g. 30">
+            <select [(ngModel)]="newOffer.type">
+                <option>%</option>
+                <option>₹</option>
+                <option>FREE</option>
+            </select>
+            <input [(ngModel)]="newOffer.min" placeholder="Min Order ₹">
+            <input [(ngModel)]="newOffer.expiry" placeholder="Expiry - e.g. 31 Dec 2026">
+            <input [(ngModel)]="newOffer.limit" placeholder="Usage Limit">
+            <button class="btn-save" (click)="createOffer()">Create Offer →</button>
         </div>
     </div>
 
-    <div class="offers-grid">
-        <div class="offer-card" *ngFor="let o of filteredOffers">
-            <div class="discount-badge">{{ o.discount }}</div>
-            <h2>{{ o.title }}</h2>
-            <p class="product">{{ o.product }}</p>
-            <div class="coupon-box">
-                <span>CODE</span>
-                <b>{{ o.code }}</b>
-                <button class="copy-btn" (click)="copyCode(o.code)">Copy</button>
-            </div>
-            <p class="valid">Valid till: {{ o.validTill }}</p>
-            <div class="card-footer">
-                <span class="status" [class.pending]="o.status === 'Pending'">{{ o.status }}</span>
-                <div>
-                    <button class="edit" (click)="editOffer(o)">Edit</button>
-                    <button class="delete" (click)="deleteOffer(o.id)">Delete</button>
-                </div>
-            </div>
+    <!-- FILTERS -->
+    <div class="bar">
+        <div class="search">🔍 <input [(ngModel)]="searchText" (input)="apply()" placeholder="Search code, offer...">
+        </div>
+        <div class="pills">
+            <button *ngFor="let s of ['All','Active','Paused','Expired']" [class.on]="statusFilter===s"
+                (click)="setStatus(s)">{{s}}</button>
         </div>
     </div>
-    <div class="no-result" *ngIf="filteredOffers.length === 0">
-        😔 No offers found for "{{ searchText }}"
+
+    <!-- OFFERS - LINE BY LINE, ONE PER ROW -->
+    <div class="list">
+        <article class="offer-row" *ngFor="let o of filtered" [class.expired]="o.status==='Expired'">
+
+            <!-- LINE 1 : CODE + STATUS -->
+            <div class="line line-top">
+                <span class="code-badge" [style.background]="o.bg">{{o.code}}</span>
+                <span class="status" [class.active]="o.status==='Active'" [class.paused]="o.status==='Paused'"
+                    [class.expired]="o.status==='Expired'">{{o.status}}</span>
+            </div>
+
+            <!-- LINE 2 : TITLE -->
+            <div class="line line-title">{{o.title}}</div>
+
+            <!-- LINE 3 : DISCOUNT + DETAILS -->
+            <div class="line line-details">
+                <b class="big-discount">{{o.discount}} OFF</b>
+                <span>Min Order ₹{{o.min}}</span>
+                <span>•</span>
+                <span>Expires {{o.expiry}}</span>
+            </div>
+
+            <!-- LINE 4 : PROGRESS -->
+            <div class="line line-progress">
+                <span>{{o.used}} / {{o.limit}} used</span>
+                <div class="progress-bar">
+                    <div [style.width.%]="progress(o)"></div>
+                </div>
+                <b>{{progress(o)}}%</b>
+            </div>
+
+            <!-- LINE 5 : COPY -->
+            <div class="line line-action">
+                <button class="link-btn" (click)="copyCode(o.code)">📋 Copy Code</button>
+            </div>
+
+            <!-- LINE 6 : TOGGLE -->
+            <div class="line line-action">
+                <button class="link-btn" (click)="toggle(o)">{{o.status==='Active' ? '⏸ Pause Offer' : '▶ Activate
+                    Offer'}}</button>
+            </div>
+
+            <!-- LINE 7 : DELETE -->
+            <div class="line line-action">
+                <button class="link-btn red" (click)="deleteOffer(o)">Delete Offer</button>
+            </div>
+
+        </article>
     </div>
+
+    <p class="empty" *ngIf="filtered.length===0">No offers found 🎟️</p>
+    <footer class="footer">✦ A small discount, a big smile. ✦</footer>
 </div>
+
+<div class="toast" *ngIf="toast">{{toast}}</div>
